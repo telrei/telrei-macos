@@ -10,6 +10,24 @@ Group changes to describe their impact on the project, as follows:
     Fixed for any bug fixes.
     Security to invite users to upgrade in case of vulnerabilities.
 
+## [6.2.6] 2026-12-22
+
+### Added
+- Speaker/microphone volume vu-meters in call, with the related setting
+- System-wide shortcuts to answer (Ctrl+Shift+A) or decline (Ctrl+Shift+D) incoming calls
+- Progress indicator on files while they are auto-downloading
+
+### Fixed
+- Save account outbound proxy uri to SDK when value changes
+- Incoming images not displaying after auto-download (race condition)
+- Accessibility :
+    - screen reader issues
+- Hide false error popup when starting a call while the account is registering
+
+### Changed
+- Translations update
+- SDK version is now 5.5.50
+
 ## [6.2.5] 2026-11-24
 
 ### Added
