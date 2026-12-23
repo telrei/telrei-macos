@@ -19,7 +19,7 @@ env:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +69,7 @@ jobs:
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DCMAKE_OBJC_COMPILER_LAUNCHER=ccache -DCMAKE_OBJCXX_COMPILER_LAUNCHER=ccache \
             -DPython3_ROOT_DIR="$RUNNER_TEMP/py" \
-            -DLINPHONEAPP_MACOS_ARCHS=arm64 \
+            -DLINPHONEAPP_MACOS_ARCHS="arm64,x86_64" \
             -DLINPHONEAPP_APPLICATION_NAME=Telrei -DLINPHONEAPP_EXECUTABLE_NAME=telrei \
             -DLINPHONEAPP_VERSION="$TELREI_VERSION" \
             -DENABLE_PQCRYPTO=OFF -DENABLE_CRASH_HANDLER=NO \
@@ -134,6 +134,6 @@ jobs:
         run: |
           gh release delete test-build --cleanup-tag --yes || true
           sleep 5
-          gh release create test-build Telrei-Mac-test.dmg --target "$GITHUB_SHA" --prerelease \
+          gh release create test-build Telrei-Mac-test.dmg $(ls screen.png 2>/dev/null) --target "$GITHUB_SHA" --prerelease \
             --title "Telrei for Mac test build" \
-            --notes "Test build of Telrei for Mac $TELREI_VERSION (commit $GITHUB_SHA), for Macs with an Apple chip. It has no Apple developer signature yet, so macOS warns before the first start. Source code is in this repository under the GPLv3 license."
+            --notes "Test build of Telrei for Mac $TELREI_VERSION (commit $GITHUB_SHA), for Apple chip and Intel Macs. It has no Apple developer signature yet, so macOS warns before the first start. Source code is in this repository under the GPLv3 license."
