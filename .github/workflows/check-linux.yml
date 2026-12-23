@@ -21,7 +21,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq ninja-build nasm yasm doxygen ccache pkg-config python3-venv libasound2-dev libpulse-dev libv4l-dev libx11-dev libx11-xcb-dev libxext-dev libxv-dev libxrandr-dev libxcomposite-dev libxdamage-dev libxfixes-dev libxi-dev libxtst-dev libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev libglew-dev libxkbcommon-dev libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libdbus-1-dev libssl-dev libxinerama-dev libxss-dev libpipewire-0.3-dev xvfb imagemagick autoconf automake libtool intltool
+          sudo apt-get install -yq ninja-build nasm yasm doxygen ccache pkg-config python3-venv libasound2-dev libpulse-dev libv4l-dev libx11-dev libx11-xcb-dev libxext-dev libxv-dev libxrandr-dev libxcomposite-dev libxdamage-dev libxfixes-dev libxi-dev libxtst-dev libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev libglew-dev libxkbcommon-dev libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libdbus-1-dev libudev-dev libusb-1.0-0-dev graphviz libjpeg-dev libsqlite3-dev libxml2-dev libsecret-1-dev libssl-dev libxinerama-dev libxss-dev libpipewire-0.3-dev xvfb imagemagick autoconf automake libtool intltool
           python3 -m venv "$RUNNER_TEMP/py"
           "$RUNNER_TEMP/py/bin/pip" install -q pystache six graphviz setuptools meson aqtinstall
           echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
