@@ -289,7 +289,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="201"/>
         <source>manage_account_delete_message</source>
-        <translation>Twoje konto zostanie usunięte z tego klienta Linphone, ale pozostaniesz połączony z innymi klientami.</translation>
+        <translation>Twoje konto zostanie usunięte z tego klienta Telrei, ale pozostaniesz połączony z innymi klientami.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="220"/>
@@ -301,7 +301,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="222"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://sip.linphone.org</extracomment>
-        <translation>Jeśli chcesz trwale usunąć swoje konto, przejdź do: https://subscribe.linphone.org</translation>
+        <translation>Jeśli chcesz trwale usunąć swoje konto, przejdź do: support@telrei.com</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="131"/>
@@ -740,7 +740,7 @@
         <location filename="../../core/App.cpp" line="989"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Określ plik konfiguracyjny linphone, który ma zostać pobrany. Zostanie on połączony z bieżącą konfiguracją.</translation>
+        <translation>Określ plik konfiguracyjny Telrei, który ma zostać pobrany. Zostanie on połączony z bieżącą konfiguracją.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="991"/>
@@ -1940,7 +1940,7 @@
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="20"/>
         <source>settings_contacts_carddav_subtitle</source>
         <extracomment>&quot;Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.&quot;</extracomment>
-        <translation>Dodaj książkę adresową CardDAV, aby zsynchronizować kontakty Linphone z książką adresową innej firmy.</translation>
+        <translation>Dodaj książkę adresową CardDAV, aby zsynchronizować kontakty Telrei z książką adresową innej firmy.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="31"/>
@@ -3238,7 +3238,7 @@ Error</extracomment>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="22"/>
         <source>settings_contacts_carddav_subtitle</source>
-        <translation>Dodaj książkę adresową CardDAV, aby zsynchronizować kontakty Linphone z książką adresową innej firmy.</translation>
+        <translation>Dodaj książkę adresową CardDAV, aby zsynchronizować kontakty Telrei z książką adresową innej firmy.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="42"/>
@@ -4160,6 +4160,10 @@ Error</extracomment>
 </context>
 <context>
     <name>LoginPage</name>
+    <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="31"/>
         <source>return_accessible_name</source>
@@ -5462,6 +5466,10 @@ Error</extracomment>
 </context>
 <context>
     <name>SIPLoginPage</name>
+    <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>

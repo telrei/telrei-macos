@@ -343,7 +343,8 @@ bool ToolModel::createCall(const QString &sipAddress,
 		return false;
 	}
 	bool isConference = !!core->findConferenceInformationFromUri(address);
-	if (isConference) mediaEncryption = linphone::MediaEncryption::ZRTP;
+	Q_UNUSED(isConference)
+	mediaEncryption = linphone::MediaEncryption::SRTP; // Telrei is encrypted only
 
 	if (SettingsModel::dndEnabled(core->getConfig())) { // Force tones for outgoing calls when in DND mode (ringback,
 		                                                // dtmf, etc … ) disabled again when no more calls are running.

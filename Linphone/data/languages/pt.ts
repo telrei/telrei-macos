@@ -266,7 +266,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="188"/>
         <source>manage_account_delete_message</source>
-        <translation>Sua conta será desconectada deste cliente Linphone, mas você permanecerá conectado em outros aplicativos</translation>
+        <translation>Sua conta será desconectada deste cliente Telrei, mas você permanecerá conectado em outros aplicativos</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="207"/>
@@ -278,7 +278,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="209"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://sip.linphone.org</extracomment>
-        <translation>Se você deseja apagar sua conta permanentemente, acesse: https://subscribe.linphone.org</translation>
+        <translation>Se você deseja apagar sua conta permanentemente, acesse: support@telrei.com</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="266"/>
@@ -671,7 +671,7 @@
         <location filename="../../core/App.cpp" line="945"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Especifique o arquivo de configuração do Linphone a ser obtido. Ele será mesclado com a configuração atual.</translation>
+        <translation>Especifique o arquivo de configuração do Telrei a ser obtido. Ele será mesclado com a configuração atual.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="947"/>
@@ -3991,6 +3991,10 @@ Error</extracomment>
 <context>
     <name>LoginPage</name>
     <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="31"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -5263,6 +5267,10 @@ Error</extracomment>
 </context>
 <context>
     <name>SIPLoginPage</name>
+    <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>

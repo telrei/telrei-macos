@@ -403,7 +403,9 @@ linphone::MediaEncryption SettingsModel::getDefaultMediaEncryption() const {
 
 void SettingsModel::setDefaultMediaEncryption(const linphone::MediaEncryption encryption) {
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
-	CoreModel::getInstance()->getCore()->setMediaEncryption(encryption);
+	// Telrei is encrypted only: the calls always use SRTP
+	Q_UNUSED(encryption)
+	CoreModel::getInstance()->getCore()->setMediaEncryption(linphone::MediaEncryption::SRTP);
 	emit mediaEncryptionChanged();
 }
 
@@ -414,7 +416,9 @@ bool SettingsModel::getMediaEncryptionMandatory() const {
 
 void SettingsModel::setMediaEncryptionMandatory(bool mandatory) {
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
-	CoreModel::getInstance()->getCore()->setMediaEncryptionMandatory(mandatory);
+	// Telrei is encrypted only: this can't be turned off
+	Q_UNUSED(mandatory)
+	CoreModel::getInstance()->getCore()->setMediaEncryptionMandatory(true);
 	emit mediaEncryptionMandatoryChanged();
 }
 
@@ -952,7 +956,7 @@ QString SettingsModel::getAccountCreatorUrl() const {
 
 QString SettingsModel::getDefaultDomain() const {
 	return Utils::coreStringToAppString(
-	    mConfig->getString(SettingsModel::AppSection, "default_domain", "sip.linphone.org"));
+	    mConfig->getString(SettingsModel::AppSection, "default_domain", ""));
 }
 
 QString SettingsModel::getCallForwardToAddress() const {
@@ -1162,7 +1166,7 @@ DEFINE_GETSET_CONFIG(SettingsModel,
 						assistantHideCreateAccount,
 						AssistantHideCreateAccount,
 						"assistant_hide_create_account",
-						false)
+						true)
 DEFINE_GETSET_CONFIG(SettingsModel,
 						bool,
 						Bool,
@@ -1198,7 +1202,7 @@ DEFINE_GETSET_CONFIG(SettingsModel,
 						assistantGoDirectlyToThirdPartySipAccountLogin,
 						AssistantGoDirectlyToThirdPartySipAccountLogin,
 						"assistant_go_directly_to_third_party_sip_account_login",
-						false)
+						true)
 DEFINE_GETSET_CONFIG_STRING(SettingsModel,
 							assistantThirdPartySipAccountDomain,
 							AssistantThirdPartySipAccountDomain,

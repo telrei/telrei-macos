@@ -131,6 +131,7 @@ AbstractMainPage {
 				}
 			}
 			HelpIconLabelButton {
+				visible: false
 				Layout.fillWidth: true
 				iconSource: AppIcons.world
 				isLink: true

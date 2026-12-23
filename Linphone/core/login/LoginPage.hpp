@@ -58,6 +58,12 @@ signals:
 	void reasonChanged();
 
 private:
+	void loginOnServer(const QString &username,
+	                   const QString &password,
+	                   QString displayName,
+	                   QString domain,
+	                   QString serverUri);
+
 	linphone::RegistrationState mRegistrationState = linphone::RegistrationState::None;
 	QString mErrorMessage;
 	bool mBadIds = false;

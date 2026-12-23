@@ -100,6 +100,7 @@ AbstractSettingsLayout {
 					}
 				}
 				MediumButton {
+					visible: false // Telrei: logs stay on this computer
 					style: ButtonStyle.tertiary
                     //: "Partager les traces"
                     text: qsTr("settings_debug_share_logs_title")

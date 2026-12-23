@@ -46,6 +46,8 @@ list(APPEND _LINPHONEAPP_SOURCES
 
 	model/recorder/RecorderModel.cpp
 	
+	model/telrei/TelreiServerLookup.cpp
+	
 	model/tool/ToolModel.cpp
 	model/tool/VfsUtils.cpp
 

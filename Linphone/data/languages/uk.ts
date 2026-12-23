@@ -280,7 +280,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="188"/>
         <source>manage_account_delete_message</source>
-        <translation>Ваш обліковий запис буде видалено з цього клієнта Linphone, але ви залишитеся підключеними в інших клієнтах.</translation>
+        <translation>Ваш обліковий запис буде видалено з цього клієнта Telrei, але ви залишитеся підключеними в інших клієнтах.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="207"/>
@@ -292,7 +292,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="209"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://sip.linphone.org</extracomment>
-        <translation>Якщо ви хочете остаточно видалити свій обліковий запис, перейдіть за посиланням: https://subscribe.linphone.org</translation>
+        <translation>Якщо ви хочете остаточно видалити свій обліковий запис, перейдіть за посиланням: support@telrei.com</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="266"/>
@@ -716,7 +716,7 @@
         <location filename="../../core/App.cpp" line="945"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Вкажіть файл конфігурації linphone, який потрібно отримати. Він буде об&apos;єднаний з поточною конфігурацією.</translation>
+        <translation>Вкажіть файл конфігурації Telrei, який потрібно отримати. Він буде об&apos;єднаний з поточною конфігурацією.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="947"/>
@@ -1960,7 +1960,7 @@
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="19"/>
         <source>settings_contacts_carddav_subtitle</source>
         <extracomment>&quot;Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.&quot;</extracomment>
-        <translation>Додайте адресну книгу CardDAV, щоб синхронізувати контакти Linphone із адресною книгою стороннього виробника.</translation>
+        <translation>Додайте адресну книгу CardDAV, щоб синхронізувати контакти Telrei із адресною книгою стороннього виробника.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="30"/>
@@ -3213,7 +3213,7 @@ Error</extracomment>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="22"/>
         <source>settings_contacts_carddav_subtitle</source>
-        <translation>Додайте адресну книгу CardDAV, щоб синхронізувати контакти Linphone із адресною книгою стороннього виробника.</translation>
+        <translation>Додайте адресну книгу CardDAV, щоб синхронізувати контакти Telrei із адресною книгою стороннього виробника.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="42"/>
@@ -4130,6 +4130,10 @@ Error</extracomment>
 </context>
 <context>
     <name>LoginPage</name>
+    <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="31"/>
         <source>return_accessible_name</source>
@@ -5478,6 +5482,10 @@ Error</extracomment>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -5518,7 +5526,7 @@ Pour les activer dans un projet commercial, merci de nous contacter.</source>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="133"/>
         <source>assistant_third_party_sip_account_create_linphone_account</source>
         <extracomment>&quot;Créer un compte linphone&quot;</extracomment>
-        <translation>Створити обліковий запис Linphone</translation>
+        <translation>Створити обліковий запис Telrei</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="145"/>
@@ -5713,7 +5721,7 @@ Pour les activer dans un projet commercial, merci de nous contacter.</source>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="56"/>
         <source>manage_account_e2e_encrypted_mode_interoperable_summary</source>
         <extracomment>&quot;Ce mode vous permet de profiter de toute les fonctionnalités de Linphone, toute en restant interopérable avec n’importe qu’elle autre service SIP.&quot;</extracomment>
-        <translation>Цей режим дозволяє вам користуватися всіма функціями Linphone, залишаючись сумісним з будь-яким іншим SIP-сервісом.</translation>
+        <translation>Цей режим дозволяє вам користуватися всіма функціями Telrei, залишаючись сумісним з будь-яким іншим SIP-сервісом.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="76"/>

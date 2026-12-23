@@ -329,7 +329,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="227"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://subscribe.linphone.org</extracomment>
-        <translation>ຖ້າທ່ານຕ້ອງການລຶບບັນຊີຢ່າງຖາວອນ ກະລຸນາໄປທີ່: https://subscribe.linphone.org</translation>
+        <translation>ຖ້າທ່ານຕ້ອງການລຶບບັນຊີຢ່າງຖາວອນ ກະລຸນາໄປທີ່: support@telrei.com</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="131"/>
@@ -786,7 +786,7 @@
         <location filename="../../core/App.cpp" line="1192"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>ລະບຸໄຟລ໌ການຕັ້ງຄ່າ linphone ທີ່ຈະດຶງມາ.</translation>
+        <translation>ລະບຸໄຟລ໌ການຕັ້ງຄ່າ Telrei ທີ່ຈະດຶງມາ.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="1194"/>
@@ -2034,7 +2034,7 @@
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="20"/>
         <source>settings_contacts_carddav_subtitle</source>
         <extracomment>&quot;Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.&quot;</extracomment>
-        <translation>ເພີ່ມປຶ້ມລາຍຊື່ CardDAV ເພື່ອຊິງຄ໌ຜູ້ຕິດຕໍ່ Linphone ຂອງເຈົ້າກັບປຶ້ມລາຍຊື່ອື່ນ.</translation>
+        <translation>ເພີ່ມປຶ້ມລາຍຊື່ CardDAV ເພື່ອຊິງຄ໌ຜູ້ຕິດຕໍ່ Telrei ຂອງເຈົ້າກັບປຶ້ມລາຍຊື່ອື່ນ.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="32"/>
@@ -3540,7 +3540,7 @@ Error</extracomment>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="22"/>
         <source>settings_contacts_carddav_subtitle</source>
-        <translation>ເພີ່ມປຶ້ມລາຍຊື່ CardDAV ເພື່ອຊິງຄ໌ຜູ້ຕິດຕໍ່ Linphone ຂອງເຈົ້າກັບປຶ້ມລາຍຊື່ອື່ນ.</translation>
+        <translation>ເພີ່ມປຶ້ມລາຍຊື່ CardDAV ເພື່ອຊິງຄ໌ຜູ້ຕິດຕໍ່ Telrei ຂອງເຈົ້າກັບປຶ້ມລາຍຊື່ອື່ນ.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="42"/>
@@ -4524,6 +4524,10 @@ Error</extracomment>
 </context>
 <context>
     <name>LoginPage</name>
+    <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="31"/>
         <source>return_accessible_name</source>
@@ -6069,6 +6073,10 @@ Error</extracomment>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -6109,7 +6117,7 @@ Pour les activer dans un projet commercial, merci de nous contacter.</source>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="133"/>
         <source>assistant_third_party_sip_account_create_linphone_account</source>
         <extracomment>&quot;Créer un compte linphone&quot;</extracomment>
-        <translation>ສ້າງບັນຊີ Linphone</translation>
+        <translation>ສ້າງບັນຊີ Telrei</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="145"/>
@@ -6317,7 +6325,7 @@ Pour les activer dans un projet commercial, merci de nous contacter.</source>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="57"/>
         <source>manage_account_e2e_encrypted_mode_interoperable_summary</source>
         <extracomment>&quot;Ce mode vous permet de profiter de toute les fonctionnalités de Linphone, toute en restant interopérable avec n’importe qu’elle autre service SIP.&quot;</extracomment>
-        <translation>ໂໝດນີ້ຊ່ວຍໃຫ້ທ່ານນຳໃຊ້ທຸກຄຸນສົມບັດຂອງ Linphone ໄດ້, ພ້ອມທັງສາມາດເຮັດວຽກຮ່ວມກັບບໍລິການ SIP ອື່ນໆໄດ້.</translation>
+        <translation>ໂໝດນີ້ຊ່ວຍໃຫ້ທ່ານນຳໃຊ້ທຸກຄຸນສົມບັດຂອງ Telrei ໄດ້, ພ້ອມທັງສາມາດເຮັດວຽກຮ່ວມກັບບໍລິການ SIP ອື່ນໆໄດ້.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="77"/>

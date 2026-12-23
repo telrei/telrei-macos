@@ -35,6 +35,7 @@
 #include "model/account/AccountModel.hpp"
 #include "model/call/CallModel.hpp"
 #include "model/tool/ToolModel.hpp"
+#include "model/telrei/TelreiServerLookup.hpp"
 #include "tool/Utils.hpp"
 
 // =============================================================================
@@ -60,6 +61,19 @@ CoreModel::~CoreModel() {
 		oidc->deleteLater();
 	}
 	mOpenIdConnections.clear();
+}
+
+// Telrei: call id of the page or bell that was answered by itself, empty when there is none
+static std::string gTelreiPageCallId;
+
+// Telrei: the phone system marks pages and bells with an auto answer header
+static bool telreiIsPage(const std::shared_ptr<linphone::Call> &call) {
+	auto params = call->getRemoteParams();
+	if (!params) return false;
+	auto callInfo = Utils::coreStringToAppString(params->getCustomHeader("Call-Info")).toLower();
+	auto alertInfo = Utils::coreStringToAppString(params->getCustomHeader("Alert-Info")).toLower();
+	return callInfo.contains("answer-after") || alertInfo.contains("auto answer") ||
+	       alertInfo.contains("autoanswer") || alertInfo.contains("auto-answer") || alertInfo.contains("ring answer");
 }
 
 std::shared_ptr<CoreModel> CoreModel::create(const QString &configPath, QThread *parent) {
@@ -89,8 +103,14 @@ void CoreModel::start() {
 	auto config = mCore->getConfig();
 	QString userAgent = ToolModel::computeUserAgent(config);
 	mCore->setUserAgent(Utils::appStringToCoreString(userAgent), LINPHONESDK_VERSION);
+	// Telrei is encrypted only: TLS for signaling, SRTP for audio, on every start
+	mCore->setMediaEncryption(linphone::MediaEncryption::SRTP);
+	mCore->setMediaEncryptionMandatory(true);
 	mCore->start();
+	mCore->setMediaEncryption(linphone::MediaEncryption::SRTP);
+	mCore->setMediaEncryptionMandatory(true);
 	migrate();
+	TelreiServerLookup::refreshAccounts();
 	setPathAfterStart();
 	if (SettingsModel::clearLocalLdapFriendsUponStartup(config)) {
 		// Remove ldap friends cache list. If not, old stored friends will take priority on merge and will not be
@@ -504,9 +524,25 @@ void CoreModel::onCallStateChanged(const std::shared_ptr<linphone::Core> &core,
 		});
 	}
 #endif
+	// Telrei: a page or bell that was answered by itself plays with the mic muted
+	if (!gTelreiPageCallId.empty() && call->getCallLog()->getCallId() == gTelreiPageCallId) {
+		if (state == linphone::Call::State::Connected) call->setMicrophoneMuted(true);
+		else if (state == linphone::Call::State::StreamsRunning || state == linphone::Call::State::End ||
+		         state == linphone::Call::State::Error) {
+			if (state == linphone::Call::State::StreamsRunning) call->setMicrophoneMuted(true);
+			gTelreiPageCallId.clear();
+		}
+	}
 	if (state == linphone::Call::State::IncomingReceived) {
 		bool autoAnswered = false;
-		if (SettingsModel::getInstance()->getAutoAnswerEnabled()) {
+		if (telreiIsPage(call) && core->getCallsNb() <= 1) {
+			lInfo() << log().arg("Telrei page detected, answering it automatically");
+			gTelreiPageCallId = call->getCallLog()->getCallId();
+			call->acceptWithParams(CallModel::createAcceptParams(call, false));
+			autoAnswered = true;
+			auto callId = Utils::coreStringToAppString(call->getCallLog()->getCallId());
+			App::postCoreAsync([callId]() { openAutoAnsweredCallView(callId, true); });
+		} else if (SettingsModel::getInstance()->getAutoAnswerEnabled()) {
 			auto toAccount = ToolModel::findAccount(call->getToAddress());
 			auto toAccountModel = toAccount ? Utils::makeQObject_ptr<AccountModel>(toAccount) : nullptr;
 			if (toAccountModel && !toAccountModel->getNotificationsAllowed()) {

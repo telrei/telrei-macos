@@ -375,7 +375,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="227"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://subscribe.linphone.org</extracomment>
-        <translation>Hesabınızı kalıcı olarak silmek isterseniz şu adrese gidin: https://subscribe.linphone.org</translation>
+        <translation>Hesabınızı kalıcı olarak silmek isterseniz şu adrese gidin: support@telrei.com</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="131"/>
@@ -776,7 +776,7 @@
         <location filename="../../core/App.cpp" line="517"/>
         <source>info_popup_new_version_available_message</source>
         <extracomment>A new version of Linphone (%1) is available. %2</extracomment>
-        <translation>Linphone&apos;un yeni bir sürümü (%1) mevcut. %2</translation>
+        <translation>Telrei&apos;un yeni bir sürümü (%1) mevcut. %2</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="525"/>
@@ -822,7 +822,7 @@
         <location filename="../../core/App.cpp" line="1201"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Alınacak linphone yapılandırma dosyasını belirtin. Mevcut yapılandırmayla birleştirilecektir.</translation>
+        <translation>Alınacak Telrei yapılandırma dosyasını belirtin. Mevcut yapılandırmayla birleştirilecektir.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="1203"/>
@@ -4897,6 +4897,10 @@ Error</extracomment>
 <context>
     <name>LoginPage</name>
     <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="31"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -6691,6 +6695,10 @@ Error</extracomment>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -6731,7 +6739,7 @@ Ticari bir projede bunları etkinleştirmek için lütfen bizimle iletişime ge�
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="133"/>
         <source>assistant_third_party_sip_account_create_linphone_account</source>
         <extracomment>&quot;Créer un compte linphone&quot;</extracomment>
-        <translation>Linphone hesabı oluştur</translation>
+        <translation>Telrei hesabı oluştur</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="145"/>
@@ -6771,7 +6779,7 @@ Ticari bir projede bunları etkinleştirmek için lütfen bizimle iletişime ge�
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="224"/>
         <source>sip_address_domain_tooltip</source>
         <extracomment>&quot;Domaine de votre identité SIP (ex: sip.example.com)&quot;</extracomment>
-        <translation>SIP kimliğinizin alan adı (örn: sip.linphone.org)</translation>
+        <translation>SIP kimliğinizin alan adı (örn: sip.Telrei.org)</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="248"/>

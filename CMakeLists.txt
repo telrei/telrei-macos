@@ -71,8 +71,8 @@ endif()
 
 set(CMAKE_INSTALL_PREFIX "${APPLICATION_OUTPUT_DIR}")
 
-set(LINPHONEAPP_APPLICATION_NAME "Linphone" CACHE STRING "Application name" )
-set(LINPHONEAPP_EXECUTABLE_NAME "linphone" CACHE STRING "Executable name" )
+set(LINPHONEAPP_APPLICATION_NAME "Telrei" CACHE STRING "Application name" )
+set(LINPHONEAPP_EXECUTABLE_NAME "telrei" CACHE STRING "Executable name" )
 
 # Include application_info.cmake here as the LINPHONEAPP_APPLICATION_NAME variable must be known as it is set to the APPLICATION_NAME variable.
 include(Linphone/application_info.cmake)
@@ -179,7 +179,7 @@ add_option(OPTION_LIST ENABLE_UNIT_TESTS "Enable unit test of SDK." OFF)
 add_option(OPTION_LIST ENABLE_VIDEO "Enable Video support." YES)
 add_option(OPTION_LIST ENABLE_WINDOWS_TOOLS_CHECK "Enable tools checks on Windows for auto install." OFF)
 add_option(OPTION_LIST ENABLE_WINDOWS_MSI "Package the Windows application as an MSI built with WiX instead of an NSIS installer." ON)
-add_option(OPTION_LIST ENABLE_CRASH_HANDLER "Enable Crash Handler" YES)
+add_option(OPTION_LIST ENABLE_CRASH_HANDLER "Enable Crash Handler (off for Telrei: crash reports never go to another company)" NO)
 
 add_cache(OPTION_LIST LINPHONE_SDK_MAKE_RELEASE_FILE_URL "Make a RELEASE file that work along check_version and use this URL" "")
 

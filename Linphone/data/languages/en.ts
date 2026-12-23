@@ -365,7 +365,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="280"/>
         <source>manage_account_delete_message</source>
-        <translation>Your account will be removed from this Linphone client, but you will remain connected on your other clients</translation>
+        <translation>Your account will be removed from this Telrei client, but you will remain connected on your other clients</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="300"/>
@@ -377,7 +377,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="302"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://subscribe.linphone.org</extracomment>
-        <translation>If you wish to permanently delete your account, go to: https://subscribe.linphone.org</translation>
+        <translation>If you wish to permanently delete your account, contact support@telrei.com</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="75"/>
@@ -780,7 +780,7 @@
         <location filename="../../core/App.cpp" line="519"/>
         <source>info_popup_new_version_available_message</source>
         <extracomment>A new version of Linphone (%1) is available. %2</extracomment>
-        <translation>A new version of Linphone (%1) is available. %2</translation>
+        <translation>A new version of Telrei (%1) is available. %2</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="527"/>
@@ -826,7 +826,7 @@
         <location filename="../../core/App.cpp" line="1254"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Specify the linphone configuration file to be fetched. It will be merged with the current configuration.</translation>
+        <translation>Specify the Telrei configuration file to be fetched. It will be merged with the current configuration.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="1256"/>
@@ -2245,7 +2245,7 @@
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="20"/>
         <source>settings_contacts_carddav_subtitle</source>
         <extracomment>&quot;Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.&quot;</extracomment>
-        <translation>Add a CardDAV address book to sync your Linphone contacts with a third-party address book.</translation>
+        <translation>Add a CardDAV address book to sync your Telrei contacts with a third-party address book.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="32"/>
@@ -3886,7 +3886,7 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="22"/>
         <source>settings_contacts_carddav_subtitle</source>
-        <translation>Add a CardDAV address book to sync your Linphone contacts with a third-party address book.</translation>
+        <translation>Add a CardDAV address book to sync your Telrei contacts with a third-party address book.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="42"/>
@@ -4786,12 +4786,12 @@ Expiration : %1</translation>
     <message>
         <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="139"/>
         <source>global_shortcuts_already_used_message</source>
-        <translation>The %1 (answer) and %2 (decline) shortcuts will only work in the Linphone window, because another application already uses them.</translation>
+        <translation>The %1 (answer) and %2 (decline) shortcuts will only work in the Telrei window, because another application already uses them.</translation>
     </message>
     <message>
         <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="141"/>
         <source>global_shortcuts_unavailable_message</source>
-        <translation>Linphone could not register the %1 (answer) and %2 (decline) shortcuts with your system: they will only work in the Linphone window.</translation>
+        <translation>Telrei could not register the %1 (answer) and %2 (decline) shortcuts with your system: they will only work in the Telrei window.</translation>
     </message>
     <message>
         <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="145"/>
@@ -4801,7 +4801,7 @@ Expiration : %1</translation>
     <message>
         <location filename="../../tool/accessibility/KeyboardShortcuts.cpp" line="140"/>
         <source>global_shortcuts_wayland_message</source>
-        <translation>The %1 (answer) and %2 (decline) shortcuts will only work in the Linphone window, because your Wayland session does not allow global shortcuts.</translation>
+        <translation>The %1 (answer) and %2 (decline) shortcuts will only work in the Telrei window, because your Wayland session does not allow global shortcuts.</translation>
     </message>
 </context>
 <context>
@@ -5040,6 +5040,10 @@ Expiration : %1</translation>
 </context>
 <context>
     <name>LoginPage</name>
+    <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="34"/>
         <source>return_accessible_name</source>
@@ -6914,6 +6918,10 @@ Expiration : %1</translation>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -6954,7 +6962,7 @@ To enable them in a commercial project, please contact us.</translation>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="136"/>
         <source>assistant_third_party_sip_account_create_linphone_account</source>
         <extracomment>&quot;Créer un compte linphone&quot;</extracomment>
-        <translation>Create a linphone account</translation>
+        <translation>Create a Telrei account</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="148"/>
@@ -7162,7 +7170,7 @@ To enable them in a commercial project, please contact us.</translation>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="59"/>
         <source>manage_account_e2e_encrypted_mode_interoperable_summary</source>
         <extracomment>&quot;Ce mode vous permet de profiter de toute les fonctionnalités de Linphone, toute en restant interopérable avec n’importe qu’elle autre service SIP.&quot;</extracomment>
-        <translation>This mode allows you to benefit from all the features of Linphone, while remaining interoperable with any other SIP service.</translation>
+        <translation>This mode allows you to benefit from all the features of Telrei, while remaining interoperable with any other SIP service.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="79"/>

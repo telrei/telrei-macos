@@ -57,6 +57,18 @@ std::shared_ptr<linphone::Account> AccountManager::createAccount(const QString &
 	return core->createAccount(core->createAccountParams());
 }
 
+// Telrei: removes every saved password for this extension. Once a server has answered, the SDK can keep an
+// entry with the realm filled in, and it prefers that one over a newer entry.
+static void
+forgetSavedPasswords(const std::shared_ptr<linphone::Core> &core, const QString &username, const QString &domain) {
+	for (const auto &info : core->getAuthInfoList()) {
+		if (Utils::coreStringToAppString(info->getUsername()) != username) continue;
+		if (!Utils::coreStringToAppString(info->getDomain()).compare(domain, Qt::CaseInsensitive) ||
+		    !Utils::coreStringToAppString(info->getRealm()).compare(domain, Qt::CaseInsensitive))
+			core->removeAuthInfo(info);
+	}
+}
+
 bool AccountManager::login(QString username,
                            QString password,
                            QString displayName,
@@ -69,10 +81,10 @@ bool AccountManager::login(QString username,
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
 	auto core = CoreModel::getInstance()->getCore();
 	auto factory = linphone::Factory::get();
-	QString assistantFile = (!QString::compare(domain, "sip.linphone.org", Qt::CaseInsensitive) || domain.isEmpty())
-	                            ? "use-app-sip-account.rc"
-	                            : "use-other-sip-account.rc";
-	auto account = createAccount(assistantFile);
+	auto account = createAccount("use-other-sip-account.rc");
+	// Telrei is encrypted only: TLS for signaling, SRTP for audio
+	core->setMediaEncryption(linphone::MediaEncryption::SRTP);
+	core->setMediaEncryptionMandatory(true);
 	auto params = account->getParams()->clone();
 	// Sip address.
 	auto identity = params->getIdentityAddress()->clone();
@@ -84,10 +96,6 @@ bool AccountManager::login(QString username,
 	auto otherAccounts = core->getAccountList();
 	for (auto otherAccount : otherAccounts) {
 		auto otherParams = otherAccount->getParams();
-		if (domain.isEmpty()) {
-			lDebug() << "domain is empty, setting \"sip.linphone.org\" by default";
-			domain = "sip.linphone.org";
-		}
 		if (!QString::compare(Utils::coreStringToAppString(otherParams->getIdentityAddress()->getUsername()), username,
 		                      Qt::CaseInsensitive) &&
 		    !QString::compare(Utils::coreStringToAppString(otherParams->getDomain()), domain, Qt::CaseInsensitive)) {
@@ -154,6 +162,8 @@ bool AccountManager::login(QString username,
 		*errorMessage = tr("assistant_account_login_params_configuration_error");
 		return false;
 	}
+	// Telrei: always use the password that was just entered, never one left from an earlier try
+	forgetSavedPasswords(core, username, domain);
 	auto authInfo = factory->createAuthInfo(Utils::appStringToCoreString(username),     // Username.
 	                                        Utils::appStringToCoreString(connectionId), // User ID.
 	                                        Utils::appStringToCoreString(password),     // Password.
@@ -180,6 +190,9 @@ bool AccountManager::login(QString username,
 				        else errorMessage = tr("assistant_account_login_error");
 				        AccessibilityHelper::announceMessage(errorMessage);
 				        mAccountModel->removeAccount();
+				        core->removeAuthInfo(authInfo);
+				        forgetSavedPasswords(core, Utils::coreStringToAppString(authInfo->getUsername()),
+				                             Utils::coreStringToAppString(authInfo->getDomain()));
 			        } else if (state == linphone::RegistrationState::Ok) {
 				        core->setDefaultAccount(account);
 				        emit mAccountModel->removeListener();

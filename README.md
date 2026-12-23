@@ -1,3 +1,11 @@
+# Telrei for Mac
+
+Telrei for Mac is a modified version of [linphone-desktop](https://github.com/BelledonneCommunications/linphone-desktop) 6.2.6 by Belledonne Communications, released under the same GNU GPLv3 license. It is not made or endorsed by Belledonne Communications.
+
+What is different: Telrei name and artwork, a sign in with extension, password and domain, the server found through DNS, calls always encrypted (TLS and SRTP), pages answered by themselves, no crash or log uploads.
+
+The original README follows.
+
 # Linphone Desktop
 
 Linphone is an open source softphone for voice and video over IP calling and instant messaging.

@@ -3976,6 +3976,10 @@ Error</extracomment>
 <context>
     <name>LoginPage</name>
     <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="31"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -5233,6 +5237,10 @@ Error</extracomment>
 </context>
 <context>
     <name>SIPLoginPage</name>
+    <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>

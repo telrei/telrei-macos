@@ -43,7 +43,7 @@ LoginLayout {
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
                 //: Compte SIP tiers
-                text: qsTr("assistant_login_third_party_sip_account_title")
+                text: applicationName
 				font {
                     pixelSize: Typography.h1.pixelSize
                     weight: Typography.h1.weight
@@ -116,7 +116,7 @@ LoginLayout {
 						id: openLinkButton
 						Layout.alignment: Qt.AlignCenter
                         Layout.topMargin: Utils.getSizeWithScreenRatio(18)
-						text: "linphone.org/contact"
+						text: "telrei.com"
 						style: ButtonStyle.secondary
 						Accessible.role: Accessible.Link
 						onClicked: {
@@ -190,7 +190,7 @@ LoginLayout {
 							FormItemLayout {
 								id: username
 								//: "Nom d'utilisateur"
-								label: qsTr("username")
+								label: qsTr("telrei_extension")
 								mandatory: true
 								enableErrorText: true
 								Layout.fillWidth: true
@@ -200,7 +200,7 @@ LoginLayout {
 									width: parent.width
 									KeyNavigation.down: passwordEdit
 									//: "%1 mandatory"
-									Accessible.name: qsTr("mandatory_field_accessible_name").arg(qsTr("username"))
+									Accessible.name: qsTr("mandatory_field_accessible_name").arg(qsTr("telrei_extension"))
 								}
 							}
 							FormItemLayout {
@@ -223,14 +223,12 @@ LoginLayout {
 								id: domain
 								//: "Domaine"
 								label: qsTr("sip_address_domain")
-								//: "Domaine de votre identité SIP (ex: sip.example.com)"
-								tooltip: qsTr("sip_address_domain_tooltip")
 								mandatory: true
 								enableErrorText: true
 								Layout.fillWidth: true
 								contentItem: TextField {
 									id: domainEdit
-									placeholderText: "sip.example.com"
+									placeholderText: "yourcompany.telrei.com"
 									isError: domain.errorTextVisible
 									initialText: SettingsCpp.assistantThirdPartySipAccountDomain
 									width: parent.width
@@ -247,6 +245,7 @@ LoginLayout {
 								}
 							}
 							FormItemLayout {
+								visible: false // Telrei: only extension, password and domain
 								//: Nom d'affichage
 								label: qsTr("sip_address_display_name")
 								Layout.fillWidth: true
@@ -259,6 +258,7 @@ LoginLayout {
 								}
 							}
 							FormItemLayout {
+								visible: false // Telrei: only extension, password and domain
 								//: "Transport"
 								label: qsTr("transport")
 								Layout.fillWidth: true
@@ -379,6 +379,7 @@ LoginLayout {
 					}
 				}
 				ColumnLayout {
+					visible: false // Telrei: DNS names the server
 					Layout.preferredWidth: Utils.getSizeWithScreenRatio(360)
 					Layout.fillHeight: true
 					spacing: Utils.getSizeWithScreenRatio(22)

@@ -119,6 +119,7 @@ AbstractSettingsLayout {
 					}
 				}
 				ComboSetting {
+					enabled: false
 					Layout.fillWidth: true
 					Layout.preferredWidth: parent.width
 					entries: SettingsCpp.mediaEncryptions
@@ -129,6 +130,7 @@ AbstractSettingsLayout {
 				}
 			}
 			SwitchSetting {
+				enabled: false
 				Layout.fillWidth: true
                 //: Media encryption mandatory
                 titleText: qsTr("settings_advanced_media_encryption_mandatory_title")

@@ -280,7 +280,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="188"/>
         <source>manage_account_delete_message</source>
-        <translation>Váš účet bude z tohoto klienta Linphone odstraněn, ale v ostatních klientech zůstanete připojeni</translation>
+        <translation>Váš účet bude z tohoto klienta Telrei odstraněn, ale v ostatních klientech zůstanete připojeni</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="207"/>
@@ -292,7 +292,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="209"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://sip.linphone.org</extracomment>
-        <translation>Pokud chcete trvale smazat vás účet, jděte na: https://subscribe.linphone.org</translation>
+        <translation>Pokud chcete trvale smazat vás účet, jděte na: support@telrei.com</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="266"/>
@@ -820,7 +820,7 @@
     <message>
         <location filename="../../core/App.cpp" line="459"/>
         <source>info_popup_new_version_available_message</source>
-        <translation>Nová verze Linphone (%1) je k dispozici. %2</translation>
+        <translation>Nová verze Telrei (%1) je k dispozici. %2</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="465"/>
@@ -2131,7 +2131,7 @@
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="19"/>
         <source>settings_contacts_carddav_subtitle</source>
         <extracomment>&quot;Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.&quot;</extracomment>
-        <translation>Přidáním adresáře CardDAV můžete synchronizovat kontakty Linphone s adresářem třetí strany.</translation>
+        <translation>Přidáním adresáře CardDAV můžete synchronizovat kontakty Telrei s adresářem třetí strany.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="30"/>
@@ -3630,7 +3630,7 @@ Chystáte se zavolat na &quot;%1&quot;, chcete pokračovat?</translation>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="22"/>
         <source>settings_contacts_carddav_subtitle</source>
-        <translation>Přidáním adresáře CardDAV můžete synchronizovat kontakty Linphone s adresářem třetí strany.</translation>
+        <translation>Přidáním adresáře CardDAV můžete synchronizovat kontakty Telrei s adresářem třetí strany.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="42"/>
@@ -4594,6 +4594,10 @@ Expirace : %1</translation>
 </context>
 <context>
     <name>LoginPage</name>
+    <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="31"/>
         <source>return_accessible_name</source>
@@ -6088,6 +6092,10 @@ Expirace : %1</translation>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -6128,7 +6136,7 @@ Chcete-li je povolit v komerčním projektu, kontaktujte nás.</translation>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="133"/>
         <source>assistant_third_party_sip_account_create_linphone_account</source>
         <extracomment>&quot;Créer un compte linphone&quot;</extracomment>
-        <translation>Vytvořit účet Linphone</translation>
+        <translation>Vytvořit účet Telrei</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="145"/>
@@ -6333,7 +6341,7 @@ Chcete-li je povolit v komerčním projektu, kontaktujte nás.</translation>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="56"/>
         <source>manage_account_e2e_encrypted_mode_interoperable_summary</source>
         <extracomment>&quot;Ce mode vous permet de profiter de toute les fonctionnalités de Linphone, toute en restant interopérable avec n’importe qu’elle autre service SIP.&quot;</extracomment>
-        <translation>Tento režim umožňuje využívat všechny funkce Linphone a zároveň je interoperabilní s jakoukoli jinou SIP službou.</translation>
+        <translation>Tento režim umožňuje využívat všechny funkce Telrei a zároveň je interoperabilní s jakoukoli jinou SIP službou.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="76"/>

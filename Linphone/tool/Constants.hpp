@@ -55,33 +55,33 @@ public:
 
 	static constexpr int VersionUpdateCheckInterval = 86400000; // 24 hours in milliseconds.
 
-	static constexpr char DefaultXmlrpcUri[] = "https://subscribe.linphone.org:444/wizard.php";
+	static constexpr char DefaultXmlrpcUri[] = "";
 	static constexpr char DefaultUploadLogsServer[] =
-	    "https://files.linphone.org:443/http-file-transfer-server/hft.php";
+	    "";
 	static constexpr char RetiredUploadLogsServer[] = "https://www.linphone.org:444/lft.php";
 	static constexpr char DefaultContactMessageExpireValue[] = "2419200";
 	static constexpr char DefaultContactParametersOnRemove[] = "message-expires=0";
 	static constexpr int DefaultExpires = 600;
 	static constexpr int DefaultPublishExpires = 120;
-	static constexpr char DownloadUrl[] = "https://www.linphone.org/technical-corner/linphone";
-	static constexpr char VersionCheckReleaseUrl[] = "https://download.linphone.org/releases";
-	static constexpr char VersionCheckNightlyUrl[] = "https://download.linphone.org/snapshots";
-	static constexpr char PasswordRecoveryUrl[] = "https://subscribe.linphone.org/recovery/email";
-	static constexpr char CguUrl[] = "https://www.linphone.org/en/terms-of-use/";
-	static constexpr char PrivatePolicyUrl[] = "https://www.linphone.org/en/privacy-policy/";
-	static constexpr char ContactUrl[] = "https://www.linphone.org/contact";
-	static constexpr char TranslationUrl[] = "https://weblate.linphone.org/projects/linphone-desktop/";
+	static constexpr char DownloadUrl[] = "https://telrei.com";
+	static constexpr char VersionCheckReleaseUrl[] = "";
+	static constexpr char VersionCheckNightlyUrl[] = "";
+	static constexpr char PasswordRecoveryUrl[] = "https://telrei.com";
+	static constexpr char CguUrl[] = "https://telrei.com";
+	static constexpr char PrivatePolicyUrl[] = "https://telrei.com/privacy";
+	static constexpr char ContactUrl[] = "https://telrei.com";
+	static constexpr char TranslationUrl[] = "https://telrei.com";
 
 	static constexpr int MaxMosaicParticipants =
 	    6; // From 7, the mosaic quality will be limited to avoid useless computations
 
 	static constexpr char LinphoneBZip2_exe[] = "https://download.linphone.org/releases/windows/tools/bzip2/bzip2.exe";
 	static constexpr char LinphoneBZip2_dll[] = "https://download.linphone.org/releases/windows/tools/bzip2/bzip2.dll";
-	static constexpr char DefaultRlsUri[] = "sips:rls@sip.linphone.org";
-	static constexpr char DefaultLogsEmail[] = "linphone-desktop@belledonne-communications.com";
+	static constexpr char DefaultRlsUri[] = "";
+	static constexpr char DefaultLogsEmail[] = "support@telrei.com";
 
-	static constexpr char DefaultFlexiAPIURL[] = "https://subscribe.linphone.org/api/"; // Need "/" at the end
-	static constexpr char RemoteProvisioningURL[] = "https://subscribe.linphone.org/api/provisioning";
+	static constexpr char DefaultFlexiAPIURL[] = ""; // Need "/" at the end
+	static constexpr char RemoteProvisioningURL[] = "";
 	static constexpr char RemoteProvisioningBasicAuth[] = "";
 	// OAuth2 settings
 	static constexpr char OAuth2AuthorizationUrl[] = "";
@@ -108,9 +108,9 @@ public:
 	    "(sip|sips):[[:alnum:]]+[.]*[[[:alnum:]]+[.]*[[:alnum:]]+]*:?[0-9]*?;transport=(tls|tcp|udp|dtls)");
 
 	// For Webviews
-	static constexpr char DefaultAssistantRegistrationUrl[] = "https://subscribe.linphone.org/register";
-	static constexpr char DefaultAssistantLoginUrl[] = "https://subscribe.linphone.org/login";
-	static constexpr char DefaultAssistantLogoutUrl[] = "https://subscribe.linphone.org/logout";
+	static constexpr char DefaultAssistantRegistrationUrl[] = "";
+	static constexpr char DefaultAssistantLoginUrl[] = "";
+	static constexpr char DefaultAssistantLogoutUrl[] = "";
 	static constexpr char DefaultRouteAddress[] = "sip:sip.linphone.org;transport=tls";
 
 	//--------------
@@ -130,11 +130,11 @@ public:
 	static constexpr char AppIconsPath[] = ":/data/image/";
 	static constexpr char ApplicationMinimalQtVersion[] = "6.10.0";
 	static constexpr char DefaultConferenceURI[] =
-	    "sip:conference-factory@sip.linphone.org"; // Default for a Linphone account
+	    ""; // Default for a Linphone account
 	static constexpr char DefaultVideoConferenceURI[] =
-	    "sip:videoconference-factory@sip.linphone.org"; // Default for a Linphone account
+	    ""; // Default for a Linphone account
 	static constexpr char DefaultLimeServerURL[] =
-	    "https://lime.linphone.org/lime-server/lime-server.php"; // Default for a Linphone account
+	    ""; // Default for a Linphone account
 
 	static constexpr char PathAssistantConfig[] = "/" EXECUTABLE_NAME "/assistant/";
 	static constexpr char PathAvatars[] = "/avatars/";

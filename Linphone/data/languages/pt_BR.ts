@@ -280,7 +280,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="188"/>
         <source>manage_account_delete_message</source>
-        <translation>Sua conta será removida deste cliente Linphone, mas você continuará conectado em seus outros clientes</translation>
+        <translation>Sua conta será removida deste cliente Telrei, mas você continuará conectado em seus outros clientes</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="207"/>
@@ -292,7 +292,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="209"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://sip.linphone.org</extracomment>
-        <translation>Se deseja excluir sua conta permanentemente, acesse: https://subscribe.linphone.org</translation>
+        <translation>Se deseja excluir sua conta permanentemente, acesse: support@telrei.com</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="266"/>
@@ -720,7 +720,7 @@
         <location filename="../../core/App.cpp" line="945"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Especifique o arquivo de configuração do Linphone a ser obtido. Ele será mesclado com a configuração atual.</translation>
+        <translation>Especifique o arquivo de configuração do Telrei a ser obtido. Ele será mesclado com a configuração atual.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="947"/>
@@ -1999,7 +1999,7 @@
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="19"/>
         <source>settings_contacts_carddav_subtitle</source>
         <extracomment>&quot;Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.&quot;</extracomment>
-        <translation>Adicione um catálogo de endereços CardDAV para sincronizar seus contatos do Linphone com um catálogo de endereços de terceiros.</translation>
+        <translation>Adicione um catálogo de endereços CardDAV para sincronizar seus contatos do Telrei com um catálogo de endereços de terceiros.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="30"/>
@@ -3410,7 +3410,7 @@ Você está prestes a ligar para &quot;%1&quot;. Deseja continuar?</translation>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="22"/>
         <source>settings_contacts_carddav_subtitle</source>
-        <translation>Adicione um catálogo de endereços CardDAV para sincronizar seus contatos do Linphone com um catálogo de endereços de terceiros.</translation>
+        <translation>Adicione um catálogo de endereços CardDAV para sincronizar seus contatos do Telrei com um catálogo de endereços de terceiros.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="42"/>
@@ -4356,6 +4356,10 @@ Expiração: %1</translation>
 </context>
 <context>
     <name>LoginPage</name>
+    <message>
+        <source>telrei_domain_not_found</source>
+        <translation>We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="31"/>
         <source>return_accessible_name</source>
@@ -5766,6 +5770,10 @@ Expiração: %1</translation>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>telrei_extension</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -5806,7 +5814,7 @@ Para habilitá-las em um projeto comercial, por favor, entre em contato conosco.
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="133"/>
         <source>assistant_third_party_sip_account_create_linphone_account</source>
         <extracomment>&quot;Créer un compte linphone&quot;</extracomment>
-        <translation>Criar uma conta Linphone</translation>
+        <translation>Criar uma conta Telrei</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="145"/>
@@ -6011,7 +6019,7 @@ Para habilitá-las em um projeto comercial, por favor, entre em contato conosco.
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="56"/>
         <source>manage_account_e2e_encrypted_mode_interoperable_summary</source>
         <extracomment>&quot;Ce mode vous permet de profiter de toute les fonctionnalités de Linphone, toute en restant interopérable avec n’importe qu’elle autre service SIP.&quot;</extracomment>
-        <translation>Este modo permite que você desfrute de todas as funcionalidades do Linphone, mantendo interoperatividade com outros serviços SIP.</translation>
+        <translation>Este modo permite que você desfrute de todas as funcionalidades do Telrei, mantendo interoperatividade com outros serviços SIP.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="76"/>
