@@ -40,7 +40,7 @@ jobs:
           sw_vers; xcodebuild -version; sysctl -n hw.ncpu; df -h /
           brew install ninja nasm yasm doxygen ccache pkg-config || true
           python3 -m venv "$RUNNER_TEMP/py"
-          "$RUNNER_TEMP/py/bin/pip" install pystache six graphviz setuptools aqtinstall
+          "$RUNNER_TEMP/py/bin/pip" install pystache six graphviz setuptools meson aqtinstall
           echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
 
       - name: Qt
