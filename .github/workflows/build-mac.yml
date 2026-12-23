@@ -1,0 +1,139 @@
+name: Build Telrei for Mac
+
+on:
+  push:
+    branches: [ telrei ]
+    paths-ignore: [ '**.md' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TELREI_VERSION: "1.0.0"
+  QT_VERSION: "6.10.1"
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Only the SDK is needed: the crash reporter (crashpad, gn, depot tools) is not used by Telrei
+      - name: Get the SDK
+        run: |
+          for i in 1 2 3; do
+            git submodule update --init --recursive --jobs 4 external/linphone-sdk && exit 0
+            sleep 30
+          done
+          exit 1
+
+      - name: Tools
+        run: |
+          sw_vers; xcodebuild -version; sysctl -n hw.ncpu; df -h /
+          brew install ninja nasm yasm doxygen ccache pkg-config || true
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install pystache six graphviz setuptools aqtinstall
+          echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
+
+      - name: Qt
+        run: |
+          "$RUNNER_TEMP/py/bin/aqt" install-qt mac desktop "$QT_VERSION" clang_64 -m qtnetworkauth qtshadertools qtmultimedia -O "$HOME/Qt"
+          QT="$HOME/Qt/$QT_VERSION/macos"
+          ls "$QT/lib/cmake" | head -5
+          echo "$QT/bin" >> "$GITHUB_PATH"
+          echo "Qt6_DIR=$QT/lib/cmake/Qt6" >> "$GITHUB_ENV"
+          echo "CMAKE_PREFIX_PATH=$QT" >> "$GITHUB_ENV"
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/Library/Caches/ccache
+          key: ccache-mac-${{ github.run_id }}
+          restore-keys: ccache-mac-
+
+      - name: Build
+        run: |
+          ccache -M 4G; ccache -z
+          mkdir -p build
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_BUILD_PARALLEL_LEVEL=$(sysctl -n hw.ncpu) \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=12.3 \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_OBJC_COMPILER_LAUNCHER=ccache -DCMAKE_OBJCXX_COMPILER_LAUNCHER=ccache \
+            -DPython3_ROOT_DIR="$RUNNER_TEMP/py" \
+            -DLINPHONEAPP_MACOS_ARCHS=arm64 \
+            -DLINPHONEAPP_APPLICATION_NAME=Telrei -DLINPHONEAPP_EXECUTABLE_NAME=telrei \
+            -DLINPHONEAPP_VERSION="$TELREI_VERSION" \
+            -DENABLE_PQCRYPTO=OFF -DENABLE_CRASH_HANDLER=NO \
+            -DENABLE_GPL_THIRD_PARTIES=OFF -DENABLE_APP_PACKAGING=OFF
+          set -o pipefail
+          cmake --build build --target install 2>&1 | tee build.log | grep -vE '^\s*$' | tail -n 4000
+          ccache -s
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ~/Library/Caches/ccache
+          key: ccache-mac-${{ github.run_id }}
+
+      - name: Show errors
+        if: failure()
+        run: grep -nE 'error:|Error |FAILED|CMake Error|fatal' build.log | head -80 || true
+
+      - name: Check and package
+        run: |
+          APP=$(find build/OUTPUT -maxdepth 3 -name 'Telrei.app' -path '*macos/*' | head -1)
+          [ -n "$APP" ] || APP=$(find build/OUTPUT -maxdepth 3 -name 'Telrei.app' | head -1)
+          echo "App: $APP"
+          plutil -p "$APP/Contents/Info.plist" | grep -E 'CFBundle(Name|Identifier|ShortVersion|IconFile|Executable)|MinimumSystem'
+          lipo -archs "$APP/Contents/MacOS/telrei"
+          codesign --force --deep --sign - --entitlements build/cmake/install/macos/entitlements.xml "$APP" 2>/dev/null || codesign --force --deep --sign - "$APP"
+          codesign --verify --deep "$APP" && echo "signature ok (not an Apple developer signature)"
+          du -sh "$APP"
+          mkdir dmg && ditto "$APP" dmg/Telrei.app && ln -s /Applications dmg/Applications
+          mkdir dmg/.background && cp cmake/install/macos/background_dmg.jpg dmg/.background/background.jpg
+          cp LICENSE.txt dmg/License.txt
+          hdiutil create -volname Telrei -srcfolder dmg -ov -format UDZO Telrei-Mac-test.dmg
+          ls -la Telrei-Mac-test.dmg
+          echo "APP=$APP" >> "$GITHUB_ENV"
+
+      - name: Open the app and take a picture
+        continue-on-error: true
+        run: |
+          defaults write com.apple.screencapture location "$PWD" || true
+          "$APP/Contents/MacOS/telrei" --verbose > run.log 2>&1 &
+          P=$!
+          sleep 40
+          screencapture -x screen.png || true
+          if kill -0 $P 2>/dev/null; then echo "The app is running"; else echo "The app stopped"; fi
+          kill $P 2>/dev/null || true
+          grep -iE 'media_encryption|user-agent|Telrei|critical|fatal' run.log | head -40 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: telrei-mac
+          path: |
+            Telrei-Mac-test.dmg
+            screen.png
+            run.log
+            build.log
+          if-no-files-found: ignore
+
+      - name: Publish test build download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete test-build --cleanup-tag --yes || true
+          sleep 5
+          gh release create test-build Telrei-Mac-test.dmg --target "$GITHUB_SHA" --prerelease \
+            --title "Telrei for Mac test build" \
+            --notes "Test build of Telrei for Mac $TELREI_VERSION (commit $GITHUB_SHA), for Macs with an Apple chip. It has no Apple developer signature yet, so macOS warns before the first start. Source code is in this repository under the GPLv3 license."
