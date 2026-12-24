@@ -55,7 +55,7 @@ FocusScope {
                     //: "%n participant(s) sélectionné(s)"
                     text: qsTr("add_participant_selected_count", '0', mainItem.selectedParticipantsCount).arg(mainItem.selectedParticipantsCount)
                     maximumLineCount: 1
-                    color: DefaultStyle.grey_1000
+                    color: DefaultStyle.main2_900
                     font {
                         pixelSize: Utils.getSizeWithScreenRatio(12)
                         weight: Utils.getSizeWithScreenRatio(300)

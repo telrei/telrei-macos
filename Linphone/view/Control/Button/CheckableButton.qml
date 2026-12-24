@@ -10,9 +10,11 @@ Button {
 	id: mainItem
 	property string iconUrl
 	property string checkedIconUrl
+	property string caption // the name under the button
 	style: ButtonStyle.checkable
+	borderColor: DefaultStyle.glass_line
 	color: style?.color?.normal || DefaultStyle.grey_500
-	pressedColor: checkedIconUrl ? color : style?.color?.pressed || DefaultStyle.grey_500
+	pressedColor: style?.color?.pressed || DefaultStyle.grey_500
 	hoveredColor: checked ? Qt.darker(pressedColor, 1.05) : style?.color?.hovered || DefaultStyle.grey_500
 	backgroundColor: hovered
 		? hoveredColor
@@ -39,4 +41,13 @@ Button {
 	icon.width: Math.round(width * 0.58)
 	icon.height: Math.round(width * 0.58)
 	contentImageColor: style?.image?.normal || DefaultStyle.grey_0
+	Text {
+		visible: mainItem.caption.length > 0
+		anchors.horizontalCenter: parent.horizontalCenter
+		anchors.top: parent.bottom
+		anchors.topMargin: Math.round(mainItem.height * 0.1)
+		text: mainItem.caption
+		color: DefaultStyle.keypad_icon
+		font.pixelSize: Math.round(mainItem.height * 0.21)
+	}
 }

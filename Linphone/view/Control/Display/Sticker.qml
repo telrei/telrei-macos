@@ -73,11 +73,15 @@ Item {
 	clip: false
 	Rectangle {
 		id: background
-		color: noCameraLayout.visible ? mainItem.color : 'transparent'
-		radius: mainItem.radius
-		anchors.fill: parent
-		border.color: DefaultStyle.main2_200
-        border.width: mainItem.displayBorder ? Utils.getSizeWithScreenRatio(3) : 0
+		color: oneToOne ? DefaultStyle.glass : noCameraLayout.visible ? mainItem.color : 'transparent'
+		radius: oneToOne ? Utils.getSizeWithScreenRatio(24) : mainItem.radius
+		// A normal phone call is a card in the middle of the window
+		readonly property bool oneToOne: !mainItem.conference && !mainItem.previewEnabled && noCameraLayout.visible
+		anchors.centerIn: parent
+		width: oneToOne ? Math.min(parent.width - Utils.getSizeWithScreenRatio(40), Utils.getSizeWithScreenRatio(640)) : parent.width
+		height: oneToOne ? Math.min(parent.height, Utils.getSizeWithScreenRatio(600)) : parent.height
+		border.color: oneToOne ? DefaultStyle.glass_line : DefaultStyle.main2_200
+        border.width: oneToOne ? 1 : mainItem.displayBorder ? Utils.getSizeWithScreenRatio(3) : 0
         property real minSize: Math.min(height, width)
 		Item {
 			id: noCameraLayout
@@ -85,7 +89,7 @@ Item {
 			visible: !cameraLoader.active || cameraLoader.status != Loader.Ready || !cameraLoader.item.isReady
 			ColumnLayout {
 				anchors.top: parent.top
-                anchors.topMargin: Utils.getSizeWithScreenRatio(81)
+                anchors.topMargin: Utils.getSizeWithScreenRatio(18)
 				anchors.horizontalCenter: parent.horizontalCenter
 				// Layout.alignment: Qt.AlignHCenter |Qt.AlignTop
 				spacing: 0
@@ -105,6 +109,7 @@ Item {
 				id: centerItem
 				visible: !mainItem.remoteIsPaused
 				anchors.centerIn: parent
+				anchors.verticalCenterOffset: background.oneToOne ? Utils.getSizeWithScreenRatio(-82) : 0
 				height: mainItem.conference 
 					? background.minSize * 142 / 372
                     : Utils.getSizeWithScreenRatio(120)
@@ -113,6 +118,7 @@ Item {
 					id: avatar
 					anchors.fill: parent
 					visible: !joiningView.visible
+					ring: background.oneToOne
 					account: mainItem.account
 					call: !mainItem.previewEnabled ? mainItem.call : null
 					displayNameVal: mainItem.displayName
@@ -171,7 +177,7 @@ Item {
 				spacing: 0
 				visible: mainItem.displayAll && !mainItem.remoteIsPaused && !mainItem.conference
 				anchors.top: centerItem.bottom
-                anchors.topMargin: Utils.getSizeWithScreenRatio(21)
+                anchors.topMargin: Utils.getSizeWithScreenRatio(42)
 				anchors.left: parent.left
 				anchors.right: parent.right
 
@@ -181,8 +187,9 @@ Item {
 					text: mainItem.displayName
 					color: DefaultStyle.grey_0
 					font {
-                        pixelSize: Utils.getSizeWithScreenRatio(22)
-                        weight: Utils.getSizeWithScreenRatio(300)
+						family: DefaultStyle.headingFont
+                        pixelSize: Utils.getSizeWithScreenRatio(30)
+                        weight: Font.Bold
 						capitalization: Font.Capitalize
 					}
 				}
@@ -190,11 +197,38 @@ Item {
 					Layout.fillWidth: true
 					horizontalAlignment: Text.AlignHCenter
 					property string _text: mainItem.call && mainItem.call?.core?.remoteAddress
-					text: SettingsCpp.hideSipAddresses ? UtilsCpp.getUsername(_text) : _text
-					color: DefaultStyle.grey_0
-					font {
-                        pixelSize: Utils.getSizeWithScreenRatio(14)
-                        weight: Utils.getSizeWithScreenRatio(300)
+					property string user: UtilsCpp.getUsername(_text || "")
+					text: SettingsCpp.hideSipAddresses ? (/^[0-9]{2,6}$/.test(user) ? qsTr("Ext. %1").arg(user) : user) : _text
+					visible: text !== mainItem.displayName
+					color: DefaultStyle.main2_500_main
+					font.pixelSize: Utils.getSizeWithScreenRatio(15)
+				}
+				Text {
+					Layout.fillWidth: true
+					Layout.topMargin: Utils.getSizeWithScreenRatio(10)
+					visible: mainItem.callState === LinphoneEnums.CallState.Connected || mainItem.callState === LinphoneEnums.CallState.StreamsRunning
+					horizontalAlignment: Text.AlignHCenter
+					text: mainItem.call ? UtilsCpp.formatElapsedTime(mainItem.call?.core?.duration) : ""
+					color: "#6FBCFF"
+					font.family: DefaultStyle.headingFont
+					font.weight: Font.Bold
+					font.pixelSize: Utils.getSizeWithScreenRatio(23)
+				}
+				RowLayout {
+					Layout.alignment: Qt.AlignHCenter
+					Layout.topMargin: Utils.getSizeWithScreenRatio(6)
+					spacing: Utils.getSizeWithScreenRatio(8)
+					visible: mainItem.call && mainItem.callState === LinphoneEnums.CallState.StreamsRunning && mainItem.call?.core?.encryption !== LinphoneEnums.MediaEncryption.None || false
+					EffectImage {
+						Layout.preferredWidth: Utils.getSizeWithScreenRatio(16)
+						Layout.preferredHeight: Utils.getSizeWithScreenRatio(16)
+						imageSource: AppIcons.lock
+						colorizationColor: DefaultStyle.main2_500_main
+					}
+					Text {
+						text: qsTr("Encrypted call")
+						color: DefaultStyle.main2_500_main
+						font.pixelSize: Utils.getSizeWithScreenRatio(14)
 					}
 				}
 			}
@@ -254,6 +288,7 @@ Item {
 			}
 		}
 		Text {
+			visible: !background.oneToOne
 			anchors.left: parent.left
 			anchors.right: parent.right
 			anchors.bottom: parent.bottom
@@ -277,6 +312,7 @@ Item {
 	}
 	MultiEffect {
 		id: shadow
+		visible: !background.oneToOne
 		source: background
 		anchors.fill: background
 		shadowEnabled: true

@@ -10,7 +10,7 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 
 ColumnLayout {
 	id: mainItem
-    spacing: Utils.getSizeWithScreenRatio(30)
+    spacing: Utils.getSizeWithScreenRatio(18)
 
 	property var callHistoryGui
 
@@ -40,13 +40,15 @@ ColumnLayout {
 		Layout.alignment: Qt.AlignHCenter
 		Item {
             Layout.preferredWidth: Utils.getSizeWithScreenRatio(360)
-			Layout.preferredHeight: detailAvatar.height
+			Layout.preferredHeight: detailAvatar.height + Utils.getSizeWithScreenRatio(26)
+			Layout.topMargin: Utils.getSizeWithScreenRatio(12)
 			Layout.alignment: Qt.AlignHCenter
 			Avatar {
 				id: detailAvatar
 				anchors.horizontalCenter: parent.horizontalCenter
-                width: Utils.getSizeWithScreenRatio(100)
-                height: Utils.getSizeWithScreenRatio(100)
+                width: Utils.getSizeWithScreenRatio(108)
+                height: Utils.getSizeWithScreenRatio(108)
+				ring: true
 				contact: mainItem.contact || null
 				isConference: !!mainItem.conferenceInfo
 				displayNameVal: mainItem.contactName
@@ -76,9 +78,11 @@ ColumnLayout {
 					elide: Text.ElideRight
 					text: detailAvatar.displayNameVal
 					maximumLineCount: 1
+					color: DefaultStyle.main2_800
 					font {
-                        pixelSize: Typography.p1.pixelSize
-                        weight: Typography.p1.weight
+                        family: DefaultStyle.headingFont
+                        pixelSize: Utils.getSizeWithScreenRatio(28)
+                        weight: Font.Bold
 					}
 				}
 				Text {
@@ -86,13 +90,18 @@ ColumnLayout {
 					Layout.fillWidth: true
 					horizontalAlignment: Text.AlignHCenter
 					visible: mainItem.specificAddress != "" && !mainItem.isConference
-					text: SettingsCpp.hideSipAddresses ? UtilsCpp.getUsername(mainItem.specificAddress) : mainItem.specificAddress
+					property string user: UtilsCpp.getUsername(mainItem.specificAddress)
+					property string role: mainItem.contact ? (mainItem.contact.core.job || mainItem.contact.core.organization || "") : ""
+					text: (role.length > 0 ? role + ", " : "") + (SettingsCpp.hideSipAddresses ? (/^[0-9]{2,6}$/.test(user) ? qsTr("Ext. %1").arg(user) : user) : mainItem.specificAddress)
+					color: DefaultStyle.main2_500_main
 					elide: Text.ElideMiddle
 					maximumLineCount: 1
-					font {
-                        pixelSize: Utils.getSizeWithScreenRatio(12)
-                        weight: Utils.getSizeWithScreenRatio(300)
-					}
+					font.pixelSize: Utils.getSizeWithScreenRatio(15)
+				}
+				SignalSweep {
+					Layout.alignment: Qt.AlignHCenter
+					Layout.preferredWidth: Utils.getSizeWithScreenRatio(260)
+					Layout.preferredHeight: Utils.getSizeWithScreenRatio(24)
 				}
 			}
 			Text {
@@ -131,8 +140,8 @@ ColumnLayout {
 		// Layout.fillWidth: true
 		Layout.preferredHeight: childrenRect.height
 		LabelButton {
-            width: Utils.getSizeWithScreenRatio(56)
-            height: Utils.getSizeWithScreenRatio(56)
+            width: Utils.getSizeWithScreenRatio(64)
+            height: Utils.getSizeWithScreenRatio(64)
             button.icon.width: Utils.getSizeWithScreenRatio(24)
             button.icon.height: Utils.getSizeWithScreenRatio(24)
             button.icon.source: AppIcons.videoconference
@@ -146,8 +155,8 @@ ColumnLayout {
         }
 		LabelButton {
 			visible: !SettingsCpp.disableChatFeature
-            width: Utils.getSizeWithScreenRatio(56)
-            height: Utils.getSizeWithScreenRatio(56)
+            width: Utils.getSizeWithScreenRatio(64)
+            height: Utils.getSizeWithScreenRatio(64)
             button.icon.width: Utils.getSizeWithScreenRatio(24)
             button.icon.height: Utils.getSizeWithScreenRatio(24)
             button.icon.source: AppIcons.chatTeardropText
@@ -160,16 +169,17 @@ ColumnLayout {
 	}
 	RowLayout {
 		Layout.alignment: Qt.AlignHCenter
-        spacing: Utils.getSizeWithScreenRatio(72)
+        spacing: Utils.getSizeWithScreenRatio(30)
 		Layout.fillWidth: true
 		Layout.preferredHeight: childrenRect.height
 		visible: !mainItem.isConference
 		LabelButton {
-            width: Utils.getSizeWithScreenRatio(56)
-            height: Utils.getSizeWithScreenRatio(56)
+            width: Utils.getSizeWithScreenRatio(64)
+            height: Utils.getSizeWithScreenRatio(64)
             button.icon.width: Utils.getSizeWithScreenRatio(24)
             button.icon.height: Utils.getSizeWithScreenRatio(24)
 			button.icon.source: AppIcons.phone
+			primary: true
             //: "Appel"
             label: qsTr("contact_call_action")
 			button.onClicked: {
@@ -179,8 +189,8 @@ ColumnLayout {
 		}
 		LabelButton {
 			visible: !SettingsCpp.disableChatFeature
-            width: Utils.getSizeWithScreenRatio(56)
-            height: Utils.getSizeWithScreenRatio(56)
+            width: Utils.getSizeWithScreenRatio(64)
+            height: Utils.getSizeWithScreenRatio(64)
             button.icon.width: Utils.getSizeWithScreenRatio(24)
             button.icon.height: Utils.getSizeWithScreenRatio(24)
             button.icon.source: AppIcons.chatTeardropText
@@ -199,8 +209,8 @@ ColumnLayout {
         }
         LabelButton {
             visible: SettingsCpp.videoEnabled
-            width: Utils.getSizeWithScreenRatio(56)
-            height: Utils.getSizeWithScreenRatio(56)
+            width: Utils.getSizeWithScreenRatio(64)
+            height: Utils.getSizeWithScreenRatio(64)
             button.icon.width: Utils.getSizeWithScreenRatio(24)
             button.icon.height: Utils.getSizeWithScreenRatio(24)
             button.icon.source: AppIcons.videoCamera
@@ -218,6 +228,6 @@ ColumnLayout {
 		Layout.fillHeight: true
 
 		Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: Utils.getSizeWithScreenRatio(30)
+        Layout.topMargin: Utils.getSizeWithScreenRatio(8)
 	}
 }

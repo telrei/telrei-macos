@@ -20,8 +20,8 @@ AbstractWindow {
         initialHeight = height
     }
 
-	color: DefaultStyle.grey_0
-    minimumWidth: Utils.getSizeWithScreenRatio(1020)
+	color: DefaultStyle.surface
+    minimumWidth: Math.min(Utils.getSizeWithScreenRatio(1160), Screen.desktopAvailableWidth)
     minimumHeight: Utils.getSizeWithScreenRatio(700)
 
 	signal callCreated()
@@ -198,7 +198,7 @@ AbstractWindow {
 	Component {
 		id: splashScreen
 		Rectangle {
-			color: DefaultStyle.grey_0
+			color: DefaultStyle.surface
 			Image {
 				anchors.centerIn: parent
 				source: AppIcons.splashscreenLogo
@@ -221,7 +221,7 @@ AbstractWindow {
 	Component {
 		id: ssoPage
 		Rectangle {
-			color: DefaultStyle.grey_0
+			color: DefaultStyle.surface
 			Image {
 				id: logoImage
 				anchors.centerIn: parent

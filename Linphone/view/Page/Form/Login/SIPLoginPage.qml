@@ -167,7 +167,7 @@ FocusScope {
 			}
 			SigninField {
 				id: username
-				Layout.topMargin: 14 * mainItem.s
+				Layout.topMargin: 20 * mainItem.s
 				label: qsTr("telrei_extension")
 				forceError: LoginPageCpp.badIds && errorText.isVisible
 				input.focus: true
@@ -176,7 +176,7 @@ FocusScope {
 			}
 			SigninField {
 				id: password
-				Layout.topMargin: 18 * mainItem.s
+				Layout.topMargin: 17 * mainItem.s
 				label: qsTr("password")
 				forceError: LoginPageCpp.badIds && errorText.isVisible
 				input.hidden: true
@@ -185,7 +185,7 @@ FocusScope {
 			}
 			SigninField {
 				id: domain
-				Layout.topMargin: 18 * mainItem.s
+				Layout.topMargin: 17 * mainItem.s
 				label: qsTr("Company domain")
 				input.placeholderText: "yourcompany.telrei.com"
 				input.initialText: SettingsCpp.assistantThirdPartySipAccountDomain

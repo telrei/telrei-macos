@@ -343,6 +343,7 @@ Flickable {
 
         ContactListView {
             id: contactsList
+            showTitle: !(mainItem.showInitials && mainItem.showContactMenu && favoritesList.count === 0)
             visible: contentHeight > 0
             Layout.fillWidth: true
             Layout.preferredHeight: implicitHeight

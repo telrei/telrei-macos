@@ -101,8 +101,8 @@ Item {
 						: call && call?.core?.lastErrorMessage || ""
 		color: DefaultStyle.grey_0
 		font {
-            pixelSize: Utils.getSizeWithScreenRatio(22)
-            weight: Utils.getSizeWithScreenRatio(300)
+            pixelSize: Utils.getSizeWithScreenRatio(18)
+            weight: Font.DemiBold
 		}
 	}
 	
@@ -118,7 +118,8 @@ Item {
 		id: preview
 		qmlName: 'P'
 		previewEnabled: true
-        visible: (callLayout.sourceComponent === activeSpeakerComponent || callLayout.sourceComponent === waitingForOthersComponent)
+        visible: (SettingsCpp.videoEnabled || !!mainItem.conference)
+		&& (callLayout.sourceComponent === activeSpeakerComponent || callLayout.sourceComponent === waitingForOthersComponent)
 		&& mainItem.callState !== LinphoneEnums.CallState.OutgoingProgress
         && mainItem.callState !== LinphoneEnums.CallState.OutgoingRinging
         && mainItem.callState !== LinphoneEnums.CallState.OutgoingInit

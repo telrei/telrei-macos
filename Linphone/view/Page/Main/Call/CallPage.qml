@@ -19,6 +19,9 @@ AbstractMainPage {
     property var selectedRowHistoryGui
     signal listViewUpdated
     signal goToCallForwardSettings
+    signal phoneRequested
+    emptyListDetail: qsTr("Type a number on the Phone screen to start.")
+    emptyStateIcon: AppIcons.phone
 
     onVisibleChanged: if (!visible) {
         goToCallHistory()
@@ -68,8 +71,7 @@ AbstractMainPage {
     }
     onSelectedRowHistoryGuiChanged: Qt.callLater(updateRightPanel)
     rightPanelStackView.initialItem: emptySelection
-    rightPanelStackView.width: Utils.getSizeWithScreenRatio(360)
-
+    
     onNoItemButtonPressed: goToNewCall()
 
     showDefaultItem: listStackView.currentItem
@@ -77,9 +79,7 @@ AbstractMainPage {
                      && listStackView.currentItem.listView.count === 0 || false
 
     function goToNewCall() {
-        if (listStackView.currentItem
-                && listStackView.currentItem.objectName != "newCallItem")
-            listStackView.push(newCallItem)
+        mainItem.phoneRequested()
     }
     function goToCallHistory() {
         if (listStackView.currentItem
@@ -112,7 +112,6 @@ AbstractMainPage {
         Control.StackView {
             id: listStackView
             anchors.fill: parent
-            anchors.leftMargin: Utils.getSizeWithScreenRatio(45)
             clip: true
             initialItem: historyListItem
             focus: true
@@ -158,10 +157,10 @@ AbstractMainPage {
                 spacing: 0
                 RowLayout {
                     id: titleCallLayout
-                    // direction: FlexboxLayout.Row
+                    visible: !mainItem.leftOnly
                     spacing: Utils.getSizeWithScreenRatio(16)
                     // alignItems: FlexboxLayout.AlignCenter
-                    Layout.rightMargin: Utils.getSizeWithScreenRatio(39)
+                    Layout.rightMargin: 0
                     Layout.fillHeight: false
                     Text {
                         Accessible.role: Accessible.Heading
@@ -171,6 +170,7 @@ AbstractMainPage {
                         text: qsTr("call_history_call_list_title")
 						maximumLineCount: 1
                         color: DefaultStyle.main2_700
+                        font.family: DefaultStyle.headingFont
                         font.pixelSize: Typography.h2.pixelSize
                         font.weight: Typography.h2.weight
                     }
@@ -209,19 +209,21 @@ AbstractMainPage {
                     Button {
                         id: newCallButton
                         focus: true
-                        style: ButtonStyle.noBackground
+                        style: ButtonStyle.main
+                        shadowEnabled: hovered
                         icon.source: AppIcons.newCall
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(34)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(34)
-                        icon.width: Utils.getSizeWithScreenRatio(28)
-                        icon.height: Utils.getSizeWithScreenRatio(28)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(42)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(42)
+                        padding: 0
+                        icon.width: Utils.getSizeWithScreenRatio(22)
+                        icon.height: Utils.getSizeWithScreenRatio(22)
                         KeyNavigation.left: removeHistory
                         KeyNavigation.down: listStackView
                         //: Create new call
                         Accessible.name: qsTr("create_new_call_accessible_name")
                         onClicked: {
                             console.debug("[CallPage]User: create new call")
-                            listStackView.push(newCallItem)
+                            mainItem.phoneRequested()
                         }
                     }
                 }
@@ -229,10 +231,10 @@ AbstractMainPage {
                     id: searchBar
                     Layout.fillWidth: true
                     Layout.topMargin: Utils.getSizeWithScreenRatio(18)
-                    Layout.rightMargin: Utils.getSizeWithScreenRatio(39)
+                    Layout.rightMargin: 0
                     //: "Rechercher un appel"
                     placeholderText: qsTr("call_search_in_history")
-                    visible: historyListView.count !== 0 || text.length !== 0 || filterTabBar.currentIndex !== 0
+                    visible: !mainItem.leftOnly && (historyListView.count !== 0 || text.length !== 0 || filterTabBar.currentIndex !== 0)
                     focus: true
                     KeyNavigation.up: newCallButton
                     KeyNavigation.down: filterTabBar.currentItem
@@ -254,28 +256,12 @@ AbstractMainPage {
                         }
                     }
                 }
-                TabBar {
-                    id: filterTabBar
-                    Layout.fillWidth: true
-                    Layout.topMargin: Utils.getSizeWithScreenRatio(18)
-                    Layout.rightMargin: Utils.getSizeWithScreenRatio(39)
-                    visible: searchBar.visible
-                    spacing: 0
-                    equalTabWidth: true
-                    pixelSize: Typography.p2l.pixelSize
-                    textWeight: Typography.p2l.weight
-                    capitalization: Font.MixedCase
-                    model: [qsTr("history_list_filter_all"), qsTr("history_list_filter_missed")]
-                    Accessible.name: qsTr("history_list_filter_accessible_name")
-                    KeyNavigation.up: searchBar
-                    KeyNavigation.down: historyListView
-                }
                 Button {
                     visible: SettingsCpp.callForwardToAddress.length > 0 && !SettingsCpp.disableCallForward
                     Layout.fillWidth: true
                     Layout.preferredHeight: Utils.getSizeWithScreenRatio(40)
                     Layout.topMargin: Utils.getSizeWithScreenRatio(18)
-                    Layout.rightMargin: Utils.getSizeWithScreenRatio(39)
+                    Layout.rightMargin: 0
                     radius: Utils.getSizeWithScreenRatio(25)
                     color: "transparent"
                     borderColor: DefaultStyle.warning_500_main
@@ -296,10 +282,56 @@ AbstractMainPage {
                 Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
+                    Layout.topMargin: mainItem.leftOnly ? 0 : Utils.getSizeWithScreenRatio(18)
+                    GlassPanel { anchors.fill: parent }
+                    ColumnLayout {
+                        anchors.fill: parent
+                        anchors.margins: 1
+                        spacing: 0
+                        RowLayout {
+                            Layout.leftMargin: Utils.getSizeWithScreenRatio(mainItem.leftOnly ? 24 : 16)
+                            Layout.rightMargin: Utils.getSizeWithScreenRatio(18)
+                            Layout.topMargin: Utils.getSizeWithScreenRatio(14)
+                            Layout.bottomMargin: Utils.getSizeWithScreenRatio(12)
+                            Layout.minimumHeight: Utils.getSizeWithScreenRatio(32)
+                            Text {
+                                visible: mainItem.leftOnly
+                                Layout.fillWidth: true
+                                text: qsTr("Recent calls")
+                                maximumLineCount: 1
+                                color: DefaultStyle.main2_800
+                                font.family: DefaultStyle.headingFont
+                                font.weight: Font.Bold
+                                font.pixelSize: Utils.getSizeWithScreenRatio(19)
+                            }
+                TabBar {
+                    id: filterTabBar
+                    pills: true
+                    Layout.preferredHeight: Utils.getSizeWithScreenRatio(32)
+                    visible: historyListView.count !== 0 || searchBar.text.length !== 0 || currentIndex !== 0
+                    spacing: Utils.getSizeWithScreenRatio(6)
+                    equalTabWidth: false
+                    pixelSize: Utils.getSizeWithScreenRatio(13.5)
+                    textWeight: Font.DemiBold
+                    capitalization: Font.MixedCase
+                    model: [qsTr("history_list_filter_all"), qsTr("history_list_filter_missed")]
+                    Accessible.name: qsTr("history_list_filter_accessible_name")
+                    KeyNavigation.up: searchBar
+                    KeyNavigation.down: historyListView
+                }
+                            Item { visible: !mainItem.leftOnly; Layout.fillWidth: true }
+                        }
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 1
+                            color: DefaultStyle.glass_line
+                        }
+                Item {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
                     Control.Control {
                         id: listLayout
                         anchors.fill: parent
-                        anchors.rightMargin: Utils.getSizeWithScreenRatio(39)
                         padding: 0
                         background: Item {}
                         contentItem: ColumnLayout {
@@ -309,7 +341,7 @@ AbstractMainPage {
                                 horizontalAlignment: Text.AlignHCenter
                                 Layout.alignment: Qt.AlignHCenter
                                 maximumLineCount: 2
-                                Layout.topMargin: Utils.getSizeWithScreenRatio(137)
+                                Layout.topMargin: Utils.getSizeWithScreenRatio(80)
                                 //: "Aucun résultat…"
                                 text: searchBar.text.length != 0 ? qsTr("list_filter_no_result_found")
                                                                    //: "Aucun appel dans votre historique"
@@ -329,7 +361,7 @@ AbstractMainPage {
                                 })
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
-                                Layout.topMargin: Utils.getSizeWithScreenRatio(38)
+                                Layout.bottomMargin: Utils.getSizeWithScreenRatio(12)
                                 searchBar: searchBar
                                 navigationUpItem: filterTabBar.currentItem
                                 filterType: filterTabBar.currentIndex === 1 ? CallHistoryProxy.Missed : CallHistoryProxy.All
@@ -367,6 +399,8 @@ AbstractMainPage {
                         anchors.right: parent.right
                         anchors.rightMargin: Utils.getSizeWithScreenRatio(8)
                         policy: Control.ScrollBar.AsNeeded
+                    }
+                }
                     }
                 }
                 
@@ -416,6 +450,7 @@ AbstractMainPage {
                         //: "Nouvel appel"
                         text: qsTr("call_action_start_new_call")
                         color: DefaultStyle.main2_700
+                        font.family: DefaultStyle.headingFont
                         font.pixelSize: Typography.h2.pixelSize
                         font.weight: Typography.h2.weight
                     }
@@ -527,8 +562,8 @@ AbstractMainPage {
             CallHistoryLayout {
                 id: contactDetail
                 anchors.fill: parent
-                anchors.topMargin: Utils.getSizeWithScreenRatio(45)
-                anchors.bottomMargin: Utils.getSizeWithScreenRatio(45)
+                anchors.topMargin: Utils.getSizeWithScreenRatio(34)
+                anchors.bottomMargin: Utils.getSizeWithScreenRatio(24)
                 visible: mainItem.selectedRowHistoryGui != undefined
                 callHistoryGui: selectedRowHistoryGui
 
@@ -668,56 +703,59 @@ AbstractMainPage {
                     rightPanelStackView.push(historyChatComp, {"callHistory": mainItem.selectedRowHistoryGui})
                 }
                 detailContent: Item {
-                    Layout.preferredWidth: Utils.getSizeWithScreenRatio(360)
+                    Layout.fillWidth: true
                     Layout.fillHeight: true
-                    RoundedPane {
-                        id: detailControl
+                    Layout.leftMargin: Utils.getSizeWithScreenRatio(34)
+                    Layout.rightMargin: Utils.getSizeWithScreenRatio(34)
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 0
                         visible: detailListView.count > 0
-                        width: parent.width
-                        height: Math.min(parent.height, detailListView.contentHeight) + topPadding + bottomPadding
-                        background: Rectangle {
-                            id: detailListBackground
-                            anchors.fill: parent
-                            color: DefaultStyle.grey_0
-                            radius: Utils.getSizeWithScreenRatio(15)
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 1
+                            color: DefaultStyle.glass_line
                         }
-                        contentItem: Control.ScrollView {
-                            id: historyScrollView
+                        Text {
+                            Layout.topMargin: Utils.getSizeWithScreenRatio(14)
+                            Layout.bottomMargin: Utils.getSizeWithScreenRatio(4)
+                            text: qsTr("Call history")
+                            color: DefaultStyle.main2_800
+                            font.family: DefaultStyle.headingFont
+                            font.weight: Font.Bold
+                            font.pixelSize: Utils.getSizeWithScreenRatio(17)
+                        }
+                        CallHistoryListView {
+                            id: detailListView
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            clip: true
+                            searchText: mainItem.selectedRowHistoryGui ? mainItem.selectedRowHistoryGui.core.remoteAddress : ""
+                            busyIndicatorSize: Utils.getSizeWithScreenRatio(40)
                             Control.ScrollBar.vertical: ScrollBar {
-                                id: historyScrollBar
-                                visible: historyScrollView.contentHeight > historyScrollView.height
-                                anchors.top: parent.top
-                                anchors.bottom: parent.bottom
-                                anchors.right: parent.right
+                                visible: detailListView.contentHeight > detailListView.height
                             }
-                            CallHistoryListView {
-                                id: detailListView
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-                                Layout.rightMargin: historyScrollBar.width + Utils.getSizeWithScreenRatio(8)
-                                spacing: Utils.getSizeWithScreenRatio(14)
-                                clip: true
-                                searchText: mainItem.selectedRowHistoryGui ? mainItem.selectedRowHistoryGui.core.remoteAddress : ""
-                                busyIndicatorSize: Utils.getSizeWithScreenRatio(40)
-
-                                delegate: Item {
-                                    visible: !detailListView.loading
-                                    width: detailListView.width
-                                    height: Utils.getSizeWithScreenRatio(56)
-                                    RowLayout {
-                                        anchors.fill: parent
-                                        anchors.leftMargin: Utils.getSizeWithScreenRatio(20)
-                                        anchors.rightMargin: Utils.getSizeWithScreenRatio(20)
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        ColumnLayout {
-                                            Layout.alignment: Qt.AlignVCenter
-                                            RowLayout {
-                                                EffectImage {
+                            delegate: Item {
+                                visible: !detailListView.loading
+                                width: detailListView.width
+                                height: Utils.getSizeWithScreenRatio(54)
+                                Rectangle {
+                                    visible: index < detailListView.count - 1
+                                    anchors.bottom: parent.bottom
+                                    width: parent.width
+                                    height: 1
+                                    color: DefaultStyle.line
+                                }
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.rightMargin: Utils.getSizeWithScreenRatio(10)
+                                    spacing: Utils.getSizeWithScreenRatio(14)
+                                    EffectImage {
                                                     id: statusIcon
                                                     imageSource: modelData.core.status
                                                                 === LinphoneEnums.CallStatus.Declined
                                                                 || modelData.core.status === LinphoneEnums.CallStatus.DeclinedElsewhere || modelData.core.status === LinphoneEnums.CallStatus.Aborted || modelData.core.status === LinphoneEnums.CallStatus.EarlyAborted ? AppIcons.arrowElbow : modelData.core.isOutgoing ? AppIcons.arrowUpRight : AppIcons.arrowDownLeft
-                                                    colorizationColor: modelData.core.status === LinphoneEnums.CallStatus.Declined || modelData.core.status === LinphoneEnums.CallStatus.DeclinedElsewhere || modelData.core.status === LinphoneEnums.CallStatus.Aborted || modelData.core.status === LinphoneEnums.CallStatus.EarlyAborted || modelData.core.status === LinphoneEnums.CallStatus.Missed ? DefaultStyle.danger_500_main : modelData.core.isOutgoing ? DefaultStyle.info_500_main : DefaultStyle.success_500_main
+                                                    colorizationColor: modelData.core.status === LinphoneEnums.CallStatus.Declined || modelData.core.status === LinphoneEnums.CallStatus.DeclinedElsewhere || modelData.core.status === LinphoneEnums.CallStatus.Aborted || modelData.core.status === LinphoneEnums.CallStatus.EarlyAborted || modelData.core.status === LinphoneEnums.CallStatus.Missed ? DefaultStyle.danger_500_main : modelData.core.isOutgoing ? DefaultStyle.info_500_main : DefaultStyle.info_500_main
                                                     Layout.preferredWidth: Utils.getSizeWithScreenRatio(16)
                                                     Layout.preferredHeight: Utils.getSizeWithScreenRatio(16)
                                                     transform: Rotation {
@@ -730,47 +768,34 @@ AbstractMainPage {
                                                         }
                                                     }
                                                 Text {
-                                                    //: "Appel manqué"
-                                                    text: modelData.core.isMissed ? qsTr("notification_missed_call_title")
-                                                                                                                    : modelData.core.isOutgoing
-                                                                                                                        //: "Appel sortant"
-                                                                                                                        ? qsTr("call_outgoing")
-                                                                                                                        //: "Appel entrant"
-                                                                                                                        : qsTr("call_audio_incoming")
-                                                    font {
-                                                        pixelSize: Typography.p1.pixelSize
-                                                        weight: Typography.p1.weight
-                                                    }
-                                                }
-                                            }
-                                            Text {
-                                                text: UtilsCpp.formatDate(modelData.core.date)
-                                                color: modelData.core.isMissed ? DefaultStyle.danger_500_main : DefaultStyle.main2_500_main
-                                                font {
-                                                    pixelSize: Utils.getSizeWithScreenRatio(12)
-                                                    weight: Utils.getSizeWithScreenRatio(300)
-                                                }
-                                            }
-                                        }
-                                        Item {
-                                            Layout.fillHeight: true
-                                            Layout.fillWidth: true
-                                        }
-                                        Text {
-                                            text: UtilsCpp.formatElapsedTime(modelData.core.duration,false)
-                                            font {
-                                                pixelSize: Utils.getSizeWithScreenRatio(12)
-                                                weight: Utils.getSizeWithScreenRatio(300)
-                                            }
-                                        }
+                                        //: "Appel manqué"
+                                        text: modelData.core.isMissed ? qsTr("notification_missed_call_title")
+                                            //: "Appel sortant"
+                                            : modelData.core.isOutgoing ? qsTr("call_outgoing")
+                                            //: "Appel entrant"
+                                            : qsTr("call_audio_incoming")
+                                        color: modelData.core.isMissed ? "#FF8A8A" : DefaultStyle.main2_800
+                                        font.pixelSize: Utils.getSizeWithScreenRatio(14.5)
+                                        font.weight: Font.DemiBold
+                                    }
+                                    Item { Layout.fillWidth: true }
+                                    Text {
+                                        text: UtilsCpp.formatDate(modelData.core.date).replace(" | ", ", ")
+                                        color: DefaultStyle.main2_500_main
+                                        font.pixelSize: Utils.getSizeWithScreenRatio(13.5)
+                                    }
+                                    Text {
+                                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(84)
+                                        horizontalAlignment: Text.AlignRight
+                                        wrapMode: Text.NoWrap
+                                        text: modelData.core.isMissed ? "" : UtilsCpp.formatElapsedTime(modelData.core.duration, false)
+                                        color: DefaultStyle.main2_600
+                                        font.pixelSize: Utils.getSizeWithScreenRatio(13.5)
                                     }
                                 }
                             }
                         }
                     }
-                }
-                Item {
-                    Layout.fillHeight: true
                 }
             }
         }

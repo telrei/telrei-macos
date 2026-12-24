@@ -40,7 +40,7 @@ Control.Control {
 	Behavior on y {NumberAnimation {duration: 1000}}
 	background: Rectangle {
 		anchors.fill: parent
-		color: DefaultStyle.grey_0
+		color: DefaultStyle.panel
 		border.color: mainItem.contentColor
         border.width:  Utils.getSizeWithScreenRatio(1)
         radius: Utils.getSizeWithScreenRatio(50)

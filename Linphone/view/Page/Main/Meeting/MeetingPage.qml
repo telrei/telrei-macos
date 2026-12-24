@@ -19,7 +19,7 @@ AbstractMainPage {
     //: "Aucune réunion"
     emptyListText: qsTr("meetings_list_empty")
 	newItemIconSource: AppIcons.plusCircle
-	rightPanelColor: selectedConference ? DefaultStyle.grey_0 : DefaultStyle.grey_100 
+	rightPanelColor: selectedConference ? DefaultStyle.surface : DefaultStyle.grey_100 
 	showDefaultItem: leftPanelStackView.currentItem && leftPanelStackView.currentItem.objectName === "listLayout" && listHasNoItem
 
 	rightPanelStackView.width:  Utils.getSizeWithScreenRatio(393)

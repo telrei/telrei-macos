@@ -35,7 +35,7 @@ Control.Control{
 	property bool keyboardFocus: FocusHelper.keyboardFocus
 
 	// Background properties
-    readonly property color defaultBackgroundColor: style?.color?.normal ?? DefaultStyle.grey_0
+    readonly property color defaultBackgroundColor: style?.color?.normal ?? DefaultStyle.panel
 	readonly property color hoveredBackgroundColor: style?.color?.hovered ?? defaultBackgroundColor
 	readonly property color selectedBackgroundColor: style?.color?.selected ?? defaultBackgroundColor
 	readonly property color focusedBackgroundColor: style?.color?.keybaordFocused ?? defaultBackgroundColor

@@ -92,7 +92,7 @@ ColumnLayout {
 							id: dayRectBg
 							anchors.fill: parent
 							radius: Utils.getSizeWithScreenRatio(10)
-							color: DefaultStyle.grey_0
+							color: DefaultStyle.panel
 						}
 						MultiEffect {
 							anchors.fill: dayRectBg
@@ -210,7 +210,7 @@ ColumnLayout {
 		visible: conferenceInfo.description.length > 0 || conferenceInfo.participantCount > 0
 		Layout.fillWidth: true
 		height: Utils.getSizeWithScreenRatio(10)
-		color: DefaultStyle.grey_0
+		color: DefaultStyle.panel
 		Layout.bottomMargin: Utils.getSizeWithScreenRatio(-10)
 		z: infoControl.z + 1
 	}
@@ -232,7 +232,7 @@ ColumnLayout {
 
 		background: Rectangle {
 			anchors.fill: parent
-			color: DefaultStyle.grey_0
+			color: DefaultStyle.panel
 			radius: Utils.getSizeWithScreenRatio(10)
 		}
 		

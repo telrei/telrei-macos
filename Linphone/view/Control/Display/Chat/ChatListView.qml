@@ -96,7 +96,7 @@ ListView {
         }
     }
     // flickDeceleration: 10000
-    spacing: Utils.getSizeWithScreenRatio(10)
+    spacing: 0
 
     function selectChat(chatGui, force) {
         var index = chatProxy.findChatIndex(chatGui)
@@ -199,7 +199,7 @@ ListView {
         Component.onCompleted: Qt.callLater(() => chatDelegate.Accessible.ignored = true)
         visible: !mainItem.loading
         width: mainItem.width
-        height: Utils.getSizeWithScreenRatio(63)
+        height: Utils.getSizeWithScreenRatio(72)
 
         function focusRow(reason) {
             mouseArea.forceActiveFocus(reason)
@@ -212,8 +212,8 @@ ListView {
         RowLayout {
             z: 1
             anchors.fill: parent
-            anchors.leftMargin: Utils.getSizeWithScreenRatio(11)
-            anchors.rightMargin: Utils.getSizeWithScreenRatio(11)
+            anchors.leftMargin: Utils.getSizeWithScreenRatio(20)
+            anchors.rightMargin: Utils.getSizeWithScreenRatio(16)
             anchors.topMargin: Utils.getSizeWithScreenRatio(9)
             anchors.bottomMargin: Utils.getSizeWithScreenRatio(9)
             spacing: Utils.getSizeWithScreenRatio(10)
@@ -240,8 +240,8 @@ ListView {
                     textFormat: Text.PlainText
                     color: DefaultStyle.main2_800
                     font {
-                        pixelSize: Typography.p1.pixelSize
-                        weight: unreadCount.unread > 0 ? Typography.p2.weight : Typography.p1.weight
+                        pixelSize: Utils.getSizeWithScreenRatio(15.5)
+                        weight: unreadCount.unread > 0 ? Font.Bold : Font.DemiBold
                     }
                 }
                 
@@ -253,7 +253,7 @@ ListView {
 						visible: modelData != undefined && modelData.core.lastMessage && modelData.core.lastMessage.core.isReply && !remoteComposingInfo.visible
 						fillMode: Image.PreserveAspectFit
 						imageSource: AppIcons.reply
-                        colorizationColor: DefaultStyle.main2_500
+                        colorizationColor: DefaultStyle.main2_500_main
 						Layout.preferredHeight: Utils.getSizeWithScreenRatio(14)
 						Layout.preferredWidth: Utils.getSizeWithScreenRatio(14)
 					}
@@ -262,7 +262,7 @@ ListView {
 						visible: modelData != undefined && modelData.core.lastMessage && modelData.core.lastMessage.core.isForward && !remoteComposingInfo.visible
 						fillMode: Image.PreserveAspectFit
 						imageSource: AppIcons.forward
-						colorizationColor: DefaultStyle.main2_500
+						colorizationColor: DefaultStyle.main2_500_main
 						Layout.preferredHeight: Utils.getSizeWithScreenRatio(14)
 						Layout.preferredWidth: Utils.getSizeWithScreenRatio(14)
 					}
@@ -271,7 +271,7 @@ ListView {
 						visible: modelData != undefined && modelData.core.lastMessage && modelData.core.lastMessage.core.hasFileContent && !remoteComposingInfo.visible
 						fillMode: Image.PreserveAspectFit
 						imageSource: AppIcons.paperclip
-						colorizationColor: DefaultStyle.main2_500
+						colorizationColor: DefaultStyle.main2_500_main
 						Layout.preferredHeight: Utils.getSizeWithScreenRatio(14)
 						Layout.preferredWidth: Utils.getSizeWithScreenRatio(14)
 					}
@@ -280,7 +280,7 @@ ListView {
 						visible: modelData != undefined && modelData.core.lastMessage && modelData.core.lastMessage.core.isVoiceRecording && !remoteComposingInfo.visible
 						fillMode: Image.PreserveAspectFit
 						imageSource: AppIcons.waveform
-						colorizationColor: DefaultStyle.main2_500
+						colorizationColor: DefaultStyle.main2_500_main
 						Layout.preferredHeight: Utils.getSizeWithScreenRatio(14)
 						Layout.preferredWidth: Utils.getSizeWithScreenRatio(14)
 					}
@@ -289,7 +289,7 @@ ListView {
 						visible: modelData != undefined && modelData.core.lastMessage && modelData.core.lastMessage.core.isCalendarInvite && !remoteComposingInfo.visible
 						fillMode: Image.PreserveAspectFit
 						imageSource: AppIcons.calendarBlank
-						colorizationColor: DefaultStyle.main2_500
+						colorizationColor: DefaultStyle.main2_500_main
 						Layout.preferredHeight: Utils.getSizeWithScreenRatio(14)
 						Layout.preferredWidth: Utils.getSizeWithScreenRatio(14)
 					}
@@ -552,20 +552,26 @@ ListView {
             }
             Rectangle {
                 anchors.fill: parent
-                opacity: 0.7
-                radius: Utils.getSizeWithScreenRatio(8)
-                color: mainItem.currentIndex === index ? DefaultStyle.main2_200 : DefaultStyle.main2_100
                 visible: mainItem.lastMouseContainsIndex === index || mainItem.currentIndex === index || mouseArea.keyboardFocus
-                border.color: DefaultStyle.main2_900
-                border.width: mouseArea.keyboardFocus ? Utils.getSizeWithScreenRatio(3) : 0
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0; color: mainItem.currentIndex === index ? "#661A5FC9" : "#1D2997FF" }
+                    GradientStop { position: 1; color: mainItem.currentIndex === index ? "#2E2997FF" : "#1D2997FF" }
+                }
+                border.color: "white"
+                border.width: mouseArea.keyboardFocus ? Utils.getSizeWithScreenRatio(2) : 0
+                Rectangle {
+                    visible: mainItem.currentIndex === index
+                    width: Utils.getSizeWithScreenRatio(3)
+                    height: parent.height
+                    color: DefaultStyle.telrei_blue
+                }
             }
             Rectangle {
-                anchors.fill: parent
-                radius: Utils.getSizeWithScreenRatio(8)
-                color: "transparent"
-                visible: mouseArea.keyboardFocus
-                border.color: DefaultStyle.main2_900
-                border.width: Utils.getSizeWithScreenRatio(3)
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: 1
+                color: DefaultStyle.line
             }
             onClicked: (mouse) => {
                 if (mouse.button === Qt.RightButton) {

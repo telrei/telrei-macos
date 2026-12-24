@@ -51,7 +51,7 @@ Control.RadioButton {
 			visible: mainItem.title.length > 0
 			text: mainItem.title
 			font.bold: true
-			color: DefaultStyle.grey_900
+			color: DefaultStyle.main2_900
             font.pixelSize: Utils.getSizeWithScreenRatio(16)
 		}
 		Button {

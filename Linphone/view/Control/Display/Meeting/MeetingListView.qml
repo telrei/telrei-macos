@@ -319,7 +319,7 @@ ListView {
 						anchors.rightMargin: 5	// margin to avoid clipping shadows at right
 						radius: Utils.getSizeWithScreenRatio(10)
 						visible: itemDelegate.haveModel || mainItem.currentIndex === itemDelegate.index
-						color: itemDelegate.isSelected ? DefaultStyle.main2_200 : DefaultStyle.grey_0 // mainItem.currentIndex === index
+						color: itemDelegate.isSelected ? DefaultStyle.main2_200 : DefaultStyle.panel // mainItem.currentIndex === index
 						border.color: DefaultStyle.main2_900
 						border.width: mouseArea.keyboardFocus ? Utils.getSizeWithScreenRatio(3) : 0
 						ColumnLayout {

@@ -1,5 +1,10 @@
 <RCC>
     <qresource prefix="/">
+        <file>font/Telrei/Poppins-Bold.ttf</file>
+        <file>font/Telrei/Inter-Regular.otf</file>
+        <file>font/Telrei/Inter-Medium.otf</file>
+        <file>font/Telrei/Inter-SemiBold.otf</file>
+        <file>font/Telrei/Inter-Bold.otf</file>
         <file>font/Noto_Sans/NotoSans-Black.ttf</file>
         <file>font/Noto_Sans/NotoSans-BlackItalic.ttf</file>
         <file>font/Noto_Sans/NotoSans-Bold.ttf</file>

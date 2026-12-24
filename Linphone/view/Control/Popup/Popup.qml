@@ -26,8 +26,8 @@ Control.Popup{
 			width: mainItem.width
 			height: mainItem.height
 			radius: mainItem.radius
-			color: DefaultStyle.grey_0
-			border.color: DefaultStyle.grey_0
+			color: DefaultStyle.panel
+			border.color: DefaultStyle.glass_line
 		}
 		MultiEffect {
 			anchors.fill: backgroundItem

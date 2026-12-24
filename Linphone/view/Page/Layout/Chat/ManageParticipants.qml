@@ -18,7 +18,7 @@ Rectangle {
 	Layout.topMargin: Utils.getSizeWithScreenRatio(9)
 	Layout.leftMargin: Utils.getSizeWithScreenRatio(17)
 	Layout.rightMargin: Utils.getSizeWithScreenRatio(10)
-	color: DefaultStyle.grey_0
+	color: DefaultStyle.panel
 	height: participantAddColumn.implicitHeight
 	signal done()
 	property bool isDone: false

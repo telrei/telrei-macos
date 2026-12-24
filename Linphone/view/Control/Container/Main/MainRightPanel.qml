@@ -29,7 +29,7 @@ ColumnLayout {
 			Rectangle {
 				id: bg
 				anchors.fill: parent
-				color: DefaultStyle.grey_0
+				color: "transparent"
 			}
 			MultiEffect {
 				anchors.fill: bg
@@ -39,6 +39,12 @@ ColumnLayout {
 				shadowBlur: 1
 				shadowOpacity: 0.05
 				shadowVerticalOffset: Utils.getSizeWithScreenRatio(10)
+			}
+			Rectangle {
+				anchors.bottom: parent.bottom
+				width: parent.width
+				height: 1
+				color: DefaultStyle.glass_line
 			}
 		}
 	}

@@ -18,13 +18,13 @@ RowLayout {
 	signal toggled()
 
 	ColumnLayout {
-        Layout.minimumHeight: Utils.getSizeWithScreenRatio(32)
+        Layout.minimumHeight: Utils.getSizeWithScreenRatio(40)
         spacing: Utils.getSizeWithScreenRatio(4)
 		Text {
 			text: titleText
 			font: Typography.p2l
 			wrapMode: Text.WordWrap
-			color: DefaultStyle.main2_600
+			color: DefaultStyle.main2_800
 			Layout.fillWidth: true
 		}
 		Text {
@@ -32,7 +32,7 @@ RowLayout {
 			font: Typography.p1
 			wrapMode: Text.WordWrap
 			visible: subTitleText.length > 0
-			color: DefaultStyle.main2_600
+			color: DefaultStyle.main2_500_main
 			Layout.fillWidth: true
 		}
 	}

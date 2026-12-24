@@ -17,6 +17,7 @@ AbstractMainPage {
     //: "Aucun contact pour le moment"
     emptyListText: qsTr("contacts_list_empty")
     newItemIconSource: AppIcons.plusCircle
+    emptyListDetail: qsTr("Add your first contact and call with one click.")
 
     /**
      * Focus on the first pertinent element in the page (LINQT-2202)
@@ -230,8 +231,8 @@ AbstractMainPage {
 
     leftPanelContent: FocusScope {
         id: leftPanel
-        property real leftMargin: Utils.getSizeWithScreenRatio(45)
-        property real rightMargin: Utils.getSizeWithScreenRatio(39)
+        property real leftMargin: 0
+        property real rightMargin: 0
         Layout.fillHeight: true
         Layout.fillWidth: true
 
@@ -254,20 +255,23 @@ AbstractMainPage {
                 text: qsTr("bottom_navigation_contacts_label")
                 maximumLineCount: 1
                 color: DefaultStyle.main2_700
-                font.pixelSize: Typography.h2.pixelSize
+                font.family: DefaultStyle.headingFont
+                        font.pixelSize: Typography.h2.pixelSize
                 font.weight: Typography.h2.weight
             }
             Button {
                 id: createContactButton
                 visible: !rightPanelStackView.currentItem
                          || rightPanelStackView.currentItem.objectName !== "contactEdition"
-                style: ButtonStyle.noBackground
+                style: ButtonStyle.main
+                        shadowEnabled: hovered
                 focus: true
-                icon.source: AppIcons.plusCircle
-                Layout.preferredWidth: Utils.getSizeWithScreenRatio(28)
-                Layout.preferredHeight: Utils.getSizeWithScreenRatio(28)
-                icon.width: Utils.getSizeWithScreenRatio(28)
-                icon.height: Utils.getSizeWithScreenRatio(28)
+                icon.source: AppIcons.plus
+                Layout.preferredWidth: Utils.getSizeWithScreenRatio(42)
+                Layout.preferredHeight: Utils.getSizeWithScreenRatio(42)
+                padding: 0
+                        icon.width: Utils.getSizeWithScreenRatio(22)
+                icon.height: Utils.getSizeWithScreenRatio(22)
                 onClicked: {
                     mainItem.createContact("", "")
                 }
@@ -283,8 +287,9 @@ AbstractMainPage {
             anchors.left: leftPanel.left
             anchors.leftMargin: leftPanel.leftMargin
             anchors.bottom: leftPanel.bottom
+            anchors.topMargin: searchBar.visible ? 0 : Utils.getSizeWithScreenRatio(18)
             enabled: mainItem.leftPanelEnabled
-            spacing: Utils.getSizeWithScreenRatio(38)
+            spacing: Utils.getSizeWithScreenRatio(18)
             SearchBar {
                 id: searchBar
                 visible: contactList.haveContacts || text.length !== 0
@@ -296,27 +301,35 @@ AbstractMainPage {
                 KeyNavigation.up: createContactButton
                 KeyNavigation.down: contactList
             }
+            Item {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                GlassPanel { anchors.fill: parent }
             ColumnLayout {
                 id: content
-                spacing: Utils.getSizeWithScreenRatio(15)
+                spacing: 0
+                anchors.fill: parent
+                anchors.margins: 1
+                anchors.bottomMargin: Utils.getSizeWithScreenRatio(14)
                 Text {
                     visible: !contactList.loading && !contactList.haveContacts
                     Layout.alignment: Qt.AlignHCenter
-                    Layout.topMargin: Utils.getSizeWithScreenRatio(137)
+                    Layout.fillHeight: true
+                    verticalAlignment: Text.AlignVCenter
+                    color: DefaultStyle.main2_500_main
                     //: Aucun résultat…
                     text: searchBar.text.length !== 0 ? qsTr("list_filter_no_result_found")
                                                       //: Aucun contact pour le moment
                                                       : qsTr("contact_list_empty")
                     font {
-                        pixelSize: Typography.h4.pixelSize
-                        weight: Typography.h4.weight
+                        pixelSize: Utils.getSizeWithScreenRatio(15)
                     }
                 }
                 AllContactListView {
                     id: contactList
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.rightMargin: Utils.getSizeWithScreenRatio(8)
+                    itemsRightMargin: 0
                     searchBarText: searchBar.text
                     hideSuggestions: true
                     sourceFlags: LinphoneEnums.MagicSearchSource.Friends
@@ -336,6 +349,7 @@ AbstractMainPage {
                         }
                     }
                 }
+            }
             }
         }
     }
@@ -437,13 +451,14 @@ AbstractMainPage {
                 property string computedContactName: computedContactNameObj ? computedContactNameObj.value : ""
                 property string contactName: contact ? contact.core.fullName : computedContactName
                 component ActionsButtons: RowLayout {
-                    spacing: Utils.getSizeWithScreenRatio(58)
+                    spacing: Utils.getSizeWithScreenRatio(30)
                     LabelButton {
                         button.icon.source: AppIcons.phone
+                        primary: true
                         //: "Appel"
                         label: qsTr("contact_call_action")
-                        width: Utils.getSizeWithScreenRatio(56)
-                        height: Utils.getSizeWithScreenRatio(56)
+                        width: Utils.getSizeWithScreenRatio(64)
+                        height: Utils.getSizeWithScreenRatio(64)
                         button.icon.width: Utils.getSizeWithScreenRatio(24)
                         button.icon.height: Utils.getSizeWithScreenRatio(24)
                         button.onClicked: mainWindow.startCallWithContact(contactDetail.contact, false, mainItem)
@@ -453,8 +468,8 @@ AbstractMainPage {
                         visible: !SettingsCpp.disableChatFeature
                         //: "Message"
                         label: qsTr("contact_message_action")
-                        width: Utils.getSizeWithScreenRatio(56)
-                        height: Utils.getSizeWithScreenRatio(56)
+                        width: Utils.getSizeWithScreenRatio(64)
+                        height: Utils.getSizeWithScreenRatio(64)
                         button.icon.width: Utils.getSizeWithScreenRatio(24)
                         button.icon.height: Utils.getSizeWithScreenRatio(24)
                         button.onClicked: {
@@ -467,8 +482,8 @@ AbstractMainPage {
                         button.icon.source: AppIcons.videoCamera
                         //: "Appel vidéo"
                         label: qsTr("contact_video_call_action")
-                        width: Utils.getSizeWithScreenRatio(56)
-                        height: Utils.getSizeWithScreenRatio(56)
+                        width: Utils.getSizeWithScreenRatio(64)
+                        height: Utils.getSizeWithScreenRatio(64)
                         button.icon.width: Utils.getSizeWithScreenRatio(24)
                         button.icon.height: Utils.getSizeWithScreenRatio(24)
                         button.onClicked: mainWindow.startCallWithContact(contactDetail.contact, true, mainItem)
@@ -484,15 +499,27 @@ AbstractMainPage {
                             textFormat: Text.RichText
                             Layout.fillWidth: true
                             maximumLineCount: 1
+                            horizontalAlignment: Text.AlignHCenter
+                            color: DefaultStyle.main2_800
                             font {
-                                pixelSize: Typography.h2.pixelSize
-                                weight: Typography.h2.weight
+                                family: DefaultStyle.headingFont
+                                pixelSize: Utils.getSizeWithScreenRatio(28)
+                                weight: Font.Bold
                                 capitalization: Font.Capitalize
                             }
                         }
                         Text {
-                            visible: contactDetail.contact
-                            horizontalAlignment: Text.AlignLeft
+                            property string number: contactDetail.contact ? UtilsCpp.getUsername(contactDetail.contact.core.defaultAddress) : ""
+                            text: [contactDetail.contact?.core.job || contactDetail.contact?.core.organization || "", /^[0-9]{2,6}$/.test(number) ? qsTr("Ext. %1").arg(number) : ""].filter(x => x.length > 0).join(", ")
+                            visible: text.length > 0
+                            horizontalAlignment: Text.AlignHCenter
+                            Layout.fillWidth: true
+                            color: DefaultStyle.main2_500_main
+                            font.pixelSize: Utils.getSizeWithScreenRatio(15)
+                        }
+                        Text {
+                            visible: text.length > 0
+                            horizontalAlignment: Text.AlignHCenter
                             Layout.fillWidth: true
                             text: contactDetail.contact ? contactDetail.contact.core.presenceStatus : ""
                             color: contactDetail.contact ? contactDetail.contact.core.presenceColor : 'transparent'

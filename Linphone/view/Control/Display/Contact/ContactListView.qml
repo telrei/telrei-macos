@@ -14,6 +14,7 @@ ListView {
 
 	property string title
 	property bool showInitials: true	// Display Initials of Display name.
+	property bool showTitle: true
 	property bool showDefaultAddress: true	// Display address below display name.
     property bool showDisplayName: true // Display name above address.
 	property bool showActions: false	// Display actions layout (call buttons)
@@ -56,7 +57,7 @@ ListView {
 	highlightFollowsCurrentItem: false
 	cacheBuffer: 400
 	implicitHeight: contentHeight
-    spacing: expanded ? Utils.getSizeWithScreenRatio(4) : 0
+    spacing: expanded && !showInitials ? Utils.getSizeWithScreenRatio(4) : 0
 
     onVisibleChanged: if (visible && !expanded) expanded = true
 	
@@ -157,15 +158,17 @@ ListView {
 			spacing: 0
 			Item{// Do not use directly RowLayout : there is an issue where the layout doesn't update on visible
 				Layout.fillWidth: true
-				Layout.preferredHeight: mainItem.count > 0 ? headerTitleLayout.implicitHeight : 0
-                Layout.bottomMargin: Utils.getSizeWithScreenRatio(4)
+				Layout.preferredHeight: mainItem.showTitle && mainItem.count > 0 ? headerTitleLayout.implicitHeight : 0
+                Layout.bottomMargin: mainItem.showTitle ? Utils.getSizeWithScreenRatio(4) : 0
+                Layout.topMargin: mainItem.showTitle && mainItem.showInitials ? Utils.getSizeWithScreenRatio(6) : 0
 				RowLayout {
 					id: headerTitleLayout
 					anchors.fill: parent
 					spacing: 0
 					// Need this because it can stay at 0 on display without manual relayouting (moving position, resize)
-					visible: mainItem.count > 0
+					visible: mainItem.showTitle && mainItem.count > 0
 					Text {
+						Layout.leftMargin: mainItem.showInitials ? Utils.getSizeWithScreenRatio(20) : 0
 						text: mainItem.title
 						font {
 							pixelSize: sectionsPixelSize

@@ -89,13 +89,13 @@ FocusScope {
             id: splitPanel
             Layout.fillWidth: true
             Layout.fillHeight: true
-            panelColor: DefaultStyle.grey_0
+            panelColor: "transparent"
             header.visible: !mainItem.call
             clip: true
             header.leftPadding: Utils.getSizeWithScreenRatio(32)
             header.rightPadding: Utils.getSizeWithScreenRatio(32)
-            header.topPadding: Utils.getSizeWithScreenRatio(6)
-            header.bottomPadding: Utils.getSizeWithScreenRatio(searchBarLayout.visible ? 3 : 6)
+            header.topPadding: Utils.getSizeWithScreenRatio(12)
+            header.bottomPadding: Utils.getSizeWithScreenRatio(searchBarLayout.visible ? 3 : 12)
 
             header.contentItem: ColumnLayout {
                 id: chatHeader
@@ -136,8 +136,9 @@ FocusScope {
                                 color: DefaultStyle.main2_600
                                 maximumLineCount: 1
                                 font {
-                                    pixelSize: Typography.h4.pixelSize
-                                    weight: Utils.getSizeWithScreenRatio(400)
+                                    family: DefaultStyle.headingFont
+                                    pixelSize: Utils.getSizeWithScreenRatio(17)
+                                    weight: Font.Bold
                                 }
                             }
                             RowLayout {
@@ -215,7 +216,7 @@ FocusScope {
                         RoundButton {
                             style: ButtonStyle.noBackground
                             icon.source: AppIcons.videoCamera
-                            visible: !mainItem.chat?.core.isGroupChat && !mainItem.call
+                            visible: SettingsCpp.videoEnabled && !mainItem.chat?.core.isGroupChat && !mainItem.call
                             Accessible.name: qsTr("chat_video_call_accessible_name")
                             onPressed: mainItem.oneOneCall(true)
                         }
@@ -340,7 +341,8 @@ FocusScope {
                     }
                     enabled: visible
                     implicitHeight: Utils.getSizeWithScreenRatio(8)
-                    color: Control.SplitHandle.hovered ? DefaultStyle.grey_200 : DefaultStyle.grey_100
+                    color: "transparent"
+                    Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Control.SplitHandle.hovered ? DefaultStyle.telrei_blue : DefaultStyle.glass_line }
                 }
                 ColumnLayout {
                     spacing: 0
@@ -410,7 +412,7 @@ FocusScope {
                                 anchors.fill: parent
                                 Rectangle {
                                     id: participantBg
-                                    color: DefaultStyle.grey_0
+                                    color: DefaultStyle.panel
                                     anchors.left: parent.left
                                     anchors.right: parent.right
                                     anchors.top: parent.top
@@ -427,7 +429,7 @@ FocusScope {
                                 }
                                 Rectangle {
                                     id: bg
-                                    color: DefaultStyle.grey_0
+                                    color: DefaultStyle.panel
                                     anchors.left: parent.left
                                     anchors.right: parent.right
                                     anchors.bottom: parent.bottom
@@ -479,7 +481,7 @@ FocusScope {
                         background: Item{
                             anchors.fill: parent
                             Rectangle {
-                                color: DefaultStyle.grey_0
+                                color: DefaultStyle.panel
                                 border.color: DefaultStyle.main2_100
                                 border.width: Utils.getSizeWithScreenRatio(2)
                                 height: parent.height / 2
@@ -643,7 +645,7 @@ FocusScope {
             }
 
             background: Rectangle {
-                color: DefaultStyle.grey_0
+                color: DefaultStyle.panel
                 anchors.fill: parent
                 RoundButton {
                     visible: contentLoader.panelType === SelectedChatView.PanelType.None

@@ -22,7 +22,8 @@ AbstractMainPage {
 	//: "Aucun enregistrement"
 	emptyListText: qsTr("record_list_empty")
 	showDefaultItem: false
-	rightPanelColor: DefaultStyle.grey_0
+	emptyStateIcon: AppIcons.waveform
+	rightPanelColor: DefaultStyle.surface
 
 	onVisibleChanged: if (!visible) stopPlayback()
 
@@ -93,7 +94,7 @@ AbstractMainPage {
 	leftPanelContent: ColumnLayout {
 		Layout.fillWidth: true
 		Layout.fillHeight: true
-		Layout.leftMargin: Utils.getSizeWithScreenRatio(45)
+		Layout.leftMargin: 0
 		spacing: 0
 
 		Text {
@@ -104,7 +105,8 @@ AbstractMainPage {
 			//: "Records"
 			text: qsTr("record_list_title")
 			color: DefaultStyle.main2_700
-			font.pixelSize: Typography.h2.pixelSize
+			font.family: DefaultStyle.headingFont
+                        font.pixelSize: Typography.h2.pixelSize
 			font.weight: Typography.h2.weight
 		}
 
@@ -134,7 +136,7 @@ AbstractMainPage {
 				fillMode: Image.PreserveAspectFit
 			}
 			Text {
-				Layout.topMargin: Utils.getSizeWithScreenRatio(39)
+				Layout.topMargin: 0
 				Layout.alignment: Qt.AlignHCenter
 				//: "Aucun résultat…"
 				text: searchBar.text.length !== 0

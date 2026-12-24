@@ -28,7 +28,7 @@
 // White with orange border
 	var secondary = {
 		color: {
-			normal: Linphone.DefaultStyle.grey_0,
+			normal: Linphone.DefaultStyle.field,
 			hovered: Linphone.DefaultStyle.main1_100,
 			pressed: Linphone.DefaultStyle.main1_500_main
 		},
@@ -49,7 +49,7 @@
 	// White with orange icon
 	var player = {
 		color: {
-			normal: Linphone.DefaultStyle.grey_0,
+			normal: Linphone.DefaultStyle.field,
 			hovered: Linphone.DefaultStyle.main1_100,
 			pressed: Linphone.DefaultStyle.main1_500_main
 		},
@@ -147,9 +147,8 @@
 	var checkable = {
 		color: {
 			normal: Linphone.DefaultStyle.grey_500,
-			hovered: Linphone.DefaultStyle.grey_600,
-			pressed: Linphone.DefaultStyle.main2_400,
-			hovered: Linphone.DefaultStyle.main2_400
+						pressed: Linphone.DefaultStyle.telrei_blue,
+			hovered: "#25498E"
 		},
 		text: {
 			normal: Linphone.DefaultStyle.grey_0,
@@ -178,15 +177,15 @@
 			keybaordFocused: Linphone.DefaultStyle.main2_900
 		},
 		text: {
-			normal: Linphone.DefaultStyle.main2_200,
-			hovered: Linphone.DefaultStyle.main2_300,
-            pressed: Linphone.DefaultStyle.main2_400,
+			normal: Linphone.DefaultStyle.main2_600,
+			hovered: Linphone.DefaultStyle.main2_700,
+            pressed: Linphone.DefaultStyle.main2_800,
             checked: Linphone.DefaultStyle.main1_500_main
 		},
 		image: {
-			normal: Linphone.DefaultStyle.main2_200,
-			hovered: Linphone.DefaultStyle.main2_300,
-            pressed: Linphone.DefaultStyle.main2_400,
+			normal: Linphone.DefaultStyle.main2_600,
+			hovered: Linphone.DefaultStyle.main2_700,
+            pressed: Linphone.DefaultStyle.main2_800,
             checked: Linphone.DefaultStyle.main1_500_main,
 		}
 	}
@@ -321,7 +320,7 @@
 // Numpad
 	var numericPad = {
 		color: {
-			normal: Linphone.DefaultStyle.grey_0,
+			normal: Linphone.DefaultStyle.key,
 			hovered: Linphone.DefaultStyle.grey_200,
 			pressed: Linphone.DefaultStyle.grey_300
 		},
@@ -349,9 +348,9 @@
 // Green toast
 	var toast = {
 		color: {
-			normal: Linphone.DefaultStyle.grey_0,
-			hovered: Linphone.DefaultStyle.grey_0,
-			pressed: Linphone.DefaultStyle.grey_0
+			normal: Linphone.DefaultStyle.panel,
+			hovered: Linphone.DefaultStyle.panel,
+			pressed: Linphone.DefaultStyle.panel
 		},
 		borderColor: {
 			normal: Linphone.DefaultStyle.success_500_main,
@@ -366,9 +365,9 @@
 // Security blue toast
 	var securityToast = {
 		color: {
-			normal: Linphone.DefaultStyle.grey_0,
-			hovered: Linphone.DefaultStyle.grey_0,
-			pressed: Linphone.DefaultStyle.grey_0
+			normal: Linphone.DefaultStyle.panel,
+			hovered: Linphone.DefaultStyle.panel,
+			pressed: Linphone.DefaultStyle.panel
 		},
 		borderColor: {
 			normal: Linphone.DefaultStyle.info_500_main,
@@ -383,9 +382,9 @@
 // Security red toast
 	var securityToastError = {
 		color: {
-			normal: Linphone.DefaultStyle.grey_0,
-			hovered: Linphone.DefaultStyle.grey_0,
-			pressed: Linphone.DefaultStyle.grey_0
+			normal: Linphone.DefaultStyle.panel,
+			hovered: Linphone.DefaultStyle.panel,
+			pressed: Linphone.DefaultStyle.panel
 		},
 		borderColor: {
 			normal: Linphone.DefaultStyle.danger_500_main,
@@ -400,7 +399,7 @@
 // White selected
 	var whiteSelected = {
 		color: {
-			normal: Linphone.DefaultStyle.grey_0,
+			normal: Linphone.DefaultStyle.panel,
 			hovered: Linphone.DefaultStyle.main2_100,
 			selected: Linphone.DefaultStyle.grey_200,
 		},

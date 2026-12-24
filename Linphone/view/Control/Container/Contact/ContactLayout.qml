@@ -10,7 +10,7 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 
 ColumnLayout {
 	id: mainItem
-    spacing: Utils.getSizeWithScreenRatio(30)
+    spacing: Utils.getSizeWithScreenRatio(18)
 
 	property FriendGui contact
 
@@ -19,95 +19,72 @@ ColumnLayout {
 	property alias bannerContent: bannerLayout.data
 	property alias secondLineContent: verticalLayoutSecondLine.data
     property real minimumWidthForSwitchintToRowLayout: Utils.getSizeWithScreenRatio(756)
-    property var useVerticalLayout: width < minimumWidthForSwitchintToRowLayout
+    property var useVerticalLayout: true
 
-	GridLayout {
-        Layout.leftMargin: Utils.getSizeWithScreenRatio(64)
-        Layout.rightMargin: Utils.getSizeWithScreenRatio(64)
-        Layout.topMargin: Utils.getSizeWithScreenRatio(56)
+	Item {
 		Layout.fillWidth: true
-		columns: mainItem.useVerticalLayout ? 1 : children.length
-		rows: 1
-        columnSpacing: Utils.getSizeWithScreenRatio(49)
-        rowSpacing: Utils.getSizeWithScreenRatio(27)
-
+		Layout.preferredHeight: person.implicitHeight
+		Layout.topMargin: Utils.getSizeWithScreenRatio(46)
 		ColumnLayout {
-			spacing: Utils.getSizeWithScreenRatio(16)
-			Layout.preferredWidth: Utils.getSizeWithScreenRatio(341)
-			RowLayout {
-				Layout.preferredWidth: Utils.getSizeWithScreenRatio(341)
-				Control.Control {
-					// Layout.preferredWidth: Utils.getSizeWithScreenRatio(734)
-					Layout.fillWidth: true
-					width: Utils.getSizeWithScreenRatio(734)
-					height: Utils.getSizeWithScreenRatio(100)
-					rightPadding: Utils.getSizeWithScreenRatio(21)
-					background: GradientRectangle {
-						anchors.fill: parent
-						anchors.leftMargin: avatar.width / 2
-						radius: Utils.getSizeWithScreenRatio(15)
-						borderGradient: Gradient {
-							orientation: Gradient.Horizontal
-							GradientStop { position: 0.0; color: DefaultStyle.grey_100 }
-							GradientStop { position: 1.0; color: DefaultStyle.main2_200 }
-						}
-						gradient: Gradient {
-							orientation: Gradient.Horizontal
-							GradientStop { position: 0.0; color: DefaultStyle.grey_0 }
-							GradientStop { position: 1.0; color: DefaultStyle.grey_100 }
-						}
-					}
-					contentItem: RowLayout {
-						id: bannerLayout
-						spacing: Utils.getSizeWithScreenRatio(32)
-						Avatar {
-							id: avatar
-							contact: mainItem.contact
-							Layout.preferredWidth: Utils.getSizeWithScreenRatio(100)
-							Layout.preferredHeight: Utils.getSizeWithScreenRatio(100)
-						}
-					}
-				}
+			id: person
+			width: parent.width
+			spacing: Utils.getSizeWithScreenRatio(10)
+			Avatar {
+				id: avatar
+				contact: mainItem.contact
+				ring: true
+				Layout.alignment: Qt.AlignHCenter
+				Layout.preferredWidth: Utils.getSizeWithScreenRatio(108)
+				Layout.preferredHeight: Utils.getSizeWithScreenRatio(108)
+				Layout.bottomMargin: Utils.getSizeWithScreenRatio(26)
+			}
+			ColumnLayout {
+				id: bannerLayout
+				Layout.fillWidth: true
+				Layout.leftMargin: Utils.getSizeWithScreenRatio(34)
+				Layout.rightMargin: Utils.getSizeWithScreenRatio(34)
+			}
+			SignalSweep {
+				Layout.alignment: Qt.AlignHCenter
+				Layout.topMargin: Utils.getSizeWithScreenRatio(-6)
+				Layout.preferredWidth: Utils.getSizeWithScreenRatio(260)
+				Layout.preferredHeight: Utils.getSizeWithScreenRatio(24)
+			}
+			Item {
+				id: verticalLayoutSecondLine
+				Layout.alignment: Qt.AlignHCenter
+				Layout.preferredWidth: childrenRect.width
+				Layout.preferredHeight: childrenRect.height
 			}
 			PresenceNoteLayout {
-				visible: contact?.core.presenceNote.length > 0 && mainItem.useVerticalLayout
+				visible: contact?.core.presenceNote.length > 0
 				friendGui: contact
+				Layout.alignment: Qt.AlignHCenter
 				Layout.preferredWidth: Utils.getSizeWithScreenRatio(412)
 				Layout.preferredHeight: Utils.getSizeWithScreenRatio(85)
 			}
 		}
-		Item {
-			id: verticalLayoutSecondLine
-			visible: mainItem.useVerticalLayout
-			Layout.alignment: Qt.AlignHCenter
-			Layout.preferredWidth: childrenRect.width
-			Layout.preferredHeight: childrenRect.height
-		}
 		MediumButton {
 			id: rightButton
-			Layout.alignment: Qt.AlignHCenter
+			anchors.right: parent.right
+			anchors.rightMargin: Utils.getSizeWithScreenRatio(22)
+			y: Utils.getSizeWithScreenRatio(-24)
 			style: ButtonStyle.main
 		}
 	}
 	Rectangle {
-		Layout.fillWidth:true
-		Layout.preferredHeight: Utils.getSizeWithScreenRatio(79)
-		color: 'transparent'
-		visible: contact && contact.core.presenceNote.length > 0 && !mainItem.useVerticalLayout
-		PresenceNoteLayout {
-			anchors.centerIn: parent
-			friendGui: contact
-			width: Utils.getSizeWithScreenRatio(412)
-			height: Utils.getSizeWithScreenRatio(85)
-		}
+		Layout.fillWidth: true
+		Layout.leftMargin: Utils.getSizeWithScreenRatio(34)
+		Layout.rightMargin: Utils.getSizeWithScreenRatio(34)
+		Layout.preferredHeight: 1
+		color: DefaultStyle.glass_line
 	}
 	StackLayout {
 		id: detailLayout
 		Layout.alignment: Qt.AlignCenter
-        Layout.topMargin: mainItem.useVerticalLayout ? 0 : Utils.getSizeWithScreenRatio(30)
-        Layout.leftMargin: Utils.getSizeWithScreenRatio(64)
-        Layout.rightMargin: Utils.getSizeWithScreenRatio(64)
-        Layout.bottomMargin: Utils.getSizeWithScreenRatio(53)
+        Layout.leftMargin: Utils.getSizeWithScreenRatio(34)
+        Layout.rightMargin: Utils.getSizeWithScreenRatio(34)
+        Layout.bottomMargin: Utils.getSizeWithScreenRatio(20)
 		Layout.fillWidth: true
 		Layout.fillHeight: true
 	}

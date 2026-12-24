@@ -469,13 +469,14 @@ AbstractWindow {
     /************************* CONTENT ********************************/
     Rectangle {
         anchors.fill: parent
-        color: DefaultStyle.grey_900
+        color: DefaultStyle.surface
+        SignalBackground { anchors.fill: parent }
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.bottomMargin: Utils.getSizeWithScreenRatio(10)
+            anchors.bottomMargin: Utils.getSizeWithScreenRatio(36) // room for the names under the buttons
             anchors.topMargin: Utils.getSizeWithScreenRatio(10)
-            spacing: Utils.getSizeWithScreenRatio(10)
+            spacing: Utils.getSizeWithScreenRatio(16)
             Item {
                 id: headerItem
                 Layout.margins: Utils.getSizeWithScreenRatio(10)
@@ -489,7 +490,7 @@ AbstractWindow {
                     spacing: Utils.getSizeWithScreenRatio(10)
                     TelreiLogo {
                         onDark: true
-                        logoHeight: Utils.getSizeWithScreenRatio(38)
+                        logoHeight: Utils.getSizeWithScreenRatio(50)
                         Layout.rightMargin: Utils.getSizeWithScreenRatio(12)
                     }
                     RowLayout {
@@ -1057,7 +1058,7 @@ AbstractWindow {
                         }
                         startGroupButtonVisible: false
                         displayCurrentCalls: true
-                        searchBarColor: DefaultStyle.grey_0
+                        searchBarColor: DefaultStyle.field
                         searchBarBorderColor: DefaultStyle.grey_200
                         searchBarRightMaring: 0
                         onContactClicked: contact => {
@@ -1108,7 +1109,7 @@ AbstractWindow {
                         width: parent.width
                         height: rightPanel.contentItemHeight
                         startGroupButtonVisible: false
-                        searchBarColor: DefaultStyle.grey_0
+                        searchBarColor: DefaultStyle.field
                         searchBarBorderColor: DefaultStyle.grey_200
                         numPadPopup: numericPad
                         onContactClicked: contact => {
@@ -1398,7 +1399,7 @@ AbstractWindow {
                                 id: addParticipantLayout
                                 // height: childrenRect.height
                                 // width: parent.width
-                                searchBarColor: DefaultStyle.grey_0
+                                searchBarColor: DefaultStyle.field
                                 searchBarBorderColor: DefaultStyle.grey_200
                                 onSelectedParticipantsCountChanged: {
                                     rightPanel.headerSubtitleText = qsTr("group_call_participant_selected", '', selectedParticipantsCount).arg(selectedParticipantsCount)
@@ -1512,7 +1513,7 @@ AbstractWindow {
             RowLayout {
                 id: bottomButtonsLayout
                 Layout.alignment: Qt.AlignHCenter
-                spacing: Utils.getSizeWithScreenRatio(58)
+                spacing: Utils.getSizeWithScreenRatio(34)
                 visible: middleItemStackView.currentItem.objectName == "inCallItem"
                 property bool moreOptionsButtonVisibility: true
 
@@ -1549,18 +1550,18 @@ AbstractWindow {
 
                 // End call button
                 RowLayout {
-                    spacing: Utils.getSizeWithScreenRatio(10)
+                    spacing: Utils.getSizeWithScreenRatio(20)
                     BigButton {
                         id: acceptCallButton
                         visible: mainWindow.callState === LinphoneEnums.CallState.IncomingReceived
                         Layout.row: 0
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         //: "Accepter l'appel"
                         ToolTip.text: qsTr("call_action_accept_call")
                         Accessible.name: qsTr("call_action_accept_call")
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(75)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(110)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
                         radius: Utils.getSizeWithScreenRatio(71)
                         style: ButtonStyle.phoneGreenLightBorder
                         Layout.column: mainWindow.startingCall ? 0 : bottomButtonsLayout.columns - 1
@@ -1574,13 +1575,13 @@ AbstractWindow {
                         id: endCallButton
                         focus: true
                         Layout.row: 0
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         //: "Terminer l'appel"
                         ToolTip.text: qsTr("call_action_end_call")
                         Accessible.name: qsTr("call_action_end_call")
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(75)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(110)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
                         radius: Utils.getSizeWithScreenRatio(71)
                         style: ButtonStyle.phoneRedLightBorder
                         Layout.column: mainWindow.startingCall ? 0 : bottomButtonsLayout.columns - 1
@@ -1602,16 +1603,17 @@ AbstractWindow {
                     visible: false
                     Layout.row: 0
                     Layout.column: 1
-                    spacing: Utils.getSizeWithScreenRatio(10)
+                    spacing: Utils.getSizeWithScreenRatio(20)
 
                     // Pause call button
                     CheckableButton {
                         id: pauseButton
+                        caption: checked ? qsTr("Resume") : qsTr("Hold")
                         visible: !mainWindow.isLocalConference
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         //: "Reprendre l'appel"
                         ToolTip.text: checked ? qsTr("call_action_resume_call")
                                                 //: "Mettre l'appel en pause"
@@ -1628,9 +1630,6 @@ AbstractWindow {
                                  || (!mainWindow.conference
                                      && mainWindow.callState
                                      == LinphoneEnums.CallState.PausedByRemote)
-                        color: enabled ? DefaultStyle.grey_500 : DefaultStyle.grey_600
-                        pressedColor: enabled ? DefaultStyle.success_500_main : DefaultStyle.grey_600
-                        hoveredColor: enabled ? DefaultStyle.main2_400 : DefaultStyle.grey_600
                         onClicked: {
                             if (mainWindow.call?.core) mainWindow.call.core.lSetPaused(!mainWindow.call.core.paused)
                         }
@@ -1640,12 +1639,13 @@ AbstractWindow {
                     // Transfert call button
                     CheckableButton {
                         id: transferCallButton
+                        caption: qsTr("Transfer")
                         visible: !mainWindow.conference
                         icon.source: AppIcons.transferCall
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         contentImageColor: DefaultStyle.grey_0
                         //: "Transférer l'appel"
                         ToolTip.text: qsTr("call_action_transfer_call")
@@ -1664,12 +1664,13 @@ AbstractWindow {
                     // New call button
                     CheckableButton {
                         id: newCallButton
+                        caption: qsTr("Add call")
                         checkable: true
                         icon.source: AppIcons.newCall
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         //: "Initier un nouvel appel"
                         ToolTip.text: qsTr("call_action_start_new_call_hint")
                         Accessible.name: qsTr("call_action_start_new_call_hint")
@@ -1687,13 +1688,14 @@ AbstractWindow {
                     // Call list button
                     CheckableButton {
                         id: callListButton
+                        caption: qsTr("Calls")
                         objectName: "callListButton"
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
                         checkable: true
                         icon.source: AppIcons.callList
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         //: "Afficher la liste d'appels"
                         ToolTip.text: qsTr("call_display_call_list_hint")
                         Accessible.name: qsTr("call_display_call_list_hint")
@@ -1716,11 +1718,12 @@ AbstractWindow {
                     id: controlCallButtons
                     Layout.row: 0
                     Layout.column: mainWindow.startingCall ? bottomButtonsLayout.columns - 1 : 0
-                    spacing: Utils.getSizeWithScreenRatio(10)
+                    spacing: Utils.getSizeWithScreenRatio(20)
 
                     // Video camera button
                     CheckableButton {
                         id: videoCameraButton
+                        caption: qsTr("Video")
                         visible: SettingsCpp.videoEnabled && !mainWindow.isLocalConference
                         enabled: mainWindow.conferenceInfo
                                  || (mainWindow.callState === LinphoneEnums.CallState.Connected
@@ -1734,10 +1737,10 @@ AbstractWindow {
                         Accessible.name: mainWindow.cameraEnabled ? qsTr("call_deactivate_video_hint") : qsTr("call_activate_video_hint")
                         accessibleCheckedState: false
                         checked: !mainWindow.cameraEnabled
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         onClicked: if (mainWindow.call?.core) mainWindow.call.core.lSetCameraEnabled(!mainWindow.call.core.cameraEnabled)
                     }
 
@@ -1785,6 +1788,7 @@ AbstractWindow {
                     // Audio microphone button
                     CheckableButton {
                         id: audioMicrophoneButton
+                        caption: checked ? qsTr("Unmute") : qsTr("Mute")
                         iconUrl: AppIcons.microphone
                         checkedIconUrl: AppIcons.microphoneSlash
                         ToolTip.text: mainWindow.call && mainWindow.call?.core?.microphoneMuted
@@ -1795,10 +1799,10 @@ AbstractWindow {
                         Accessible.name: mainWindow.call && mainWindow.call?.core?.microphoneMuted ? qsTr("call_activate_microphone") : qsTr("call_deactivate_microphone")
                         accessibleCheckedState: false
                         checked: mainWindow.call && mainWindow.call?.core?.microphoneMuted
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         onClicked: mainWindow.call?.core?.lSetMicrophoneMuted(
                                        !mainWindow.call?.core?.microphoneMuted)
                         KeyNavigation.backtab: videoCameraButton.visible && videoCameraButton.enabled ? videoCameraButton : nextItemInFocusChain(false)
@@ -1826,6 +1830,7 @@ AbstractWindow {
                     // Audio speaker button
                     CheckableButton {
                         id: audioSpeakerButton
+                        caption: checked ? qsTr("Sound on") : qsTr("Sound")
                         iconUrl: AppIcons.speaker
                         checkedIconUrl: AppIcons.speakerSlash
                         ToolTip.text: mainWindow.call && mainWindow.call?.core?.speakerMuted
@@ -1836,10 +1841,10 @@ AbstractWindow {
                         Accessible.name: mainWindow.call && mainWindow.call?.core?.speakerMuted ? qsTr("call_activate_speaker_hint") : qsTr("call_deactivate_speaker_hint")
                         accessibleCheckedState: false
                         checked: mainWindow.call && mainWindow.call?.core?.speakerMuted
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         onClicked: mainWindow.call?.core?.lSetSpeakerMuted(
                                        !mainWindow.call?.core?.speakerMuted)
                         KeyNavigation.backtab: audioMicrophoneButton
@@ -1867,15 +1872,16 @@ AbstractWindow {
 
                     CheckableButton {
                         id: dtmfPadButton
+                        caption: qsTr("Keypad")
                         objectName: "dtmfPadButton"
                         visible: mainWindow.dtmfPadAvailable
                         iconUrl: AppIcons.dialer
                         ToolTip.text: qsTr("call_action_show_dialer")
                         Accessible.name: qsTr("call_action_show_dialer")
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         Binding on checked {
                             value: dtmfPadPopup.visible
                         }
@@ -1905,15 +1911,16 @@ AbstractWindow {
                     // Screen cast button
                     CheckableButton {
                         id: screencastPanelButton
+                        caption: qsTr("Share")
                         iconUrl: AppIcons.screencast
                         visible: !!mainWindow.conference && !mainWindow.isLocalConference
                         //: Partager l'écran…
                         ToolTip.text: qsTr("call_share_screen_hint")
                         Accessible.name: qsTr("call_share_screen_hint")
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         onToggled: {
                             if (checked) {
                                 rightPanel.visible = true
@@ -1928,15 +1935,16 @@ AbstractWindow {
                     // Chat panel button
                     CheckableButton {
                         id: chatPanelButton
+                        caption: qsTr("Message")
                         visible: !SettingsCpp.disableChatFeature && (!mainWindow.conference || mainWindow.conference.core.isChatEnabled)
                         iconUrl: AppIcons.chatTeardropText
                         //: Open chat…
                         ToolTip.text: qsTr("call_open_chat_hint")
                         Accessible.name: qsTr("call_open_chat_hint")
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         KeyNavigation.tab: mainWindow.conference 
                             ? participantListButton
                             : moreOptionsButton
@@ -1965,10 +1973,10 @@ AbstractWindow {
                         //: "Lever la main"
                         ToolTip.text: qsTr("call_rise_hand_hint")
                         Accessible.name: qsTr("call_rise_hand_hint")
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                     }
 
                     // Reaction button
@@ -1979,24 +1987,25 @@ AbstractWindow {
                         //: "Envoyer une réaction"
                         ToolTip.text: qsTr("call_send_reaction_hint")
                         Accessible.name: qsTr("call_send_reaction_hint")
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                     }
 
                     // Participant list button
                     CheckableButton {
                         id: participantListButton
+                        caption: qsTr("People")
                         //: "Gérer les participants"
                         ToolTip.text: qsTr("call_manage_participants_hint")
                         Accessible.name: qsTr("call_manage_participants_hint")
                         visible: mainWindow.conference && !mainWindow.isLocalConference
                         iconUrl: AppIcons.usersTwo
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(55)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(55)
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(60)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(60)
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         onToggled: {
                             if (checked) {
                                 rightPanel.visible = true
@@ -2014,15 +2023,24 @@ AbstractWindow {
                         //: "Plus d'options…"
                         ToolTip.text: qsTr("call_more_options_hint")
                         popUpTitle: qsTr("call_more_options_hint")
-                        implicitWidth: Utils.getSizeWithScreenRatio(55)
-                        implicitHeight: Utils.getSizeWithScreenRatio(55)
+                        implicitWidth: Utils.getSizeWithScreenRatio(60)
+                        implicitHeight: Utils.getSizeWithScreenRatio(60)
                         popup.topPadding: Utils.getSizeWithScreenRatio(20)
                         popup.bottomPadding: Utils.getSizeWithScreenRatio(20)
                         popup.leftPadding: Utils.getSizeWithScreenRatio(10)
                         popup.rightPadding: Utils.getSizeWithScreenRatio(10)
                         style: ButtonStyle.checkable
-                        icon.width: Utils.getSizeWithScreenRatio(32)
-                        icon.height: Utils.getSizeWithScreenRatio(32)
+                        borderColor: DefaultStyle.glass_line
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: parent.bottom
+                            anchors.topMargin: Utils.getSizeWithScreenRatio(6)
+                            text: qsTr("More")
+                            color: DefaultStyle.keypad_icon
+                            font.pixelSize: Utils.getSizeWithScreenRatio(12.5)
+                        }
+                        icon.width: Utils.getSizeWithScreenRatio(27)
+                        icon.height: Utils.getSizeWithScreenRatio(27)
                         KeyNavigation.tab: connectedCallButtons.visible ? pauseButton : nextItemInFocusChain()
                         visible: bottomButtonsLayout.moreOptionsButtonVisibility
 

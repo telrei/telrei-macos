@@ -42,7 +42,7 @@ ComboBox {
 			Rectangle {
 				id: calendarBg
 				anchors.fill: parent
-				color: DefaultStyle.grey_0
+				color: DefaultStyle.panel
                 radius: Utils.getSizeWithScreenRatio(16)
 				border.color: DefaultStyle.main1_500_main
 				border.width: calendar.activeFocus? 1 : 0

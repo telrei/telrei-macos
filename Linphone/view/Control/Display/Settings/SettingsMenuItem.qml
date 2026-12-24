@@ -8,13 +8,17 @@ import 'qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js' as Utils
 
 Item {
 	id: mainItem
-    height: visible ? Utils.getSizeWithScreenRatio(50) : 0
+    height: visible ? Utils.getSizeWithScreenRatio(76) : 0
 	anchors.right: parent.right
 	anchors.left: parent.left
 	property bool keyboardOtherFocus: FocusHelper.keyboardFocus || FocusHelper.otherFocus
 
 	property string titleText
+	property string subTitleText
+	property string iconUrl: AppIcons.settings
 	property bool isSelected: false
+	property bool isFirst: false
+	property bool isLast: false
 	
 	signal selected()
 
@@ -35,25 +39,80 @@ Item {
 		Rectangle {
 			id: background
 			anchors.fill: parent
-			color: mainItem.isSelected ? DefaultStyle.main2_200 : parent.containsMouse ? DefaultStyle.main2_100 : "transparent"
-            radius: mainItem.height / 2
-			bottomRightRadius: 0
-			topRightRadius: 0
-			visible: parent.containsMouse || mainItem.isSelected || mainItem.keyboardOtherFocus
-			border.color: DefaultStyle.main2_900
-			border.width: mainItem.keyboardOtherFocus ? Utils.getSizeWithScreenRatio(3) : 0
+			topLeftRadius: mainItem.isFirst ? Utils.getSizeWithScreenRatio(21) : 0
+			topRightRadius: topLeftRadius
+			bottomLeftRadius: mainItem.isLast ? Utils.getSizeWithScreenRatio(21) : 0
+			bottomRightRadius: bottomLeftRadius
+			gradient: Gradient {
+				orientation: Gradient.Horizontal
+				GradientStop { position: 0; color: mainItem.isSelected ? "#661A5FC9" : mouseArea.containsMouse ? "#1D2997FF" : "transparent" }
+				GradientStop { position: 1; color: mainItem.isSelected ? "#2E2997FF" : mouseArea.containsMouse ? "#1D2997FF" : "transparent" }
+			}
+			border.color: "white"
+			border.width: mainItem.keyboardOtherFocus ? Utils.getSizeWithScreenRatio(2) : 0
+			Rectangle {
+				visible: mainItem.isSelected
+				width: Utils.getSizeWithScreenRatio(3)
+				height: parent.height - (mainItem.isFirst || mainItem.isLast ? Utils.getSizeWithScreenRatio(42) : 0)
+				anchors.verticalCenter: parent.verticalCenter
+				color: DefaultStyle.telrei_blue
+			}
+			Rectangle {
+				visible: !mainItem.isLast
+				anchors.bottom: parent.bottom
+				width: parent.width
+				height: 1
+				color: DefaultStyle.line
+			}
 		}
 		onClicked: {
 			mainItem.selected()
 		}
 	}
-	Text {
-		anchors.margins: 25
-		anchors.left: parent.left
-		anchors.right: parent.right
-		anchors.verticalCenter: parent.verticalCenter
-		text: mainItem.titleText
-		font: Typography.h4
+	RowLayout {
+		visible: mainItem.visible
+		anchors.fill: parent
+		anchors.leftMargin: Utils.getSizeWithScreenRatio(20)
+		anchors.rightMargin: Utils.getSizeWithScreenRatio(18)
+		spacing: Utils.getSizeWithScreenRatio(15)
+		Rectangle {
+			Layout.preferredWidth: Utils.getSizeWithScreenRatio(40)
+			Layout.preferredHeight: Utils.getSizeWithScreenRatio(40)
+			radius: Utils.getSizeWithScreenRatio(12)
+			color: DefaultStyle.key
+			EffectImage {
+				anchors.centerIn: parent
+				width: Utils.getSizeWithScreenRatio(21)
+				height: width
+				imageSource: mainItem.iconUrl
+				colorizationColor: "#7FBCFF"
+			}
+		}
+		ColumnLayout {
+			Layout.fillWidth: true
+			spacing: Utils.getSizeWithScreenRatio(3)
+			Text {
+				Layout.fillWidth: true
+				text: mainItem.titleText
+				maximumLineCount: 1
+				color: DefaultStyle.main2_800
+				font.pixelSize: Utils.getSizeWithScreenRatio(15.5)
+				font.weight: Font.DemiBold
+			}
+			Text {
+				visible: text.length > 0
+				Layout.fillWidth: true
+				text: mainItem.subTitleText
+				maximumLineCount: 1
+				color: DefaultStyle.main2_500_main
+				font.pixelSize: Utils.getSizeWithScreenRatio(13)
+			}
+		}
+		EffectImage {
+			Layout.preferredWidth: Utils.getSizeWithScreenRatio(17)
+			Layout.preferredHeight: Utils.getSizeWithScreenRatio(17)
+			imageSource: AppIcons.rightArrow
+			colorizationColor: DefaultStyle.main2_400
+		}
 	}
-	
 }

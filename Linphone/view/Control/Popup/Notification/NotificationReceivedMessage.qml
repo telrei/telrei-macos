@@ -95,7 +95,7 @@ Notification {
 					spacing: 0
 					Text {
 						text: mainItem.chatRoomName
-						color: DefaultStyle.grey_100
+						color: DefaultStyle.main2_800
 						Layout.fillWidth: true
 						maximumLineCount: 1
 						font {
@@ -107,7 +107,7 @@ Notification {
 					Text {
 						visible: mainItem.isGroupChat
 						text: mainItem.remoteAddress
-						color: DefaultStyle.main2_100
+						color: DefaultStyle.main2_500_main
 						Layout.fillWidth: true
 						maximumLineCount: 1
 						font {

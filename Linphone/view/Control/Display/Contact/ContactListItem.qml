@@ -14,7 +14,9 @@ FocusScope {
     id: mainItem
     Accessible.ignored: true
     Component.onCompleted: Qt.callLater(() => mainItem.Accessible.ignored = true)
-    implicitHeight: visible ? Utils.getSizeWithScreenRatio(56) : 0
+    readonly property bool band: showInitials && previousInitial != initial // letter above the first name of each letter
+    readonly property real bandHeight: band ? Utils.getSizeWithScreenRatio(32) : 0
+    implicitHeight: visible ? Utils.getSizeWithScreenRatio(68) + bandHeight : 0
     property var searchResultItem
     property bool showInitials: true // Display Initials of Display name.
     property bool showDefaultAddress: true // Display address below display name.
@@ -63,28 +65,29 @@ FocusScope {
         }
     }
 
-    MouseArea {
+    Rectangle {
+        visible: mainItem.band
+        width: parent.width
+        height: mainItem.bandHeight
+        color: "#6615326A"
         Text {
-            id: initialText
-            anchors.left: parent.left
-            visible: mainItem.showInitials
             anchors.verticalCenter: parent.verticalCenter
-            anchors.rightMargin: Utils.getSizeWithScreenRatio(15)
-            verticalAlignment: Text.AlignVCenter
-            width: Utils.getSizeWithScreenRatio(20)
-            opacity: previousInitial != mainItem.initial ? 1 : 0
+            x: Utils.getSizeWithScreenRatio(20)
             text: mainItem.initial
-            textFormat: Text.RichText
-            color: DefaultStyle.main2_400
-            font {
-                pixelSize: Utils.getSizeWithScreenRatio(20)
-                weight: Utils.getSizeWithScreenRatio(500)
-                capitalization: Font.AllUppercase
-            }
+            color: "#7FBCFF"
+            font.family: DefaultStyle.headingFont
+            font.weight: Font.Bold
+            font.capitalization: Font.AllUppercase
+            font.pixelSize: Utils.getSizeWithScreenRatio(13)
         }
+        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: DefaultStyle.line }
+    }
+
+    MouseArea {
         RowLayout {
             id: contactDelegate
-            anchors.left: initialText.visible ? initialText.right : parent.left
+            anchors.left: parent.left
+            anchors.leftMargin: mainItem.showContactMenu ? Utils.getSizeWithScreenRatio(15) : 0
             anchors.right: parent.right
             anchors.rightMargin: mainItem.itemsRightMargin
             anchors.top: parent.top
@@ -109,11 +112,23 @@ FocusScope {
                                                 mainItem.highlightText)
                     textFormat: Text.RichText
                     font {
-                        pixelSize: mainItem.showDefaultAddress ? Typography.h4.pixelSize : Typography.p1.pixelSize
+                        pixelSize: Utils.getSizeWithScreenRatio(15.5)
                         capitalization: mainItem.displayNameCapitalization ? Font.Capitalize : Font.MixedCase
-                        weight: mainItem.showDefaultAddress ? Typography.h4.weight : Typography.p1.weight
+                        weight: Font.DemiBold
                     }
+                    color: DefaultStyle.main2_800
                     maximumLineCount: 1
+                }
+                Text {
+                    property string role: mainItem.showContactMenu && mainItem.searchResultItem ? (mainItem.searchResultItem.core.job || mainItem.searchResultItem.core.organization || "") : ""
+                    visible: role.length > 0
+                    Layout.preferredHeight: visible ? implicitHeight : 0
+                    Layout.topMargin: Utils.getSizeWithScreenRatio(3)
+                    Layout.fillWidth: true
+                    text: role
+                    maximumLineCount: 1
+                    color: DefaultStyle.main2_500_main
+                    font.pixelSize: Utils.getSizeWithScreenRatio(13)
                 }
                 Text {
                     Layout.topMargin: Utils.getSizeWithScreenRatio(2)
@@ -133,8 +148,13 @@ FocusScope {
                     }
                 }
             }
-            Item {
-                Layout.fillWidth: true
+            Text {
+                property string number: UtilsCpp.getUsername(mainItem.searchResultItem?.core.defaultAddress || "")
+                visible: mainItem.showContactMenu && !friendPopup.visible && /^[0-9]{2,6}$/.test(number)
+                text: qsTr("Ext. %1").arg(number)
+                color: DefaultStyle.main2_500_main
+                font.pixelSize: Utils.getSizeWithScreenRatio(12.5)
+                Layout.rightMargin: Utils.getSizeWithScreenRatio(8)
             }
             RowLayout {
                 id: actionsRow
@@ -306,6 +326,7 @@ FocusScope {
         Accessible.checkable: mainItem.multiSelectionEnabled
         Accessible.checked: mainItem.multiSelectionEnabled && mainItem.selectedContacts.indexOf(mainItem.addressFromFilter) != -1
         anchors.fill: parent
+        anchors.topMargin: mainItem.bandHeight
         //height: mainItem.height
         hoverEnabled: true
         acceptedButtons: Qt.AllButtons
@@ -315,21 +336,29 @@ FocusScope {
         onContainsMouseChanged: {
             mainItem.containsMouseChanged(containsMouse)
         }
-        Rectangle {
-            anchors.fill: contactArea
-            radius: Utils.getSizeWithScreenRatio(8)
-            opacity: 0.7
-            color: mainItem.isSelected ? DefaultStyle.main2_200 : DefaultStyle.main2_100
-            visible: mainItem.isLastHovered || mainItem.isSelected || friendPopup.hovered || contactArea.activeFocus
-        }
-        Rectangle {
-            anchors.fill: contactArea
-            radius: Utils.getSizeWithScreenRatio(8)
-            color: "transparent"
-            visible: contactArea.keyboardFocus
-            border.color: DefaultStyle.main2_900
-            border.width: Utils.getSizeWithScreenRatio(3)
-        }
+            Rectangle {
+                anchors.fill: parent
+                visible: mainItem.isLastHovered || mainItem.isSelected || friendPopup.hovered || contactArea.activeFocus
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0; color: mainItem.isSelected ? "#661A5FC9" : "#1D2997FF" }
+                    GradientStop { position: 1; color: mainItem.isSelected ? "#2E2997FF" : "#1D2997FF" }
+                }
+                border.color: "white"
+                border.width: contactArea.keyboardFocus ? Utils.getSizeWithScreenRatio(2) : 0
+                Rectangle {
+                    visible: mainItem.isSelected
+                    width: Utils.getSizeWithScreenRatio(3)
+                    height: parent.height
+                    color: DefaultStyle.telrei_blue
+                }
+            }
+            Rectangle {
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: 1
+                color: DefaultStyle.line
+            }
         Keys.onPressed: event => {
             if (event.key == Qt.Key_Space
                 || event.key == Qt.Key_Enter

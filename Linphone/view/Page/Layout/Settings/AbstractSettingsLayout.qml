@@ -14,7 +14,7 @@ Rectangle {
 	property var contentModel
 	property var topbarOptionalComponent
 	property var model
-	color: DefaultStyle.grey_0
+	color: "transparent"
 	property var container
     // property real contentHeight: contentListView.contentHeight
     property real minimumWidthForSwitchintToRowLayout: Utils.getSizeWithScreenRatio(981)
@@ -24,7 +24,7 @@ Rectangle {
 	signal save()
 	signal undo()
 	function setResponsivityFlags() {
-        var newValue = width < minimumWidthForSwitchintToRowLayout
+        var newValue = true // one clean column
 		if (useVerticalLayout != newValue) {
 			useVerticalLayout = newValue
 		}
@@ -39,12 +39,12 @@ Rectangle {
 		id: header
 		anchors.left: parent.left
 		anchors.right: parent.right
-        leftPadding: Utils.getSizeWithScreenRatio(45)
-        rightPadding: Utils.getSizeWithScreenRatio(45)
+        leftPadding: Utils.getSizeWithScreenRatio(32)
+        rightPadding: Utils.getSizeWithScreenRatio(32)
 		z: 1
 		background: Rectangle {
 			anchors.fill: parent
-			color: DefaultStyle.grey_0
+			color: "transparent"
 		}
 		contentItem: ColumnLayout {
 			RowLayout {
@@ -87,7 +87,7 @@ Rectangle {
 					style: ButtonStyle.main
                     //: "Enregistrer"
                     text: qsTr("save")
-                    Layout.rightMargin: Utils.getSizeWithScreenRatio(6)
+                    Layout.rightMargin: 0
 					visible: mainItem.saveButtonVisible
 					//: Save %1 settings
 					Accessible.name: qsTr("save_settings_accessible_name").arg(mainItem.titleText)
@@ -99,7 +99,7 @@ Rectangle {
 			Rectangle {
 				Layout.fillWidth: true
                 height: Utils.getSizeWithScreenRatio(1)
-				color: DefaultStyle.main2_500_main
+				color: DefaultStyle.glass_line
 			}
 		}
 	}
@@ -131,8 +131,8 @@ Rectangle {
 			model: mainItem.contentModel
 			anchors.left: parent.left
 			anchors.right: parent.right
-			anchors.leftMargin: Utils.getSizeWithScreenRatio(45)
-			anchors.rightMargin: Utils.getSizeWithScreenRatio(45)
+			anchors.leftMargin: Utils.getSizeWithScreenRatio(32)
+			anchors.rightMargin: Utils.getSizeWithScreenRatio(32)
 			height: contentHeight
 			spacing: Utils.getSizeWithScreenRatio(10)
 			delegate: ColumnLayout {
@@ -146,7 +146,7 @@ Rectangle {
 					Layout.bottomMargin: Utils.getSizeWithScreenRatio(16)
 					Layout.fillWidth: true
 					height: Utils.getSizeWithScreenRatio(1)
-					color: modelData.hideTopSeparator ? 'transparent' : DefaultStyle.main2_500_main
+					color: modelData.hideTopSeparator ? 'transparent' : DefaultStyle.line
 				}
 				GridLayout {
 					rows: 1
@@ -157,7 +157,7 @@ Rectangle {
 					columnSpacing: Utils.getSizeWithScreenRatio(47)
 					ColumnLayout {
 						Layout.preferredWidth: Utils.getSizeWithScreenRatio(341)
-						Layout.maximumWidth: Utils.getSizeWithScreenRatio(341)
+						Layout.fillWidth: true
 						spacing: Utils.getSizeWithScreenRatio(3)
 						Text {
 							Accessible.role: Accessible.Heading
@@ -166,7 +166,7 @@ Rectangle {
 							visible: modelData.title.length > 0
 							font: Typography.h4
 							wrapMode: Text.WordWrap
-							color: DefaultStyle.main2_600
+							color: "#7FBCFF"
 							Layout.preferredWidth: parent.width
 						}
 						Text {
@@ -185,15 +185,14 @@ Rectangle {
 						Layout.topMargin: modelData.hideTopMargin ? 0 : Utils.getSizeWithScreenRatio(mainItem.useVerticalLayout ? 10 : 21)
 						Layout.bottomMargin: Utils.getSizeWithScreenRatio(21)
 						Layout.leftMargin: mainItem.useVerticalLayout ? 0 : Utils.getSizeWithScreenRatio(17)
-						Layout.preferredWidth: Utils.getSizeWithScreenRatio(modelData.width > 0 ? modelData.width : 545)
-						Layout.alignment: Qt.AlignRight
+						Layout.fillWidth: true
 						Loader {
 							id: contentLoader
 							Layout.fillWidth: true
 							sourceComponent: modelData.contentComponent
 						}
 						Item {
-							Layout.preferredWidth: Utils.getSizeWithScreenRatio(modelData.customRightMargin > 0 ? modelData.customRightMargin : 17)
+							Layout.preferredWidth: Utils.getSizeWithScreenRatio(0)
 						}
 					}
 				}

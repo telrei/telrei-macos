@@ -393,7 +393,7 @@ Control.Control {
                                     Layout.preferredWidth: visible ? 14 : 0
                                     Layout.preferredHeight: visible ? 14 : 0
                                     Layout.alignment: Qt.AlignVCenter
-                                    colorizationColor: DefaultStyle.main1_500_main
+                                    colorizationColor: "#D6EBFF"
                                     imageSource: mainItem.msgState === LinphoneEnums.ChatMessageState.StateDelivered
                                         ? AppIcons.envelope
                                         : mainItem.msgState === LinphoneEnums.ChatMessageState.StateDeliveredToUser

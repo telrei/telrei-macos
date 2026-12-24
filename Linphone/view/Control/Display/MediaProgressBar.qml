@@ -151,7 +151,7 @@ ProgressBar {
 			bottomPadding: Utils.getSizeWithScreenRatio(5)
 			background: Rectangle {
 				anchors.fill: parent
-				color: DefaultStyle.grey_0
+				color: DefaultStyle.panel
 				radius: Utils.getSizeWithScreenRatio(50)
 			}
 			contentItem: RowLayout {

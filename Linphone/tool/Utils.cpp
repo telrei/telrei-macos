@@ -421,20 +421,20 @@ QString Utils::formatDate(QDateTime date, bool includeTime, bool includeDateIfTo
 	else if (date.date() == QDate::currentDate().addDays(-1)) dateDay = tr("yesterday");
 	else {
 		if (format.isEmpty())
-			format = date.date().year() == QDateTime::currentDateTime(date.timeZone()).date().year() ? "dd MMMM"
-			                                                                                         : "dd MMMM yyyy";
+			format = date.date().year() == QDateTime::currentDateTime(date.timeZone()).date().year() ? "MMMM d"
+			                                                                                         : "MMMM d, yyyy";
 		dateDay = App::getInstance()->getLocale().toString(date.date(), format);
 	}
 	if (!includeTime) return dateDay;
 
-	auto time = date.time().toString("hh:mm");
+	auto time = QLocale(QLocale::English).toString(date.time(), "h:mm AP");
 	if (!includeDateIfToday && date.date() == QDate::currentDate()) return time;
 
-	return dateDay + " | " + time;
+	return dateDay + ", " + time;
 }
 
 QString Utils::formatTime(const QDateTime &date) {
-	return date.time().toString("hh:mm");
+	return QLocale(QLocale::English).toString(date.time(), "h:mm AP");
 }
 
 QString Utils::formatDuration(int durationMs) {

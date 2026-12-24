@@ -384,7 +384,7 @@ ListView {
                         ? eventLogProxy.getEventAtIndex(index-1).core.chatMessageGui
                         : null
                 property var previousFromAddress: eventLogProxy.getEventAtIndex(index+1)?.core.chatMessage?.fromAddress
-                backgroundColor: isRemoteMessage ? DefaultStyle.main2_100 : DefaultStyle.main1_100
+                backgroundColor: isRemoteMessage ? DefaultStyle.key : "#1F7FE6"
                 isFirstMessage: !previousFromAddress || previousFromAddress !== chatMessage.core.fromAddress
                 anchors.right: !isRemoteMessage && parent
                     ? parent.right

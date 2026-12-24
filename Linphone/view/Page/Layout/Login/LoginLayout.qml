@@ -15,7 +15,7 @@ Rectangle {
 	id: mainItem
 	property alias titleContent : titleLayout.children
 	property alias centerContent : centerLayout.children
-	color: DefaultStyle.grey_0
+	color: DefaultStyle.surface
 
 	component AboutLine: RowLayout {
 		id: line

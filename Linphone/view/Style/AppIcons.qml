@@ -59,6 +59,7 @@ QtObject {
 	property string userPlus: "image://internal/user-plus.svg"
 	property string noItemImage: "image://internal/noItemImage.svg"
 	property string verticalDots: "image://internal/dots-three-vertical.svg"
+	property string plus: "image://internal/plus.svg"
 	property string plusCircle: "image://internal/plus-circle.svg"
 	property string micro: "image://internal/microphone-stage.svg"
 	property string groupCall: "image://internal/group-call.svg"

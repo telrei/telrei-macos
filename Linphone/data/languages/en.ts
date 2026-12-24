@@ -315,7 +315,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="179"/>
         <source>sip_address</source>
         <extracomment>SIP address</extracomment>
-        <translation>SIP address</translation>
+        <translation>Extension</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="200"/>
@@ -617,7 +617,7 @@
     <message>
         <location filename="../../view/Page/Form/Meeting/AddParticipantsForm.qml" line="151"/>
         <source>contact_list_empty</source>
-        <translation>No contact for the moment</translation>
+        <translation>Your contacts will show here</translation>
     </message>
 </context>
 <context>
@@ -1355,7 +1355,7 @@
         <location filename="../../view/Page/Main/Call/CallPage.qml" line="16"/>
         <source>call_history_empty_title</source>
         <extracomment>&quot;Historique d&apos;appel vide&quot;</extracomment>
-        <translation>Empty call history</translation>
+        <translation>Make your first call</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Call/CallPage.qml" line="94"/>
@@ -1385,7 +1385,7 @@
         <location filename="../../view/Page/Main/Call/CallPage.qml" line="171"/>
         <source>call_history_call_list_title</source>
         <extracomment>&quot;Appels&quot;</extracomment>
-        <translation>Calls</translation>
+        <translation>Recents</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Call/CallPage.qml" line="548"/>
@@ -1420,7 +1420,7 @@
         <location filename="../../view/Page/Main/Call/CallPage.qml" line="234"/>
         <source>call_search_in_history</source>
         <extracomment>&quot;Rechercher un appel&quot;</extracomment>
-        <translation>Find call</translation>
+        <translation>Find a call</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Call/CallPage.qml" line="314"/>
@@ -1431,7 +1431,7 @@
     <message>
         <location filename="../../view/Page/Main/Call/CallPage.qml" line="317"/>
         <source>history_list_empty_history</source>
-        <translation>No call in history</translation>
+        <translation>Your calls will show here</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Call/CallPage.qml" line="268"/>
@@ -1558,13 +1558,13 @@
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="23"/>
         <source>settings_call_devices_title</source>
         <extracomment>&quot;Périphériques&quot;</extracomment>
-        <translation>Devices</translation>
+        <translation>Audio</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="25"/>
         <source>settings_call_devices_subtitle</source>
         <extracomment>&quot;Vous pouvez modifier les périphériques de sortie audio, le microphone et la caméra de capture.&quot;</extracomment>
-        <translation>You can change the audio output devices, microphone, and camera.</translation>
+        <translation>Microphone, speaker and headset</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="54"/>
@@ -1576,7 +1576,7 @@
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="56"/>
         <source>settings_calls_echo_canceller_subtitle</source>
         <extracomment>&quot;Évite que de l&apos;écho soit entendu par votre correspondant&quot;</extracomment>
-        <translation>Prevents echo from being heard by your correspondent</translation>
+        <translation>Keeps the other person from hearing an echo</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="62"/>
@@ -1588,55 +1588,55 @@
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="64"/>
         <source>settings_calls_noise_suppressor_subtitle</source>
         <extracomment>&quot;Cleans up unwanted background noise&quot;</extracomment>
-        <translation>Cleans up unwanted background noise</translation>
+        <translation>Cleans up background noise</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="71"/>
         <source>settings_calls_auto_record_title</source>
         <extracomment>&quot;Activer l’enregistrement automatique des appels&quot;</extracomment>
-        <translation>Enable automatic call recording</translation>
+        <translation>Record every call</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="79"/>
         <source>settings_calls_show_mic_speaker_vu_meter</source>
         <extracomment>&quot;Enable record/playback volume vu meters while in call&quot;</extracomment>
-        <translation>Enable record/playback volume vu meters while in call</translation>
+        <translation>Volume meters</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="86"/>
         <source>settings_calls_auto_answer_title</source>
         <extracomment>&quot;Répondre automatiquement aux appels entrants&quot;</extracomment>
-        <translation>Automatically answer incoming calls</translation>
+        <translation>Answer automatically</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="88"/>
         <source>settings_calls_auto_answer_subtitle</source>
         <extracomment>&quot;Les appels entrants seront décrochés automatiquement&quot;</extracomment>
-        <translation>Incoming calls will be answered automatically</translation>
+        <translation>Picks up incoming calls by itself</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="95"/>
         <source>settings_calls_call_view_in_background_title</source>
         <extracomment>&quot;Afficher la vue d&apos;appel en arrière-plan&quot;</extracomment>
-        <translation>Keep the call view in background</translation>
+        <translation>Keep call window in the background</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="97"/>
         <source>settings_calls_call_view_in_background_subtitle</source>
         <extracomment>&quot;La fenêtre d&apos;appel ne passera pas au premier plan&quot;</extracomment>
-        <translation>The call window will not be brought to the foreground</translation>
+        <translation>Your other windows stay in front</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="104"/>
         <source>settings_calls_hid_title</source>
         <extracomment>&quot;Décroché au casque via USB/HID&quot;</extracomment>
-        <translation>Headset call control via USB/HID</translation>
+        <translation>Headset buttons</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="106"/>
         <source>settings_calls_hid_subtitle</source>
         <extracomment>&quot;Permet de contrôler les appels (décrocher, raccrocher, couper le son) avec les boutons d&apos;un casque USB/HID&quot;</extracomment>
-        <translation>Allow call control (answer, hang up, mute) using USB/HID headset buttons</translation>
+        <translation>Answer, hang up and mute from a USB headset</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CallSettingsLayout.qml" line="112"/>
@@ -2982,13 +2982,13 @@ Only your correspondent can decrypt them.</translation>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="14"/>
         <source>chat_start_title</source>
         <extracomment>&quot;Nouvelle conversation&quot;</extracomment>
-        <translation>New conversation</translation>
+        <translation>New message</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="16"/>
         <source>chat_empty_title</source>
         <extracomment>&quot;Aucune conversation&quot;</extracomment>
-        <translation>No conversation</translation>
+        <translation>Start a conversation</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="52"/>
@@ -3013,7 +3013,7 @@ Only your correspondent can decrypt them.</translation>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="113"/>
         <source>chat_dialog_delete_chat_title</source>
         <extracomment>Supprimer la conversation ?</extracomment>
-        <translation>Delete conversation ?</translation>
+        <translation>Delete this conversation?</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="115"/>
@@ -3025,7 +3025,7 @@ Only your correspondent can decrypt them.</translation>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="151"/>
         <source>chat_list_title</source>
         <extracomment>&quot;Conversations&quot;</extracomment>
-        <translation>Conversations</translation>
+        <translation>Messages</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="166"/>
@@ -3049,7 +3049,7 @@ Only your correspondent can decrypt them.</translation>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="206"/>
         <source>chat_search_in_history</source>
         <extracomment>&quot;Rechercher une conversation&quot;</extracomment>
-        <translation>Search for a chat</translation>
+        <translation>Find a message</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="229"/>
@@ -3061,7 +3061,7 @@ Only your correspondent can decrypt them.</translation>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="231"/>
         <source>chat_list_empty_history</source>
         <extracomment>&quot;Aucune conversation dans votre historique&quot;</extracomment>
-        <translation>No conversation in history</translation>
+        <translation>Your messages will show here</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="313"/>
@@ -3366,7 +3366,7 @@ Only your correspondent can decrypt them.</translation>
         <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="329"/>
         <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="361"/>
         <source>sip_address</source>
-        <translation>SIP address</translation>
+        <translation>Extension</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Contact/ContactEdition.qml" line="339"/>
@@ -3517,7 +3517,7 @@ Only your correspondent can decrypt them.</translation>
         <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="18"/>
         <source>contacts_list_empty</source>
         <extracomment>&quot;Aucun contact pour le moment&quot;</extracomment>
-        <translation>No contact at the moment</translation>
+        <translation>Bring your team in</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="95"/>
@@ -3624,7 +3624,7 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
         <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="295"/>
         <source>search_bar_look_for_contact_text</source>
         <extracomment>Rechercher un contact</extracomment>
-        <translation>Find contact</translation>
+        <translation>Find a contact</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="307"/>
@@ -3636,7 +3636,7 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
         <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="309"/>
         <source>contact_list_empty</source>
         <extracomment>Aucun contact pour le moment</extracomment>
-        <translation>No contact at the moment</translation>
+        <translation>Your contacts will show here</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="410"/>
@@ -4141,7 +4141,7 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
         <location filename="../../view/Control/Container/CreationFormLayout.qml" line="47"/>
         <source>search_bar_look_for_contact_text</source>
         <extracomment>&quot;Rechercher un contact&quot;</extracomment>
-        <translation>Find contact</translation>
+        <translation>Find a contact</translation>
     </message>
 </context>
 <context>
@@ -4601,7 +4601,7 @@ Expiration : %1</translation>
         <location filename="../../core/friend/FriendCore.cpp" line="598"/>
         <source>sip_address</source>
         <extracomment>&quot;Adresse SIP&quot;</extracomment>
-        <translation>SIP address</translation>
+        <translation>Extension</translation>
     </message>
     <message>
         <location filename="../../core/friend/FriendCore.cpp" line="33"/>
@@ -5176,7 +5176,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="175"/>
         <source>bottom_navigation_calls_label</source>
         <extracomment>&quot;Appels&quot;</extracomment>
-        <translation>Calls</translation>
+        <translation>Recents</translation>
     </message>
     <message>
         <source>open_calls_page_accessible_name</source>
@@ -5198,7 +5198,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="187"/>
         <source>bottom_navigation_conversations_label</source>
         <extracomment>&quot;Conversations&quot;</extracomment>
-        <translation>Conversations</translation>
+        <translation>Messages</translation>
     </message>
     <message>
         <source>open_conversations_page_accessible_name</source>
@@ -5291,7 +5291,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="563"/>
         <source>recordings_title</source>
         <extracomment>&quot;Enregistrements&quot;</extracomment>
-        <translation>Records</translation>
+        <translation>Recordings</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="580"/>
@@ -5684,7 +5684,7 @@ Expiration : %1</translation>
     <message>
         <source>chat_list_title</source>
         <extracomment>&quot;Conversations&quot;</extracomment>
-        <translation type="obsolete">Conversations</translation>
+        <translation type="obsolete">Messages</translation>
     </message>
     <message>
         <source>menu_mark_all_as_read</source>
@@ -5694,12 +5694,12 @@ Expiration : %1</translation>
     <message>
         <source>chat_search_in_history</source>
         <extracomment>&quot;Rechercher une conversation&quot;</extracomment>
-        <translation type="obsolete">Search for a chat</translation>
+        <translation type="obsolete">Find a message</translation>
     </message>
     <message>
         <source>chat_list_empty_history</source>
         <extracomment>&quot;Aucune conversation dans votre historique&quot;</extracomment>
-        <translation type="obsolete">No conversation in history</translation>
+        <translation type="obsolete">Your messages will show here</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Meeting/MeetingPage.qml" line="322"/>
@@ -6545,7 +6545,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="143"/>
         <source>record_list_empty</source>
         <extracomment>&quot;Aucun enregistrement&quot;</extracomment>
-        <translation>No record</translation>
+        <translation>No recordings yet</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Record/RecordPage.qml" line="105"/>
@@ -7348,7 +7348,7 @@ To enable them in a commercial project, please contact us.</translation>
         <location filename="../../view/Page/Form/Settings/SettingsPage.qml" line="19"/>
         <source>settings_conversations_title</source>
         <extracomment>&quot;Conversations&quot;</extracomment>
-        <translation>Conversations</translation>
+        <translation>Messages</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Settings/SettingsPage.qml" line="21"/>
@@ -7372,7 +7372,7 @@ To enable them in a commercial project, please contact us.</translation>
         <location filename="../../view/Page/Form/Settings/SettingsPage.qml" line="31"/>
         <source>settings_advanced_title</source>
         <extracomment>&quot;Paramètres avancés&quot;</extracomment>
-        <translation>Advanced parameters</translation>
+        <translation>Advanced</translation>
     </message>
     <message>
         <source>contact_editor_popup_abort_confirmation_title</source>

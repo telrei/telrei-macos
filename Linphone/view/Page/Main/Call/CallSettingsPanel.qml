@@ -35,7 +35,9 @@ Control.Page {
 	background: Rectangle {
 		width: mainItem.width
 		height: mainItem.height
-		color: DefaultStyle.grey_100
+		color: DefaultStyle.glass
+			border.color: DefaultStyle.glass_line
+			border.width: 1
         radius: Utils.getSizeWithScreenRatio(15)
 	}
 	
@@ -49,7 +51,7 @@ Control.Page {
 			id: headerBackground
 			width: pageHeader.width
 			height: pageHeader.height
-			color: DefaultStyle.grey_0
+			color: DefaultStyle.panel
             radius: Utils.getSizeWithScreenRatio(15)
 			Rectangle {
 				y: pageHeader.height/2

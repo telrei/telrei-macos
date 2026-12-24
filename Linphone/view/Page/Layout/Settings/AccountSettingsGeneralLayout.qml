@@ -375,7 +375,7 @@ AbstractSettingsLayout {
                         leftPadding: Utils.getSizeWithScreenRatio(33)
 						background: Rectangle {
 							anchors.fill: parent
-							color: DefaultStyle.grey_0
+							color: DefaultStyle.panel
                             radius: Utils.getSizeWithScreenRatio(10)
 						}
 						contentItem: ColumnLayout {

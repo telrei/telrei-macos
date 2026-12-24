@@ -17,15 +17,6 @@ AbstractSettingsLayout {
 			title: "",
 			subTitle: "",
 			contentComponent: genericParametersComponent
-		},
-		{
-            //: "Périphériques"
-            title: qsTr("settings_call_devices_title"),
-            //: "Vous pouvez modifier les périphériques de sortie audio, le microphone et la caméra de capture."
-            subTitle: qsTr("settings_call_devices_subtitle"),
-			contentComponent: multiMediaParametersComponent,
-			width: 540,
-			customRightMargin: 36
 		}
 	]
 
@@ -48,7 +39,13 @@ AbstractSettingsLayout {
     Component {
         id: genericParametersComponent
         ColumnLayout {
-            spacing: Utils.getSizeWithScreenRatio(20)
+            spacing: Utils.getSizeWithScreenRatio(12)
+			Text {
+				Layout.topMargin: Utils.getSizeWithScreenRatio(6)
+				text: qsTr("Sound")
+				font: Typography.h4
+				color: "#7FBCFF"
+			}
             SwitchSetting {
                 //: "Annulateur d'écho"
                 titleText: qsTr("settings_calls_echo_canceller_title")
@@ -57,6 +54,7 @@ AbstractSettingsLayout {
                 propertyName: "echoCancellationEnabled"
                 propertyOwner: SettingsCpp
             }
+			Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: DefaultStyle.line }
 			SwitchSetting {
                 //: "Noise suppression"
                 titleText: qsTr("settings_calls_noise_suppressor_title")
@@ -65,14 +63,7 @@ AbstractSettingsLayout {
                 propertyName: "noiseSuppressionEnabled"
                 propertyOwner: SettingsCpp
             }
-            SwitchSetting {
-                Layout.fillWidth: true
-                //: "Activer l’enregistrement automatique des appels"
-                titleText: qsTr("settings_calls_auto_record_title")
-                propertyName: "automaticallyRecordCallsEnabled"
-                propertyOwner: SettingsCpp
-                visible: !SettingsCpp.disableCallRecordings
-            }
+			Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: DefaultStyle.line }
 			SwitchSetting {
                 Layout.fillWidth: true
                 //: "Enable record/playback volume vu meters while in call"
@@ -80,33 +71,7 @@ AbstractSettingsLayout {
                 propertyName: "showMicSpeakerVuMeter"
                 propertyOwner: SettingsCpp
             }
-            SwitchSetting {
-                Layout.fillWidth: true
-                //: "Répondre automatiquement aux appels entrants"
-                titleText: qsTr("settings_calls_auto_answer_title")
-                //: "Les appels entrants seront décrochés automatiquement"
-                subTitleText: qsTr("settings_calls_auto_answer_subtitle")
-                propertyName: "autoAnswerEnabled"
-                propertyOwner: SettingsCpp
-            }
-            SwitchSetting {
-                Layout.fillWidth: true
-                //: "Afficher la vue d'appel en arrière-plan"
-                titleText: qsTr("settings_calls_call_view_in_background_title")
-                //: "La fenêtre d'appel ne passera pas au premier plan"
-                subTitleText: qsTr("settings_calls_call_view_in_background_subtitle")
-                propertyName: "keepCallViewInBackground"
-                propertyOwner: SettingsCpp
-            }
-            SwitchSetting {
-                Layout.fillWidth: true
-                //: "Décroché au casque via USB/HID"
-                titleText: qsTr("settings_calls_hid_title")
-                //: "Permet de contrôler les appels (décrocher, raccrocher, couper le son) avec les boutons d'un casque USB/HID"
-                subTitleText: qsTr("settings_calls_hid_subtitle")
-                propertyName: "hidEnabled"
-                propertyOwner: SettingsCpp
-            }
+			Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: DefaultStyle.line }
             SwitchSetting {
                 //: Tonalités
                 titleText: qsTr("settings_call_enable_tones_title")
@@ -115,24 +80,7 @@ AbstractSettingsLayout {
                 propertyName: "callToneIndicationsEnabled"
                 propertyOwner: SettingsCpp
             }
-            SwitchSetting {
-				visible: false
-                //: "Autoriser la vidéo"
-                titleText: qsTr("settings_calls_enable_video_title")
-                propertyName: "videoEnabled"
-                propertyOwner: SettingsCpp
-            }
-			DecoratedTextField {
-				visible: !SettingsCpp.disableCommandLine
-				Layout.fillWidth: true
-				propertyName: "commandLine"
-				propertyOwner: SettingsCpp
-				//: Command line
-				title: qsTr("settings_calls_command_line_title")
-				placeHolder: qsTr("settings_calls_command_line_title_place_holder")
-				useTitleAsPlaceHolder: false
-				toValidate: true
-			}
+			Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: DefaultStyle.line }
 			RowLayout {
 				ColumnLayout {
 					Text {
@@ -173,18 +121,69 @@ AbstractSettingsLayout {
 					Accessible.name:qsTr("choose_ringtone_file_accessible_name")
 				}
 			}
-		}
-	}
-
-	// Multimedia parameters
-	////////////////////////
-
-	Component {
-		id: multiMediaParametersComponent
-		MultimediaSettings {
-			ringerDevicesVisible: true
-			backgroundVisible: false
-            spacing: Utils.getSizeWithScreenRatio(20)
+			Text {
+				Layout.topMargin: Utils.getSizeWithScreenRatio(6)
+				text: qsTr("Answering")
+				font: Typography.h4
+				color: "#7FBCFF"
+			}
+            SwitchSetting {
+                Layout.fillWidth: true
+                //: "Répondre automatiquement aux appels entrants"
+                titleText: qsTr("settings_calls_auto_answer_title")
+                //: "Les appels entrants seront décrochés automatiquement"
+                subTitleText: qsTr("settings_calls_auto_answer_subtitle")
+                propertyName: "autoAnswerEnabled"
+                propertyOwner: SettingsCpp
+            }
+			Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: DefaultStyle.line }
+            SwitchSetting {
+                Layout.fillWidth: true
+                //: "Afficher la vue d'appel en arrière-plan"
+                titleText: qsTr("settings_calls_call_view_in_background_title")
+                //: "La fenêtre d'appel ne passera pas au premier plan"
+                subTitleText: qsTr("settings_calls_call_view_in_background_subtitle")
+                propertyName: "keepCallViewInBackground"
+                propertyOwner: SettingsCpp
+            }
+			Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: DefaultStyle.line }
+            SwitchSetting {
+                Layout.fillWidth: true
+                //: "Décroché au casque via USB/HID"
+                titleText: qsTr("settings_calls_hid_title")
+                //: "Permet de contrôler les appels (décrocher, raccrocher, couper le son) avec les boutons d'un casque USB/HID"
+                subTitleText: qsTr("settings_calls_hid_subtitle")
+                propertyName: "hidEnabled"
+                propertyOwner: SettingsCpp
+            }
+			Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: DefaultStyle.line }
+			Text {
+				Layout.topMargin: Utils.getSizeWithScreenRatio(6)
+				visible: !SettingsCpp.disableCallRecordings
+				text: qsTr("Recording")
+				font: Typography.h4
+				color: "#7FBCFF"
+			}
+            SwitchSetting {
+                Layout.fillWidth: true
+                //: "Activer l’enregistrement automatique des appels"
+                titleText: qsTr("settings_calls_auto_record_title")
+                propertyName: "automaticallyRecordCallsEnabled"
+                propertyOwner: SettingsCpp
+                visible: !SettingsCpp.disableCallRecordings
+            }
+			Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: DefaultStyle.line; visible: !SettingsCpp.disableCallRecordings }
+			DecoratedTextField {
+				visible: !SettingsCpp.disableCommandLine
+				Layout.fillWidth: true
+				propertyName: "commandLine"
+				propertyOwner: SettingsCpp
+				//: Command line
+				title: qsTr("settings_calls_command_line_title")
+				placeHolder: qsTr("settings_calls_command_line_title_place_holder")
+				useTitleAsPlaceHolder: false
+				toValidate: true
+			}
 		}
 	}
 }

@@ -137,7 +137,7 @@ ListView {
 				anchors.fill: parent
 				anchors.rightMargin: Utils.getSizeWithScreenRatio(5)
 				radius: Utils.getSizeWithScreenRatio(10)
-				color: itemDelegate.isSelected ? DefaultStyle.main2_200 : DefaultStyle.grey_0
+				color: itemDelegate.isSelected ? DefaultStyle.main2_200 : DefaultStyle.panel
 
 				RowLayout {
 					anchors.fill: parent

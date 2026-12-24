@@ -54,7 +54,7 @@ ColumnLayout {
 			anchors.fill: parent
 			anchors.leftMargin: screenPreview.horizontalMargin
 			anchors.rightMargin: screenPreview.horizontalMargin
-			color: screenPreview.selected ? DefaultStyle.main2_100 : DefaultStyle.grey_0
+			color: screenPreview.selected ? DefaultStyle.main2_100 : DefaultStyle.panel
             border.width: Utils.getSizeWithScreenRatio(2)
 			border.color: screenPreview.selected ? DefaultStyle.main2_400 : DefaultStyle.main2_200
             radius: Utils.getSizeWithScreenRatio(10)

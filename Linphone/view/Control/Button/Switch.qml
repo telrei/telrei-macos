@@ -26,19 +26,19 @@ Control.Switch {
         x: mainItem.leftPadding
         y: parent.height / 2 - height / 2
         // Size properties
-        implicitHeight: Utils.getSizeWithScreenRatio(20)
-        implicitWidth: Math.round(implicitHeight * 1.6)
+        implicitHeight: Utils.getSizeWithScreenRatio(27)
+        implicitWidth: Math.round(implicitHeight * 1.8)
         Rectangle {
             id: indicatorBackground
             anchors.fill: parent
             radius: Math.round(indicatorItem.height / 2)
-            color: mainItem.checked ? DefaultStyle.success_500_main : DefaultStyle.main2_400
+            color: mainItem.checked ? DefaultStyle.telrei_blue : "#2B4270"
             border.color: mainItem.keyboardFocus ? mainItem.keyboardFocusedBorderColor : mainItem.borderColor
             border.width: mainItem.keyboardFocus ? mainItem.keyboardFocusedBorderWidth : mainItem.borderWidth
 
             Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
-                height: Math.round(indicatorItem.height * 0.6)
+                height: Math.round(indicatorItem.height * 0.8)
                 width: height
                 property real margin: Math.round((indicatorItem.height - height) / 2)
                 radius: Math.round(height / 2)

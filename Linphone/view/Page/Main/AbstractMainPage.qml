@@ -17,7 +17,10 @@ FocusScope {
 	property string newItemIconSource
 	property string emptyListText
 	property bool showDefaultItem: true
-	property color rightPanelColor: DefaultStyle.grey_100
+	property color rightPanelColor: "transparent"
+	property bool leftOnly: false // the Phone screen: only the list, the keypad is beside it
+	property string emptyStateIcon: AppIcons.usersThree
+	property string emptyListDetail
 	property alias leftPanelContent: leftPanel.children
 	property alias rightPanelStackView: rightPanelStackView
 	property alias rightPanel: rightPanel
@@ -28,31 +31,36 @@ FocusScope {
 	Control.SplitView {
 		id: splitView
 		anchors.fill: parent
-    	anchors.topMargin: Utils.getSizeWithScreenRatio(10)
+		anchors.leftMargin: Utils.getSizeWithScreenRatio(28)
+		anchors.rightMargin: Utils.getSizeWithScreenRatio(28)
+		anchors.topMargin: mainItem.leftOnly ? 0 : Utils.getSizeWithScreenRatio(26)
+		anchors.bottomMargin: Utils.getSizeWithScreenRatio(28)
 
-		handle: Rectangle {
-    		implicitWidth: Utils.getSizeWithScreenRatio(6)
-			color: Control.SplitHandle.hovered ? DefaultStyle.main2_200 : DefaultStyle.grey_200
+		handle: Item {
+			implicitWidth: Utils.getSizeWithScreenRatio(26)
 		}
 		ColumnLayout {
 			id: leftPanel
 			spacing:0
 			// Control.SplitView.fillWidth:false
 			Control.SplitView.fillHeight: true
-			Control.SplitView.preferredWidth: Utils.getSizeWithScreenRatio(404)
-    		Control.SplitView.minimumWidth: Utils.getSizeWithScreenRatio(200)
-    		Control.SplitView.maximumWidth: Utils.getSizeWithScreenRatio(500)
+			Control.SplitView.preferredWidth: Math.min(Utils.getSizeWithScreenRatio(396), splitView.width * 0.42)
+    		Control.SplitView.minimumWidth: Utils.getSizeWithScreenRatio(260)
+    		Control.SplitView.maximumWidth: mainItem.leftOnly ? Infinity : Utils.getSizeWithScreenRatio(500)
 		}
 		Rectangle {
 			id: rightPanel
-			clip: true
-			color: mainItem.rightPanelColor
+			visible: !mainItem.leftOnly
+			color: "transparent"
 			Control.SplitView.fillWidth: true
 			Control.SplitView.fillHeight: true
+
+			GlassPanel { anchors.fill: parent }
 
 			StackLayout {
 				currentIndex: mainItem.showDefaultItem ? 0 : 1
 				anchors.fill: parent
+				anchors.margins: 1
 				ColumnLayout {
 					id: defaultItem
 					
@@ -66,20 +74,26 @@ FocusScope {
 							Item {
 								Layout.fillHeight: true
 							}
-							Image {
+							SignalEmptyState {
 								Layout.alignment: Qt.AlignHCenter
-								source: AppIcons.noItemImage
-                                Layout.preferredWidth: Utils.getSizeWithScreenRatio(359)
-                                Layout.preferredHeight: Utils.getSizeWithScreenRatio(314)
-								fillMode: Image.PreserveAspectFit
+								icon: mainItem.emptyStateIcon
 							}
 							Text {
 								text: mainItem.emptyListText
 								Layout.alignment: Qt.AlignHCenter
 								font {
-                                    pixelSize: Typography.h3.pixelSize
-                                    weight: Typography.h3.weight
+                                    family: DefaultStyle.headingFont
+                                    pixelSize: Utils.getSizeWithScreenRatio(29)
+                                    weight: Font.Bold
 								}
+							}
+							Text {
+								visible: mainItem.emptyListDetail.length > 0
+								text: mainItem.emptyListDetail
+								Layout.alignment: Qt.AlignHCenter
+								Layout.topMargin: Utils.getSizeWithScreenRatio(-20)
+								color: DefaultStyle.main2_500_main
+								font.pixelSize: Utils.getSizeWithScreenRatio(15.5)
 							}
 							BigButton {
 								Layout.alignment: Qt.AlignHCenter
@@ -101,6 +115,13 @@ FocusScope {
 				}
 				Control.StackView {
 					id: rightPanelStackView
+					SignalEmptyState {
+						// Nothing is picked in the list yet
+						anchors.centerIn: parent
+						visible: !rightPanelStackView.currentItem || rightPanelStackView.currentItem.objectName === "emptySelection"
+						opacity: 0.55
+						icon: mainItem.emptyStateIcon
+					}
 					Layout.fillWidth: true
 					Layout.fillHeight: true
 					Layout.topMargin: mainItem.rightPanelStackTopMargin

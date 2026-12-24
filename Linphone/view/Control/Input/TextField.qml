@@ -62,7 +62,7 @@ Control.TextField {
     property real backgroundRadius: Utils.getSizeWithScreenRatio(79)
     property color eyeColor: DefaultStyle.main2_600
     // Border properties
-    property color backgroundBorderColor: DefaultStyle.grey_200
+    property color backgroundBorderColor: DefaultStyle.glass_line
     property color activeBorderColor: DefaultStyle.main1_500_main
 	property color keyboardFocusedBorderColor: DefaultStyle.main2_900
 	property color errorBorderColor: DefaultStyle.danger_500_main

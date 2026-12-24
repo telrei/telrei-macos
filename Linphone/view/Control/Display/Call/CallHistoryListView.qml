@@ -60,7 +60,7 @@ ListView {
         }
     }
     flickDeceleration: 10000
-    spacing: Utils.getSizeWithScreenRatio(10)
+    spacing: 0
 
     Keys.onPressed: event => {
         if (event.key == Qt.Key_Escape) {
@@ -163,13 +163,14 @@ ListView {
         Component.onCompleted: Qt.callLater(() => callHistoryDelegate.Accessible.ignored = true)
         visible: !mainItem.loading
         width: mainItem.width
-        height: Utils.getSizeWithScreenRatio(56)
+        height: Utils.getSizeWithScreenRatio(68)
 
         RowLayout {
             z: 1
             anchors.fill: parent
-            anchors.leftMargin: Utils.getSizeWithScreenRatio(10)
-            spacing: Utils.getSizeWithScreenRatio(10)
+            anchors.leftMargin: Utils.getSizeWithScreenRatio(20)
+            anchors.rightMargin: Utils.getSizeWithScreenRatio(8)
+            spacing: Utils.getSizeWithScreenRatio(14)
             Avatar {
                 id: historyAvatar
                 property var contactObj: UtilsCpp.findFriendByAddress(modelData.core.remoteAddress)
@@ -183,16 +184,16 @@ ListView {
                 asynchronous: false
             }
             ColumnLayout {
-                Layout.fillHeight: true
                 Layout.fillWidth: true
-                spacing: Utils.getSizeWithScreenRatio(5)
+                spacing: Utils.getSizeWithScreenRatio(4)
                 Text {
                     Layout.fillWidth: true
                     maximumLineCount: 1
                     text: modelData.core.displayName
+                    color: modelData.core.isMissed ? "#FF8A8A" : DefaultStyle.main2_800
                     font {
-                        pixelSize: Typography.p1.pixelSize
-                        weight: Typography.p1.weight
+                        pixelSize: Utils.getSizeWithScreenRatio(15.5)
+                        weight: Font.DemiBold
                     }
                 }
                 RowLayout {
@@ -212,7 +213,7 @@ ListView {
                                            === LinphoneEnums.CallStatus.Aborted
                                            || modelData.core.status
                                            === LinphoneEnums.CallStatus.EarlyAborted
-                                           || modelData.core.status === LinphoneEnums.CallStatus.Missed ? DefaultStyle.danger_500_main : modelData.core.isOutgoing ? DefaultStyle.info_500_main : DefaultStyle.success_500_main
+                                           || modelData.core.status === LinphoneEnums.CallStatus.Missed ? DefaultStyle.danger_500_main : modelData.core.isOutgoing ? DefaultStyle.info_500_main : DefaultStyle.info_500_main
                         Layout.preferredWidth: Utils.getSizeWithScreenRatio(12)
                         Layout.preferredHeight: Utils.getSizeWithScreenRatio(12)
                         transform: Rotation {
@@ -231,10 +232,10 @@ ListView {
                     }
                     Text {
                         // text: modelData.core.date
-                        text: UtilsCpp.formatDate(modelData.core.date)
+                        text: (modelData.core.isMissed ? qsTr("Missed") + ", " : "") + UtilsCpp.formatDate(modelData.core.date).replace(" | ", ", ")
+                        color: DefaultStyle.main2_500_main
                         font {
-                            pixelSize: Utils.getSizeWithScreenRatio(12)
-                            weight: Utils.getSizeWithScreenRatio(300)
+                            pixelSize: Utils.getSizeWithScreenRatio(13)
                         }
                     }
                 }
@@ -244,6 +245,9 @@ ListView {
                 visible: !modelData.core.isConference || !SettingsCpp.disableMeetingsFeature
                 style: ButtonStyle.noBackground
                 icon.source: AppIcons.phone
+                contentImageColor: "#7FBCFF"
+                icon.width: Utils.getSizeWithScreenRatio(20)
+                icon.height: Utils.getSizeWithScreenRatio(20)
                 focus: false
                 activeFocusOnTab: false
                 asynchronous: false
@@ -304,14 +308,26 @@ ListView {
             }
             Rectangle {
                 anchors.fill: parent
-                opacity: 0.7
-                radius: Utils.getSizeWithScreenRatio(8)
-                color: mainItem.currentIndex
-                       === index ? DefaultStyle.main2_200 : DefaultStyle.main2_100
-				border.color: backgroundMouseArea.keyboardFocus ? DefaultStyle.main2_900 : "transparent"
-				border.width: backgroundMouseArea.keyboardFocus ? Utils.getSizeWithScreenRatio(3) : 0
-                visible: mainItem.lastMouseContainsIndex === index
-                         || mainItem.currentIndex === index
+                visible: mainItem.lastMouseContainsIndex === index || mainItem.currentIndex === index
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0; color: mainItem.currentIndex === index ? "#661A5FC9" : "#1D2997FF" }
+                    GradientStop { position: 1; color: mainItem.currentIndex === index ? "#2E2997FF" : "#1D2997FF" }
+                }
+                border.color: "white"
+                border.width: backgroundMouseArea.keyboardFocus ? Utils.getSizeWithScreenRatio(2) : 0
+                Rectangle {
+                    visible: mainItem.currentIndex === index
+                    width: Utils.getSizeWithScreenRatio(3)
+                    height: parent.height
+                    color: DefaultStyle.telrei_blue
+                }
+            }
+            Rectangle {
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: 1
+                color: DefaultStyle.line
             }
             onPressed: {
                 mainItem.currentIndex = model.index

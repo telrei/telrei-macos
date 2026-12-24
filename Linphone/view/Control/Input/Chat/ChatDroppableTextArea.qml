@@ -71,7 +71,7 @@ Control.Control {
 	
 	background: Rectangle {
 		anchors.fill: parent
-		color: DefaultStyle.grey_100
+		color: "transparent"
 	}
 	contentItem: Control.StackView {
 		id: sendingAreaStackView
@@ -129,7 +129,9 @@ Control.Control {
 						id: inputBackground
 						anchors.fill: parent
 						radius: Utils.getSizeWithScreenRatio(35)
-						color: DefaultStyle.grey_0
+						color: DefaultStyle.field
+						border.color: DefaultStyle.glass_line
+						border.width: 1
 						MouseArea {
 							anchors.fill: parent
 							onPressed: sendingTextArea.forceActiveFocus()
@@ -330,7 +332,7 @@ Control.Control {
 	Rectangle {
 		id: hoverContent
 		anchors.fill: parent
-		color: DefaultStyle.main2_0
+		color: DefaultStyle.panel
 		visible: false
 		radius: Utils.getSizeWithScreenRatio(20)
 

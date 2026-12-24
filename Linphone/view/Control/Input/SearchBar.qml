@@ -17,8 +17,8 @@ FocusScope {
 	property bool delaySearch: true	// Wait some idle time after typing to start searching
 	property bool handleNumericPadPopupButtonsPressed: true
     // Border properties
-	property color borderColor: "transparent"
-	property color focusedBorderColor: DefaultStyle.main2_500_main
+	property color borderColor: DefaultStyle.glass_line
+	property color focusedBorderColor: DefaultStyle.telrei_blue
 	property color keyboardFocusedBorderColor: DefaultStyle.main2_900
 	property real borderWidth: Utils.getSizeWithScreenRatio(1)
 	property real keyboardFocusedBorderWidth: Utils.getSizeWithScreenRatio(3)
@@ -52,7 +52,7 @@ FocusScope {
 		id: backgroundItem
 		anchors.fill: parent
         radius: Utils.getSizeWithScreenRatio(28)
-		color: DefaultStyle.grey_100
+		color: DefaultStyle.field
 		border.color: textField.keyboardFocus ? mainItem.keyboardFocusedBorderColor : textField.activeFocus ? mainItem.focusedBorderColor : mainItem.borderColor
 		border.width: textField.keyboardFocus ? mainItem.keyboardFocusedBorderWidth : mainItem.borderWidth
 	}
@@ -62,7 +62,7 @@ FocusScope {
 		colorizationColor: DefaultStyle.main2_500_main
 		anchors.left: parent.left
 		anchors.verticalCenter: parent.verticalCenter
-        anchors.leftMargin: Utils.getSizeWithScreenRatio(10)
+        anchors.leftMargin: Utils.getSizeWithScreenRatio(18)
 		imageSource: AppIcons.magnifier
         width: Utils.getSizeWithScreenRatio(20)
         height: Utils.getSizeWithScreenRatio(20)
@@ -70,7 +70,7 @@ FocusScope {
 	Control.TextField {
 		id: textField
 		anchors.left: magnifier.visible ? magnifier.right : parent.left
-        anchors.leftMargin: magnifier.visible ? 0 : Utils.getSizeWithScreenRatio(10)
+        anchors.leftMargin: magnifier.visible ? Utils.getSizeWithScreenRatio(6) : Utils.getSizeWithScreenRatio(10)
 		anchors.right: clearTextButton.left
 		anchors.verticalCenter: parent.verticalCenter
 		property bool keyboardFocus: FocusHelper.keyboardFocus

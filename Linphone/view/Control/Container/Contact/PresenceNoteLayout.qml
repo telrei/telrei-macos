@@ -11,7 +11,7 @@ import "qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js" as Utils
 Rectangle {
     id: mainItem
     property FriendGui friendGui
-    color: DefaultStyle.grey_0
+    color: DefaultStyle.panel
     radius: Utils.getSizeWithScreenRatio(20)
     border.color: DefaultStyle.main2_200
     border.width: Utils.getSizeWithScreenRatio(2)

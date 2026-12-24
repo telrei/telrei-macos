@@ -59,12 +59,31 @@ Loader{
 	
 	property bool securityBreach: securityLevel === LinphoneEnums.SecurityLevel.Unsafe
 	property bool displayPresence: true
+	property bool ring: false // blue glow around a big avatar
+	// Every name keeps its own color
+	readonly property color nameColor: {
+		var colors = ["#7A4FD0", "#C0562F", "#1C8A72", "#2C6FD1", "#A83F78", "#4C7A2F", "#8A5A1F", "#38558C"]
+		var name = String(displayNameVal || ""), h = 0
+		if (/^[+0-9]/.test(name)) return colors[7]
+		for (var i = 0; i < name.length; ++i) h = (h * 31 + name.charCodeAt(i)) % 9973
+		return colors[h % 7]
+	}
 
 	asynchronous: true
 	sourceComponent: Component{
 		Item {
 			anchors.fill: parent
-			
+
+			Repeater {
+				model: mainItem.ring ? [{m: 0.26, o: 0.07}, {m: 0.155, o: 0.14}, {m: 0.07, o: 0.25}] : []
+				Rectangle {
+					anchors.centerIn: parent
+					width: parent.width * (1 + 2 * modelData.m)
+					height: width
+					radius: width / 2
+					color: Qt.alpha(DefaultStyle.telrei_blue, modelData.o)
+				}
+			}
 			MultiEffect {
 				visible: mainItem.shadowEnabled
 				enabled: mainItem.shadowEnabled
@@ -149,7 +168,7 @@ Loader{
 						id: initialItem
 						property string initials: mainItem.isConference || (mainItem.displayNameVal && mainItem.displayNameVal[0] === "+") ? "" : UtilsCpp.getInitials(mainItem.displayNameVal)
 						radius: width / 2
-						color: DefaultStyle.main2_200
+						color: mainItem.nameColor
 						height: stackView.height
 						width: height
 						Text {
@@ -159,6 +178,7 @@ Loader{
 							horizontalAlignment: Text.AlignHCenter
 							text: initialItem.initials
 							textFormat: Text.RichText
+							color: DefaultStyle.grey_0
 							font {
 								pixelSize: initialItem.height * 36 / 120
 								weight: Typography.h4.weight
@@ -170,7 +190,7 @@ Loader{
 							visible: initialItem.initials === "" || initialItem.initials[0] === "+"
 							width: stackView.width/2
 							height: width
-							colorizationColor: DefaultStyle.main2_600
+							colorizationColor: DefaultStyle.grey_0
 							imageSource: mainItem.isConference ? AppIcons.videoconference : AppIcons.profile
 							anchors.centerIn: parent
 						}

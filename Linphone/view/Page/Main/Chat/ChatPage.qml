@@ -15,6 +15,8 @@ AbstractMainPage {
     //: "Aucune conversation"
     emptyListText: qsTr("chat_empty_title")
     newItemIconSource: AppIcons.plusCircle
+    emptyListDetail: qsTr("Send a message to anyone on your team.")
+    emptyStateIcon: AppIcons.chatTeardropText
 
     /**
      * Focus on the first pertinent element in the page (LINQT-2202)
@@ -119,7 +121,6 @@ AbstractMainPage {
         id: listStackView
         Layout.fillWidth: true
         Layout.fillHeight: true
-        Layout.leftMargin: Utils.getSizeWithScreenRatio(45)
         clip: true
         initialItem: chatListItem
         focus: true
@@ -141,7 +142,7 @@ AbstractMainPage {
                     // direction: FlexboxLayout.Row
                     // alignItems: FlexboxLayout.AlignCenter
                     spacing: Utils.getSizeWithScreenRatio(16)
-                    Layout.rightMargin: Utils.getSizeWithScreenRatio(39)
+                    Layout.rightMargin: 0
                     Layout.fillHeight: false
                     Text {
                         Accessible.role: Accessible.Heading
@@ -151,6 +152,7 @@ AbstractMainPage {
                         text: qsTr("chat_list_title")
                         maximumLineCount: 1
                         color: DefaultStyle.main2_700
+                        font.family: DefaultStyle.headingFont
                         font.pixelSize: Typography.h2.pixelSize
                         font.weight: Typography.h2.weight
                     }
@@ -181,12 +183,14 @@ AbstractMainPage {
                     Button {
                         id: newChatButton
                         focus: true
-                        style: ButtonStyle.noBackground
-                        icon.source: AppIcons.plusCircle
-                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(28)
-                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(28)
-                        icon.width: Utils.getSizeWithScreenRatio(28)
-                        icon.height: Utils.getSizeWithScreenRatio(28)
+                        style: ButtonStyle.main
+                        shadowEnabled: hovered
+                        icon.source: AppIcons.plus
+                        Layout.preferredWidth: Utils.getSizeWithScreenRatio(42)
+                        Layout.preferredHeight: Utils.getSizeWithScreenRatio(42)
+                        padding: 0
+                        icon.width: Utils.getSizeWithScreenRatio(22)
+                        icon.height: Utils.getSizeWithScreenRatio(22)
                         KeyNavigation.left: chatListMenu
                         KeyNavigation.down: searchBar
                         //: "New chat"
@@ -201,7 +205,7 @@ AbstractMainPage {
                     id: searchBar
                     Layout.fillWidth: true
                     Layout.topMargin: Utils.getSizeWithScreenRatio(18)
-                    Layout.rightMargin: Utils.getSizeWithScreenRatio(39)
+                    Layout.rightMargin: 0
                     //: "Rechercher une conversation"
                     placeholderText: qsTr("chat_search_in_history")
                     visible: chatListView.count !== 0 || text.length !== 0
@@ -218,20 +222,25 @@ AbstractMainPage {
                 Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
+                    Layout.topMargin: Utils.getSizeWithScreenRatio(18)
+                    GlassPanel { anchors.fill: parent }
                     ColumnLayout {
                         anchors.fill: parent
-                        anchors.rightMargin: Utils.getSizeWithScreenRatio(39)
+                        anchors.margins: 1
+                        anchors.topMargin: Utils.getSizeWithScreenRatio(12)
+                        anchors.bottomMargin: Utils.getSizeWithScreenRatio(12)
                         Text {
                             visible: chatListView.count === 0 && chatListView.loading === false
                             Layout.alignment: Qt.AlignHCenter
-                            Layout.topMargin: Utils.getSizeWithScreenRatio(137)
+                            Layout.fillHeight: true
+                            verticalAlignment: Text.AlignVCenter
+                            color: DefaultStyle.main2_500_main
                             //: "Aucun résultat…"
                             text: searchBar.text.length != 0 ? qsTr("list_filter_no_result_found")
                                                                 //: "Aucune conversation dans votre historique"
                                                                 : qsTr("chat_list_empty_history")
                             font {
-                                pixelSize: Typography.h4.pixelSize
-                                weight: Typography.h4.weight
+                                pixelSize: Utils.getSizeWithScreenRatio(15)
                             }
                         }
                         ChatListView {
@@ -240,7 +249,6 @@ AbstractMainPage {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             chatProxy.model: AppCpp.chats
-                            Layout.topMargin: Utils.getSizeWithScreenRatio(39)
                             searchBar: searchBar
                             Control.ScrollBar.vertical: scrollbar
 
@@ -312,6 +320,7 @@ AbstractMainPage {
                         //: "New chat"
                         text: qsTr("chat_action_start_new_chat")
                         color: DefaultStyle.main2_700
+                        font.family: DefaultStyle.headingFont
                         font.pixelSize: Typography.h2m.pixelSize
                         font.weight: Typography.h2m.weight
                     }

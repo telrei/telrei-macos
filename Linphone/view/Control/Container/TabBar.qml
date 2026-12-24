@@ -16,6 +16,7 @@ Control.TabBar {
     property real textWeight: Typography.h3.weight
 	property int capitalization: Font.Capitalize
 	property bool equalTabWidth: false
+	property bool pills: false // round buttons inside a card
 	property real indicatorHeight: Utils.getSizeWithScreenRatio(4)
 	wheelEnabled: true
 	background: Item {
@@ -24,6 +25,7 @@ Control.TabBar {
 
 		Rectangle {
 			id: barBG
+			visible: !mainItem.pills
             height: mainItem.indicatorHeight
 			color: DefaultStyle.grey_200
 			anchors.bottom: parent.bottom
@@ -90,8 +92,14 @@ Control.TabBar {
 			background: Item {
 				anchors.fill: parent
 				Rectangle {
+					visible: mainItem.pills
+					anchors.fill: parent
+					radius: height / 2
+					color: mainItem.currentIndex === index ? DefaultStyle.telrei_blue : tabButton.hovered ? "#1D2997FF" : "transparent"
+				}
+				Rectangle {
 					id: tabBackground
-					visible: mainItem.currentIndex === index || tabButton.hovered
+					visible: !mainItem.pills && (mainItem.currentIndex === index || tabButton.hovered)
                     height: mainItem.indicatorHeight
 					color: mainItem.currentIndex === index ? DefaultStyle.main1_500_main : DefaultStyle.main2_400
 					anchors.bottom: parent.bottom
@@ -99,7 +107,7 @@ Control.TabBar {
 					anchors.right: parent.right
 				}
 				MultiEffect {
-					visible: (mainItem.currentIndex === index || tabButton.hovered) && tabButton.shadowEnabled
+					visible: !mainItem.pills && (mainItem.currentIndex === index || tabButton.hovered) && tabButton.shadowEnabled
 					enabled: tabButton.shadowEnabled
 					anchors.fill: tabBackground
 					source: tabBackground
@@ -115,8 +123,9 @@ Control.TabBar {
 					height: tabButton.height
 					width: tabButton.width
 					color: "transparent"
-					border.color: "black"
-					border.width: 3
+					radius: mainItem.pills ? height / 2 : 0
+					border.color: "white"
+					border.width: 2
 				}
 			}
 
@@ -129,11 +138,13 @@ Control.TabBar {
 					weight: mainItem.textWeight
 					capitalization: mainItem.capitalization
 				}
-				color: mainItem.currentIndex === index ? DefaultStyle.main2_600 : DefaultStyle.main2_400
+				color: mainItem.currentIndex === index ? DefaultStyle.grey_0 : DefaultStyle.main2_500_main
+				horizontalAlignment: Text.AlignHCenter
+				verticalAlignment: Text.AlignVCenter
 				elide: Text.ElideRight
 				maximumLineCount: 1
 				text: modelData
-                bottomPadding: Utils.getSizeWithScreenRatio(5)
+                bottomPadding: mainItem.pills ? 0 : Utils.getSizeWithScreenRatio(5)
 			}
 		}
 	}
