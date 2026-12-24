@@ -3,10 +3,14 @@ on:
   push:
     branches: [ diag ]
 permissions:
-  contents: read
+  contents: write
 jobs:
   run:
-    runs-on: macos-26-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ macos-15, macos-15-intel, macos-26 ]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
       - name: Get the test build
@@ -36,10 +40,11 @@ jobs:
       - name: Full log
         if: always()
         run: wc -l run.log; cut -c1-400 run.log | sed -E 's/(password|ha1|passwd)[^ ]*/\1 hidden/Ig' | head -700
-      - name: Software drawing start
+      - name: Crash reports and picture
         if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          QT_QUICK_BACKEND=software QSG_INFO=1 /Applications/Telrei.app/Contents/MacOS/telrei --verbose > run2.log 2>&1 & P=$!
-          sleep 40; ./win; screencapture -x b.png || true; kill -9 $P || true
-          wc -l run2.log; tail -60 run2.log | cut -c1-400
-          ls ~/Library/Logs/DiagnosticReports 2>/dev/null
+          uname -m; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -8
+          cp a.png "window-${{ matrix.os }}.png"
+          gh release create mac-window-check -R "$GITHUB_REPOSITORY" --prerelease --title "Mac window check" --notes "Automatic pictures of the Telrei Mac test build on test machines. Not a product download." || true
+          for i in 1 2 3 4; do gh release upload mac-window-check "window-${{ matrix.os }}.png" -R "$GITHUB_REPOSITORY" --clobber && break; sleep 8; done
