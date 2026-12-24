@@ -34,6 +34,7 @@
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlFileSelector>
+#include <QQmlAbstractUrlInterceptor>
 #include <QQuickWindow>
 #include <QStandardPaths>
 #include <QSystemTrayIcon>
@@ -747,6 +748,17 @@ void App::initCore() {
 			    // QML
 			    if (!mEngine) {
 				    mEngine = new QQmlApplicationEngine(this);
+				    if (qEnvironmentVariableIsSet("TELREI_QML_DIR")) {
+					    struct Local : public QQmlAbstractUrlInterceptor {
+						    QUrl intercept(const QUrl &url, DataType) override {
+							    QString s = url.toString(), p = "qrc:/qt/qml/Linphone/view/";
+							    if (!s.startsWith(p)) return url;
+							    QString f = qEnvironmentVariable("TELREI_QML_DIR") + "/view/" + s.mid(p.size());
+							    return QFile::exists(f) ? QUrl::fromLocalFile(f) : url;
+						    }
+					    };
+					    mEngine->addUrlInterceptor(new Local());
+				    }
 				    assert(mEngine);
 			    }
 			    mSettings = settings;

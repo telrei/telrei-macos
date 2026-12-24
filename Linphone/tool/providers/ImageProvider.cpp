@@ -43,6 +43,7 @@ const QString ImageProvider::ProviderId = "internal";
 
 ImageAsyncImageResponse::ImageAsyncImageResponse(const QString &id, const QSize &requestedSize) {
 	QString path = ":/data/image/";
+	if (qEnvironmentVariableIsSet("TELREI_QML_DIR") && QFile::exists(qEnvironmentVariable("TELREI_QML_DIR") + "/data/image/" + id)) path = qEnvironmentVariable("TELREI_QML_DIR") + "/data/image/";
 	//  Snippet for external images (useful for Chats). Do not use it for internal because of performance issue.
 	// QStringList filters;
 	//  filters << "*.svg";

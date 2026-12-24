@@ -2,7 +2,7 @@ name: Code check (Linux machine)
 on:
   workflow_dispatch:
   push:
-    branches: [ telrei ]
+    branches: [ telrei, preview ]
     paths: [ 'Linphone/**' ]
 concurrency:
   group: linux-check
@@ -55,6 +55,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: linux-check, path: "screen.png\nrun.log\nbuild.log", if-no-files-found: ignore }
+      - name: Pack for the design preview
+        if: github.ref_name == 'preview'
+        run: |
+          tar -C build/OUTPUT -czf app.tgz . ; tar -C "$HOME/Qt/6.10.1/gcc_64" -czf qt.tgz lib plugins qml; ls -la *.tgz
+      - name: Keep the preview
+        if: github.ref_name == 'preview'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete design-preview --cleanup-tag --yes || true; sleep 4
+          gh release create design-preview app.tgz qt.tgz screen.png run.log --target "$GITHUB_SHA" --prerelease --title "Design preview" --notes "Automatic check of the Telrei design on a Linux machine. Not a product download."
       - name: Keep the picture where it can be downloaded
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
