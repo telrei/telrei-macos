@@ -1,0 +1,45 @@
+name: Diagnose the Mac app
+on:
+  push:
+    branches: [ diag ]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: macos-26-intel
+    timeout-minutes: 25
+    steps:
+      - name: Get the test build
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download test-build -R "$GITHUB_REPOSITORY" -p '*.dmg'
+          hdiutil attach -quiet -nobrowse -mountpoint /tmp/t Telrei-Mac-test.dmg
+          ditto /tmp/t/Telrei.app /Applications/Telrei.app; xattr -cr /Applications/Telrei.app
+          system_profiler SPDisplaysDataType | head -30
+          cat > win.swift <<'S'
+          import CoreGraphics
+          for w in CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String:Any]] {
+            let o = w["kCGWindowOwnerName"] as? String ?? ""
+            if ["Window Server","Dock","Control Center","Finder","WindowManager"].contains(o) { continue }
+            print(o, "|", w["kCGWindowName"] ?? "", "| layer", w["kCGWindowLayer"] ?? "", "| onscreen", w["kCGWindowIsOnscreen"] ?? 0, "|", w["kCGWindowBounds"] ?? "")
+          }
+          S
+          swiftc -o win win.swift
+      - name: Plain start
+        run: |
+          /Applications/Telrei.app/Contents/MacOS/telrei --verbose > run.log 2>&1 & P=$!
+          sleep 45
+          echo "== windows"; ./win
+          echo "== stack"; sample $P 3 -file s.txt >/dev/null 2>&1; sed -n '1,170p' s.txt
+          screencapture -x a.png || true
+          kill -0 $P && echo RUNNING || echo STOPPED; kill -9 $P || true
+      - name: Full log
+        if: always()
+        run: wc -l run.log; cut -c1-400 run.log | sed -E 's/(password|ha1|passwd)[^ ]*/\1 hidden/Ig' | head -700
+      - name: Software drawing start
+        if: always()
+        run: |
+          QT_QUICK_BACKEND=software QSG_INFO=1 /Applications/Telrei.app/Contents/MacOS/telrei --verbose > run2.log 2>&1 & P=$!
+          sleep 40; ./win; screencapture -x b.png || true; kill -9 $P || true
+          wc -l run2.log; tail -60 run2.log | cut -c1-400
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null
