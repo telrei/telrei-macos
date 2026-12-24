@@ -181,6 +181,7 @@ FocusScope {
 				forceError: LoginPageCpp.badIds && errorText.isVisible
 				input.hidden: true
 				input.KeyNavigation.up: username.input
+				input.KeyNavigation.tab: domain.input
 				input.KeyNavigation.down: domain.input
 			}
 			SigninField {
@@ -191,6 +192,7 @@ FocusScope {
 				input.initialText: SettingsCpp.assistantThirdPartySipAccountDomain
 				input.KeyNavigation.up: password.input
 				input.KeyNavigation.down: connectionButton
+				input.KeyNavigation.tab: connectionButton
 				Connections {
 					target: SettingsCpp
 					function onAssistantThirdPartySipAccountDomainChanged() {

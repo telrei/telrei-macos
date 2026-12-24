@@ -4977,7 +4977,7 @@ Expiration : %1</translation>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="117"/>
         <source>assistant_account_login_missing_username</source>
         <extracomment>&quot;Veuillez saisir un nom d&apos;utilisateur&quot;</extracomment>
-        <translation>Please enter a username</translation>
+        <translation>Please enter your extension</translation>
     </message>
     <message>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="120"/>
@@ -7027,7 +7027,7 @@ To enable them in a commercial project, please contact us.</translation>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="360"/>
         <source>assistant_account_login_missing_username</source>
-        <translation>Please enter a username</translation>
+        <translation>Please enter your extension</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="362"/>
