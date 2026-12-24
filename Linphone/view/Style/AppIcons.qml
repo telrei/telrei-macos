@@ -4,6 +4,11 @@ import QtQuick
 QtObject {
 	property string welcomeLinphoneLogo: "image://internal/linphone.svg"
 	property string logo: "image://internal/logo.svg"
+	property string telreiLogo: "image://internal/telrei_logo_navy.svg"
+	property string telreiSignalBackground: "image://internal/telrei_signal_background.png"
+	property string telreiSignalCalm: "image://internal/telrei_signal_calm.png"
+	property string telreiSigninBrand: "image://internal/telrei_signin_brand.png"
+	property string telreiLogoWhite: "image://internal/telrei_logo_white.svg"
 	property string welcomeLock: "image://internal/secured.svg"
 	property string lock: "image://internal/lock.svg"
 	property string lockSimple: "image://internal/lock-simple.svg"

@@ -26,6 +26,14 @@ QtObject {
     property var main2_800: "#22334D"
     property var main2_900: "#2D3648"
 
+    // Telrei navy look: grey_0 stays white (text and icons on color), surface is the page behind it
+    property var surface: "#0A1C40"
+    property var glass: "#D90A1C40"
+    property var glass_line: "#3A62A8"
+    property var line: "#24417A"
+    property var field: "#D90A1C40"
+    property var telrei_blue: "#2997FF"
+
     property var grey_0: "#FFFFFF"
     property var grey_100: "#F9F9F9"
     property var grey_200: "#EDEDED"

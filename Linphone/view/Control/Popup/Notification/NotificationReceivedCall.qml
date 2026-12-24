@@ -43,19 +43,9 @@ Notification {
 			RowLayout {
                 spacing: Utils.getSizeWithScreenRatio(4)
 				Layout.alignment: Qt.AlignHCenter
-				Image {
-                    Layout.preferredWidth: Utils.getSizeWithScreenRatio(12)
-                    Layout.preferredHeight: Utils.getSizeWithScreenRatio(12)
-					source: AppIcons.logo
-				}
-				Text {
-					text: applicationName
-					color: DefaultStyle.grey_0
-					font {
-                        pixelSize: Utils.getSizeWithScreenRatio(12)
-                        weight: Typography.b3.weight
-						capitalization: Font.Capitalize
-					}
+				TelreiLogo {
+					onDark: true
+					logoHeight: Utils.getSizeWithScreenRatio(20)
 				}
 			}
 			ColumnLayout {

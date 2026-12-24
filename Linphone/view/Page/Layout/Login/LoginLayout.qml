@@ -80,13 +80,16 @@ Rectangle {
 		anchors.centerIn: parent
         width: Utils.getSizeWithScreenRatio(637)
         //: À propos de %1
-        title: qsTr("help_about_title").arg(applicationName)
+        title: qsTr("help_about_title").arg("").trim()
         bottomPadding: Utils.getSizeWithScreenRatio(10)
 		buttons: []
 		content: RowLayout {
 			ColumnLayout {
                 spacing: Utils.getSizeWithScreenRatio(17)
 				Layout.alignment: Qt.AlignTop | Qt.AlignLeft
+				TelreiLogo {
+					logoHeight: Utils.getSizeWithScreenRatio(56)
+				}
 				AboutLine {
 					imageSource: AppIcons.detective
                     //: "Politique de confidentialité"
@@ -144,12 +147,22 @@ Rectangle {
 				id: aboutButton
 				Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
 				icon.source: AppIcons.info
-				text: qsTr("help_about_title").arg(applicationName)
+				text: qsTr("help_about_title").arg("").trim()
+				Accessible.name: qsTr("help_about_title").arg(applicationName)
 				textSize: Typography.p1.pixelSize
 				textWeight: Typography.p1.weight
 				textColor: DefaultStyle.main2_500_main
 				onClicked: aboutPopup.open()
 				style: ButtonStyle.noBackground
+			}
+			TelreiLogo {
+				Layout.alignment: Qt.AlignVCenter
+				logoHeight: Utils.getSizeWithScreenRatio(28)
+				MouseArea {
+					anchors.fill: parent
+					cursorShape: Qt.PointingHandCursor
+					onClicked: aboutPopup.open()
+				}
 			}
 		}
 

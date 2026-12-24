@@ -239,6 +239,10 @@ Item {
                     Layout.leftMargin: Utils.getSizeWithScreenRatio(45)
                     Layout.rightMargin: Utils.getSizeWithScreenRatio(41)
                     spacing: Utils.getSizeWithScreenRatio(25)
+                    TelreiLogo {
+                        Layout.alignment: Qt.AlignVCenter
+                        logoHeight: Utils.getSizeWithScreenRatio(46)
+                    }
                     SearchBar {
                         id: magicSearchBar
                         Layout.fillWidth: true

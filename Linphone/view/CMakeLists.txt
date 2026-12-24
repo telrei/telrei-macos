@@ -31,6 +31,7 @@ list(APPEND _LINPHONEAPP_QML_FILES
 	view/Control/Container/Section.qml
 	view/Control/Container/TabBar.qml
 	view/Control/Container/VerticalTabBar.qml
+	view/Control/Container/GlassPanel.qml
 	view/Control/Container/Call/ActiveSpeakerLayout.qml
 	view/Control/Container/Call/CallHistoryLayout.qml
 	view/Control/Container/Call/CallLayout.qml
@@ -44,6 +45,10 @@ list(APPEND _LINPHONEAPP_QML_FILES
 	view/Control/Display/AccessibleLinks.qml
 	view/Control/Display/BusyIndicator.qml
 	view/Control/Display/EffectImage.qml
+	view/Control/Display/TelreiLogo.qml
+	view/Control/Display/SignalBackground.qml
+	view/Control/Display/SignalSweep.qml
+	view/Control/Display/SignalEmptyState.qml
 	view/Control/Display/Flickable.qml
 	view/Control/Display/GradientRectangle.qml
 	view/Control/Display/HorizontalBar.qml
@@ -179,6 +184,7 @@ list(APPEND _LINPHONEAPP_QML_FILES
 	view/Page/Main/AbstractMainPage.qml
 	view/Page/Main/Account/AccountListView.qml
 	view/Page/Main/Call/CallPage.qml
+	view/Page/Main/Call/KeypadPanel.qml
 	view/Page/Main/Call/CallSettingsPanel.qml
 	view/Page/Main/Call/WaitingRoom.qml
 	view/Page/Main/Chat/ChatPage.qml

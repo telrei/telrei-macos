@@ -67,17 +67,10 @@ AbstractMainPage {
 				}
 			}
 		}
-		Text {
-			Accessible.role: Accessible.Heading
-			Accessible.name: text
+		TelreiLogo {
 			Layout.leftMargin: leftPanel.leftMargin
-			Layout.rightMargin: leftPanel.rightMargin
             Layout.topMargin: Utils.getSizeWithScreenRatio(aboutImage.visible ? 41 : 24)
-			Layout.fillWidth: true
-            //: "À propos de %1"
-            text: qsTr("help_about_title").arg(applicationName)
-			color: DefaultStyle.main2_600
-			font: Typography.h4
+			logoHeight: Utils.getSizeWithScreenRatio(60)
 		}
 		ColumnLayout {
 			Layout.fillWidth: true

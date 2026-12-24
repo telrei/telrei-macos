@@ -59,6 +59,8 @@ Control.TextField {
     property bool backgroundVisible: true
     property color backgroundColor: DefaultStyle.grey_100
     property color disabledBackgroundColor: DefaultStyle.grey_200
+    property real backgroundRadius: Utils.getSizeWithScreenRatio(79)
+    property color eyeColor: DefaultStyle.main2_600
     // Border properties
     property color backgroundBorderColor: DefaultStyle.grey_200
     property color activeBorderColor: DefaultStyle.main1_500_main
@@ -148,7 +150,7 @@ Control.TextField {
         id: inputBackground
         visible: mainItem.backgroundVisible
         anchors.fill: parent
-        radius: Utils.getSizeWithScreenRatio(79)
+        radius: mainItem.backgroundRadius
         color: mainItem.enabled ? mainItem.backgroundColor : mainItem.disabledBackgroundColor
         border.color: mainItem.isError ? mainItem.errorBorderColor : mainItem.keyboardFocus ? mainItem.keyboardFocusedBorderColor : mainItem.activeFocus ? mainItem.activeBorderColor : mainItem.backgroundBorderColor
         border.width: mainItem.keyboardFocus ? mainItem.keyboardFocusedBorderWidth : mainItem.borderWidth
@@ -214,6 +216,10 @@ Control.TextField {
         visible: mainItem.hidden
         checkable: true
         style: ButtonStyle.noBackground
+        contentImageColor: mainItem.eyeColor
+        hoveredImageColor: mainItem.eyeColor
+        checkedImageColor: mainItem.eyeColor
+        pressedImageColor: mainItem.eyeColor
         icon.source: eyeButton.checked ? AppIcons.eyeShow : AppIcons.eyeHide
         width: Utils.getSizeWithScreenRatio(20)
         height: Utils.getSizeWithScreenRatio(20)

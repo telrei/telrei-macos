@@ -34,12 +34,18 @@ LoginLayout {
             Layout.bottomMargin: Utils.getSizeWithScreenRatio(19)
 			color: DefaultStyle.main2_800
             //: "sur %1"
-            text: qsTr("welcome_page_subtitle").arg(applicationName)
+            text: qsTr("to")
 			font {
                 pixelSize: Typography.h1.pixelSize
                 weight: Typography.h1.weight
 			}
 			scaleLettersFactor: 1.1
+		},
+		TelreiLogo {
+			Layout.alignment: Qt.AlignBottom
+			Layout.leftMargin: Utils.getSizeWithScreenRatio(18)
+			Layout.bottomMargin: Utils.getSizeWithScreenRatio(22)
+			logoHeight: Utils.getSizeWithScreenRatio(78)
 		},
 		Item {
 			Layout.fillWidth: true
@@ -75,7 +81,7 @@ LoginLayout {
                 Layout.preferredWidth: Utils.getSizeWithScreenRatio(153)
                 Layout.preferredHeight: Utils.getSizeWithScreenRatio(156)
 				fillMode: Image.PreserveAspectFit
-				source: carousel.currentIndex == 0 ? AppIcons.welcomeLinphoneLogo : carousel.currentIndex == 1 ? AppIcons.welcomeLock : AppIcons.welcomeOpenSource
+				source: carousel.currentIndex == 0 ? AppIcons.welcomeLinphoneLogo : AppIcons.welcomeLock
 			}
 			Carousel {
 				id: carousel
@@ -85,22 +91,23 @@ LoginLayout {
 					id: slideRepeater
 					model: [
                         //: "Une application de communication <b>sécurisée</b>,<br> <b>open source</b> et <b>française</b>."
-                    {title: applicationName, text: qsTr("welcome_page_1_message")},
+                    {title: applicationName, text: qsTr("Your office line, right on your Mac.")},
                         //: "Sécurisé"
                     {title: qsTr("welcome_page_2_title"),
                             //: "Vos communications sont en sécurité grâce aux <br><b>Chiffrement de bout en bout</b>."
-                            text: qsTr("welcome_page_2_message")},
-                        //: "Open Source"
-                    {title: qsTr("welcome_page_3_title"),
-                            //: "Une application open source et un <b>service gratuit</b> <br>depuis <b>2001</b>"
-                            text: qsTr("welcome_page_3_message")}
+                            text: qsTr("Your calls are <b>encrypted</b>.")}
 					]
 					ColumnLayout {
                         spacing: Utils.getSizeWithScreenRatio(10)
+						TelreiLogo {
+							visible: modelData.title === applicationName
+							logoHeight: Utils.getSizeWithScreenRatio(64)
+						}
 						Text {
 							Accessible.role: Accessible.Heading
 							Accessible.name: modelData.title.replace(/<[^>]*>/g, "")
 							id: title
+							visible: modelData.title !== applicationName
 							text: modelData.title
 							textFormat: Text.RichText
 							font {

@@ -487,6 +487,11 @@ AbstractWindow {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Utils.getSizeWithScreenRatio(10)
+                    TelreiLogo {
+                        onDark: true
+                        logoHeight: Utils.getSizeWithScreenRatio(38)
+                        Layout.rightMargin: Utils.getSizeWithScreenRatio(12)
+                    }
                     RowLayout {
                         spacing: Utils.getSizeWithScreenRatio(10)
                         Loader {
