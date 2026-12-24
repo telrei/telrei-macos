@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ telrei ]
-    paths: [ 'Linphone/**', 'cmake/**', 'CMakeLists.txt', '.github/workflows/check-linux.yml' ]
+    paths: [ 'Linphone/**' ]
 concurrency:
   group: linux-check
   cancel-in-progress: true
