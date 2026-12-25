@@ -1,0 +1,43 @@
+name: Compare the new Mac app with the Dec 24 one
+on: { push: { branches: [open-compare] } }
+permissions: { contents: write, actions: read }
+jobs:
+  compare:
+    runs-on: macos-26-intel
+    timeout-minutes: 25
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          mkdir old new
+          gh run download 51657446162 -n telrei-mac -D old || true
+          gh release download test-build -p Telrei-Mac-test.dmg -D new
+          cat > win.swift <<'S'
+          import CoreGraphics
+          for w in CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String:Any]] {
+            let o = w["kCGWindowOwnerName"] as? String ?? ""
+            if !o.lowercased().contains("telrei") { continue }
+            print("WIN", o, "| layer", w["kCGWindowLayer"] ?? "", "| onscreen", w["kCGWindowIsOnscreen"] ?? 0, "|", (w["kCGWindowBounds"] as? [String:Any]) ?? [:])
+          }
+          S
+          swiftc -o win win.swift
+          one() { # name dmg extra
+            echo "RES ===== $1"; F=$(find $2 -name '*.dmg' | head -1); [ -z "$F" ] && { echo "RES no dmg"; return; }
+            rm -rf /Applications/Telrei.app ~/Library/Preferences/telrei ~/Library/Application\ Support/telrei ~/Library/Caches/telrei
+            hdiutil attach -quiet -nobrowse -mountpoint /tmp/t "$F"; ditto /tmp/t/Telrei.app /Applications/Telrei.app; hdiutil detach -quiet /tmp/t; xattr -cr /Applications/Telrei.app
+            env $3 /Applications/Telrei.app/Contents/MacOS/telrei --verbose > "$1.log" 2>&1 & P=$!
+            sleep 60; ./win | sed 's/^/RES /'; screencapture -x "cmp-$1.png" || true
+            kill -0 $P && echo "RES running" || echo "RES stopped"
+            sample $P 2 -file "$1.s" >/dev/null 2>&1; grep -m1 -A25 "main-thread\|Call graph" "$1.s" | cut -c1-150 | sed 's/^/STK /'
+            wc -l < "$1.log" | sed 's/^/RES lines /'; sed 's/\x1b\[[0-9;]*m//g' "$1.log" | tail -4 | cut -c1-200 | sed 's/^/RES /'
+            if [ -n "$4" ]; then
+              open -a /Applications/Telrei.app "sip-telrei:202@demo.telrei.com"; sleep 15; screencapture -x "cmp-$1-link.png"
+              open -a /Applications/Telrei.app "telrei-config:https://example.com/x"; sleep 10; screencapture -x "cmp-$1-config.png"
+              sed 's/\x1b\[[0-9;]*m//g' "$1.log" | grep -iE "ignored|unsupported|Not a valid|cli|createCall" | cut -c1-220 | tail -12 | sed 's/^/RES /'
+            fi
+            kill -9 $P || true; sleep 3
+          }
+          one old old "A=1"
+          one new new "A=1"
+          one newsoft new "QT_QUICK_BACKEND=software" link
+          one newgl new "QSG_RHI_BACKEND=opengl" link
+          gh release upload open-check cmp-*.png --clobber
