@@ -35,6 +35,7 @@
 #include "model/account/AccountModel.hpp"
 #include "model/call/CallModel.hpp"
 #include "model/tool/ToolModel.hpp"
+#include "model/telrei/TelreiDirectory.hpp"
 #include "model/telrei/TelreiServerLookup.hpp"
 #include "tool/Utils.hpp"
 
@@ -433,12 +434,14 @@ void CoreModel::onAccountRemoved(const std::shared_ptr<linphone::Core> &core,
 	if (core->getDefaultAccount() == nullptr && core->getAccountList().size() > 0)
 		core->setDefaultAccount(core->getAccountList().front());
 	emit accountRemoved(core, account);
+	TelreiDirectory::onAccountRemoved(core);
 }
 void CoreModel::onAccountRegistrationStateChanged(const std::shared_ptr<linphone::Core> &core,
                                                   const std::shared_ptr<linphone::Account> &account,
                                                   linphone::RegistrationState state,
                                                   const std::string &message) {
 	emit accountRegistrationStateChanged(core, account, state, message);
+	if (state == linphone::RegistrationState::Ok) TelreiDirectory::onRegistered(core, account);
 }
 void CoreModel::onAuthenticationRequested(const std::shared_ptr<linphone::Core> &core,
                                           const std::shared_ptr<linphone::AuthInfo> &authInfo,

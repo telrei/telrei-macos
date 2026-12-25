@@ -103,6 +103,8 @@ FriendCore::FriendCore(const std::shared_ptr<linphone::Friend> &contact, bool is
 		          (sourceFlags & (int)linphone::MagicSearch::Source::LdapServers) != 0;
 		mIsCardDAV = (sourceFlags & (int)linphone::MagicSearch::Source::RemoteCardDAV) != 0;
 		mIsAppFriend = ToolModel::friendIsInFriendList(ToolModel::getAppFriendList(), contact);
+		auto friendList = contact->getFriendList();
+		mIsTelreiDirectory = friendList && friendList->getDisplayName() == "telrei_directory";
 	} else {
 		mIsSaved = false;
 		mStarred = false;
@@ -131,6 +133,7 @@ FriendCore::FriendCore(const FriendCore &friendCore) {
 	mIsStored = friendCore.mIsStored;
 	mIsLdap = friendCore.mIsLdap;
 	mIsAppFriend = friendCore.mIsAppFriend;
+	mIsTelreiDirectory = friendCore.mIsTelreiDirectory;
 	mIsCardDAV = friendCore.mIsCardDAV;
 }
 
@@ -735,7 +738,7 @@ bool FriendCore::isAppFriend() const {
 }
 
 bool FriendCore::getReadOnly() const {
-	return isLdap() || isCardDAV(); // TODO add conditions for friends retrieved via HTTP
+	return isLdap() || isCardDAV() || mIsTelreiDirectory; // TODO add conditions for friends retrieved via HTTP
 	                                // [misc]vcards-contacts-list=<URL> & CardDAV
 }
 
