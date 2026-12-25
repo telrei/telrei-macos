@@ -23,6 +23,7 @@
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDateTime>
+#include <QGuiApplication>
 #include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -32,18 +33,24 @@
 #include <QSet>
 #include <QTimer>
 #include <QUrl>
+#include <QWindow>
 
 #include "core/App.hpp"
 #include "model/core/CoreModel.hpp"
 #include "tool/Utils.hpp"
 
 static const QString DirectoryPath = QStringLiteral("/app/telrei_directory/directory.php");
-static constexpr qint64 SecondsBetweenLoads = 600;
+static constexpr qint64 SecondsBetweenLoads = 20;
+static constexpr qint64 PresenceTooOldSeconds = 180;
+static const QString RefKeyPrefix = QStringLiteral("telrei-");
 static constexpr int LoadTimeoutMs = 10000;
 
 // Only used on the model thread
 static QHash<QString, qint64> gLastTries;
 static QHash<QString, int> gFailures;
+static QHash<QString, LinphoneEnums::Presence> gPresences; // "number@domain", only who is connected
+static QHash<QString, qint64> gPresenceTimes;
+static QHash<QString, int> gTurns;
 static constexpr int FirstRetrySeconds = 30;
 static constexpr int MaxRetries = 6;
 
@@ -54,6 +61,11 @@ static QString lower(const std::string &value) {
 static QString domainOf(const std::shared_ptr<linphone::Account> &account) {
 	auto identity = account->getParams()->getIdentityAddress();
 	return identity ? lower(identity->getDomain()) : QString();
+}
+
+static QString keyOf(const std::shared_ptr<linphone::Account> &account) {
+	auto identity = account->getParams()->getIdentityAddress();
+	return identity ? lower(identity->getUsername()) + "@" + lower(identity->getDomain()) : QString();
 }
 
 // The app keeps the SIP digest (HA1) instead of the password once it has signed in.
@@ -72,6 +84,14 @@ secretOf(const std::shared_ptr<const linphone::AuthInfo> &authInfo, const QStrin
 
 void TelreiDirectory::onRegistered(const std::shared_ptr<linphone::Core> &core,
                                    const std::shared_ptr<linphone::Account> &account) {
+	const qint64 now = QDateTime::currentSecsSinceEpoch();
+	const QString key = keyOf(account);
+	if (gLastTries.contains(key) && qAbs(now - gLastTries.value(key)) < SecondsBetweenLoads) return;
+	load(core, account);
+}
+
+void TelreiDirectory::load(const std::shared_ptr<linphone::Core> &core,
+                           const std::shared_ptr<linphone::Account> &account) {
 	auto params = account->getParams();
 	auto identity = params->getIdentityAddress();
 	auto server = params->getServerAddress();
@@ -83,7 +103,6 @@ void TelreiDirectory::onRegistered(const std::shared_ptr<linphone::Core> &core,
 
 	const QString key = ext + "@" + domain;
 	const qint64 now = QDateTime::currentSecsSinceEpoch();
-	if (gLastTries.contains(key) && qAbs(now - gLastTries.value(key)) < SecondsBetweenLoads) return;
 
 	QString secret, kind;
 	bool found = false;
@@ -98,6 +117,7 @@ void TelreiDirectory::onRegistered(const std::shared_ptr<linphone::Core> &core,
 		return;
 	}
 	gLastTries.insert(key, now);
+	++gTurns[key]; // any refresh that was waiting is replaced by this one
 
 	const QString ts = QString::number(now);
 	const QByteArray plain = QString(ext + ":" + domain + ":" + ts + ":" + secret).toUtf8();
@@ -108,7 +128,14 @@ void TelreiDirectory::onRegistered(const std::shared_ptr<linphone::Core> &core,
 	if (!kind.isEmpty()) address += "&h=" + kind;
 
 	App::postCoreAsync([address, key, domain]() {
-		static QNetworkAccessManager *manager = new QNetworkAccessManager(qApp);
+		static QNetworkAccessManager *manager = nullptr;
+		if (!manager) {
+			manager = new QNetworkAccessManager(qApp);
+			// Fresh lights as soon as the app is in front again
+			QObject::connect(qApp, &QGuiApplication::applicationStateChanged, qApp, [](Qt::ApplicationState state) {
+				if (state == Qt::ApplicationActive) App::postModelAsync([]() { onOpened(); });
+			});
+		}
 		QNetworkRequest request(QUrl(address, QUrl::StrictMode));
 		request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
 		request.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
@@ -132,10 +159,27 @@ void TelreiDirectory::onRegistered(const std::shared_ptr<linphone::Core> &core,
 				const QString name = item.value("name").toString().trimmed();
 				if (!number.isEmpty()) people.insert(number, name.isEmpty() ? number : name);
 			}
-			lInfo() << "[TelreiDirectory] Loaded" << people.size() << "contacts for" << key;
-			App::postModelAsync([key, domain, people]() {
+			// Missing when the phone system couldn't be asked: the lights then stay as they were
+			const bool hasPresences = answer.object().value("presence").isArray();
+			QHash<QString, LinphoneEnums::Presence> presences;
+			const QJsonArray lights = answer.object().value("presence").toArray();
+			for (const auto &value : lights) {
+				const QJsonObject item = value.toObject();
+				const QString number = item.value("number").toString().trimmed();
+				const QString status = item.value("status").toString();
+				if (number.isEmpty()) continue;
+				if (status == "online") presences.insert(number, LinphoneEnums::Presence::Online);
+				else if (status == "phone") presences.insert(number, LinphoneEnums::Presence::DoNotDisturb);
+				else if (status == "ring") presences.insert(number, LinphoneEnums::Presence::Busy);
+			}
+			const int refresh = qBound(30, answer.object().value("refresh").toInt(60), 3600);
+			lInfo() << "[TelreiDirectory] Loaded" << people.size() << "contacts and" << lights.size() << "lights for" << key;
+			App::postModelAsync([key, domain, people, hasPresences, presences, refresh]() {
 				gFailures.remove(key);
+				// First the lights, so new contacts start with the right one
+				if (hasPresences) applyPresences(domain, presences);
 				apply(domain, people);
+				scheduleRefresh(key, refresh);
 			});
 		});
 	});
@@ -147,6 +191,9 @@ void TelreiDirectory::onAccountRemoved(const std::shared_ptr<linphone::Core> &co
 		domains.insert(domainOf(account));
 	for (const QString &key : gLastTries.keys()) {
 		if (!domains.contains(key.section('@', 1))) gLastTries.remove(key);
+	}
+	for (const QString &key : gPresences.keys()) {
+		if (!domains.contains(key.section('@', 1))) gPresences.remove(key);
 	}
 	auto list = core->getFriendListByName(ListName);
 	if (!list) return;
@@ -165,18 +212,76 @@ void TelreiDirectory::retry(const QString &key) {
 		return;
 	}
 	gFailures.insert(key, failures + 1);
-	QTimer::singleShot((FirstRetrySeconds << failures) * 1000, CoreModel::getInstance().get(), [key]() {
-		auto core = CoreModel::getInstance()->getCore();
-		if (!core) return;
-		for (const auto &account : core->getAccountList()) {
-			auto identity = account->getParams()->getIdentityAddress();
-			if (!identity || account->getState() != linphone::RegistrationState::Ok) continue;
-			if (lower(identity->getUsername()) + "@" + lower(identity->getDomain()) != key) continue;
-			gLastTries.remove(key);
-			onRegistered(core, account);
-			return;
-		}
+	QTimer::singleShot((FirstRetrySeconds << failures) * 1000, CoreModel::getInstance().get(), [key]() { reload(key); });
+}
+
+void TelreiDirectory::reload(const QString &key) {
+	auto core = CoreModel::getInstance()->getCore();
+	if (!core) return;
+	for (const auto &account : core->getAccountList()) {
+		if (keyOf(account) != key) continue;
+		forgetOldPresences(domainOf(account));
+		// Not connected right now: onRegistered loads the list again
+		if (account->getState() == linphone::RegistrationState::Ok) load(core, account);
+		return;
+	}
+}
+
+// Asks again after the time the server wants, as long as one of the windows is open.
+void TelreiDirectory::scheduleRefresh(const QString &key, int seconds) {
+	const int turn = ++gTurns[key];
+	QTimer::singleShot(seconds * 1000, CoreModel::getInstance().get(), [key, turn]() {
+		if (gTurns.value(key) != turn) return;
+		App::postCoreAsync([key, turn]() {
+			bool open = false;
+			for (const QWindow *window : QGuiApplication::topLevelWindows())
+				open = open || (window->isVisible() && !(window->windowStates() & Qt::WindowMinimized));
+			if (!open) return; // onOpened starts it again
+			App::postModelAsync([key, turn]() {
+				if (gTurns.value(key) == turn) reload(key);
+			});
+		});
 	});
+}
+
+void TelreiDirectory::onOpened() {
+	auto core = CoreModel::getInstance()->getCore();
+	if (!core) return;
+	for (const auto &account : core->getAccountList()) {
+		if (!gLastTries.contains(keyOf(account))) continue;
+		forgetOldPresences(domainOf(account));
+		if (account->getState() == linphone::RegistrationState::Ok) onRegistered(core, account);
+	}
+}
+
+bool TelreiDirectory::owns(const std::shared_ptr<linphone::Friend> &contact) {
+	return contact && Utils::coreStringToAppString(contact->getRefKey()).startsWith(RefKeyPrefix);
+}
+
+LinphoneEnums::Presence TelreiDirectory::presenceOf(const std::shared_ptr<linphone::Friend> &contact) {
+	if (!owns(contact)) return LinphoneEnums::Presence::Undefined;
+	return gPresences.value(Utils::coreStringToAppString(contact->getRefKey()).mid(RefKeyPrefix.size()),
+	                        LinphoneEnums::Presence::Undefined);
+}
+
+void TelreiDirectory::applyPresences(const QString &domain, const QHash<QString, LinphoneEnums::Presence> &received) {
+	gPresenceTimes.insert(domain, QDateTime::currentSecsSinceEpoch());
+	QHash<QString, LinphoneEnums::Presence> after;
+	for (auto it = gPresences.constBegin(); it != gPresences.constEnd(); ++it)
+		if (it.key().section('@', 1) != domain) after.insert(it.key(), it.value());
+	for (auto it = received.constBegin(); it != received.constEnd(); ++it)
+		after.insert(it.key() + "@" + domain, it.value());
+	if (after == gPresences) return;
+	gPresences = after;
+	emit CoreModel::getInstance()->telreiPresencesChanged();
+}
+
+// Never show who was connected a long time ago.
+void TelreiDirectory::forgetOldPresences(const QString &domain) {
+	if (!gPresenceTimes.contains(domain)) return;
+	if (qAbs(QDateTime::currentSecsSinceEpoch() - gPresenceTimes.value(domain)) <= PresenceTooOldSeconds) return;
+	applyPresences(domain, {});
+	gPresenceTimes.remove(domain);
 }
 
 void TelreiDirectory::apply(const QString &domain, const QMap<QString, QString> &people) {
@@ -213,7 +318,7 @@ void TelreiDirectory::apply(const QString &domain, const QMap<QString, QString> 
 		auto address = core->interpretUrl(Utils::appStringToCoreString("sip:" + it.key() + "@" + domain), false);
 		if (!address) continue;
 		auto contact = core->createFriend();
-		contact->setRefKey(Utils::appStringToCoreString("telrei-" + it.key() + "@" + domain));
+		contact->setRefKey(Utils::appStringToCoreString(RefKeyPrefix + it.key() + "@" + domain));
 		contact->setName(Utils::appStringToCoreString(it.value()));
 		contact->enableSubscribes(false);
 		contact->setIncSubscribePolicy(linphone::SubscribePolicy::SPDeny);

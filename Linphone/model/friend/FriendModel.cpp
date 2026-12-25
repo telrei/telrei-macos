@@ -23,6 +23,7 @@
 #include "core/path/Paths.hpp"
 #include "model/core/CoreModel.hpp"
 #include "model/setting/SettingsModel.hpp"
+#include "model/telrei/TelreiDirectory.hpp"
 #include "model/tool/ToolModel.hpp"
 #include "tool/Utils.hpp"
 #include "tool/providers/AvatarProvider.hpp"
@@ -61,6 +62,10 @@ FriendModel::FriendModel(const std::shared_ptr<linphone::Friend> &contact, const
 
 	connect(CoreModel::getInstance().get(), &CoreModel::friendUpdated, this, &FriendModel::onUpdated);
 	connect(CoreModel::getInstance().get(), &CoreModel::friendRemoved, this, &FriendModel::onRemoved);
+	if (TelreiDirectory::owns(contact)) {
+		connect(CoreModel::getInstance().get(), &CoreModel::telreiPresencesChanged, this,
+		        [this] { emit presenceReceived(getPresence(mMonitor), QString()); });
+	}
 };
 
 FriendModel::~FriendModel() {
@@ -317,6 +322,7 @@ void FriendModel::onPresenceReceived(const std::shared_ptr<linphone::Friend> &co
 }
 
 LinphoneEnums::Presence FriendModel::getPresence(const std::shared_ptr<linphone::Friend> &contact) {
+	if (TelreiDirectory::owns(contact)) return TelreiDirectory::presenceOf(contact);
 	auto presenceModel = contact->getPresenceModel();
 	return ToolModel::corePresenceModelToAppPresence(presenceModel);
 }

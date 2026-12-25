@@ -4594,6 +4594,16 @@ Expiration : %1</translation>
 <context>
     <name>FriendCore</name>
     <message>
+        <location filename="../../core/friend/FriendCore.cpp" line="773"/>
+        <source>On a call</source>
+        <translation>On a call</translation>
+    </message>
+    <message>
+        <location filename="../../core/friend/FriendCore.cpp" line="773"/>
+        <source>Ringing</source>
+        <translation>Ringing</translation>
+    </message>
+    <message>
         <location filename="../../core/friend/FriendCore.cpp" line="31"/>
         <location filename="../../core/friend/FriendCore.cpp" line="77"/>
         <location filename="../../core/friend/FriendCore.cpp" line="197"/>

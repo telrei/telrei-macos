@@ -91,6 +91,7 @@ signals:
 	void friendCreated(const std::shared_ptr<linphone::Friend> &f);
 	void friendRemoved(const std::shared_ptr<linphone::Friend> &f);
 	void friendUpdated(const std::shared_ptr<linphone::Friend> &f);
+	void telreiPresencesChanged(); // Telrei: the lights of the company contacts
 	void bearerAccountAdded();
 	void unreadNotificationsChanged();
 	void requestFetchConfig(QString path, bool askForConfirmation);

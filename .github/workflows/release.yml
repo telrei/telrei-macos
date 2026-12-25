@@ -4,6 +4,14 @@ name: Release (puts the Mac app on telrei.com)
 # telrei.com/download always points to the newest release, so the website never has to change.
 on:
   workflow_dispatch:
+    inputs:
+      which:
+        description: Which version clients get
+        type: choice
+        default: 1.0.0 (already tested)
+        options:
+          - 1.0.0 (already tested)
+          - newest test build
 
 permissions:
   contents: write
@@ -17,12 +25,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          WHICH: ${{ inputs.which }}
         run: |
           set -euo pipefail
-          gh release download test-build -p Telrei-Mac-test.dmg
-          mv Telrei-Mac-test.dmg Telrei-Mac.dmg
-          AT=$(gh release view test-build --json targetCommitish --jq .targetCommitish)
-          V=$(gh release view test-build --json body --jq .body | sed -n 's/^Test build of Telrei for Mac \([0-9.]*\) .*/\1/p' | head -n 1)
+          if [ "$WHICH" = "newest test build" ]; then
+            gh release download test-build -p Telrei-Mac-test.dmg -O Telrei-Mac.dmg
+            AT=$(gh release view test-build --json targetCommitish --jq .targetCommitish)
+            V=$(gh release view test-build --json body --jq .body | sed -n 's/^Test build of Telrei for Mac \([0-9.]*\) .*/\1/p' | head -n 1)
+          else
+            gh release download test-build -p Telrei-Mac-1.0.0.dmg -O Telrei-Mac.dmg || gh release download test-build -p Telrei-Mac-test.dmg -O Telrei-Mac.dmg
+            echo "9b3fbc19804746f0cabe54bb4ebf46b25160f5e394d3f51d83683a58b75b8afa  Telrei-Mac.dmg" | sha256sum -c
+            AT=7d7cc963b; AT=$(gh api "repos/$GITHUB_REPOSITORY/commits/$AT" --jq .sha); V=1.0.0
+          fi
           [ -n "$V" ]; ls -l Telrei-Mac.dmg; sha256sum Telrei-Mac.dmg
           echo "Version $V from $AT"
           if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then echo "Check only, nothing released"; exit 0; fi

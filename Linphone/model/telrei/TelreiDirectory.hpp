@@ -20,13 +20,18 @@
 #ifndef TELREI_DIRECTORY_H_
 #define TELREI_DIRECTORY_H_
 
+#include <QHash>
 #include <QMap>
 #include <QString>
 #include <linphone++/linphone.hh>
 #include <memory>
 
-// The company directory: every extension of the client's own domain, shown in Contacts.
-// The app asks the Telrei server the account is connected to, right after it registers.
+#include "tool/LinphoneEnums.hpp"
+
+// The company directory: every extension of the client's own domain, shown in Contacts,
+// with a light that says who is connected and who is on a call.
+// The app asks the Telrei server the account is connected to, right after it registers,
+// and then about once a minute, only while one of its windows is open.
 // The password is never sent, only a one time SHA-256 made from it (same as the Windows app).
 class TelreiDirectory {
 public:
@@ -38,7 +43,19 @@ public:
 	// Model thread. Call when an account is removed: the contacts of a company nobody is signed in to go away.
 	static void onAccountRemoved(const std::shared_ptr<linphone::Core> &core);
 
+	// Model thread. Is this contact from the company directory?
+	static bool owns(const std::shared_ptr<linphone::Friend> &contact);
+	// Model thread. The light of a company contact: Online, DoNotDisturb (on a call), Busy (ringing) or
+	// Undefined (not connected or not known, no light).
+	static LinphoneEnums::Presence presenceOf(const std::shared_ptr<linphone::Friend> &contact);
+
 private:
+	static void load(const std::shared_ptr<linphone::Core> &core, const std::shared_ptr<linphone::Account> &account);
+	static void reload(const QString &key);
+	static void scheduleRefresh(const QString &key, int seconds);
+	static void onOpened();
+	static void applyPresences(const QString &domain, const QHash<QString, LinphoneEnums::Presence> &received);
+	static void forgetOldPresences(const QString &domain);
 	// Model thread. The list did not load: try again soon, not after the usual ten minutes.
 	static void retry(const QString &key);
 	static void apply(const QString &domain, const QMap<QString, QString> &people);

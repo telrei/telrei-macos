@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TELREI_VERSION: "1.0.0"
+  TELREI_VERSION: "1.0.1"
   QT_VERSION: "6.10.1"
 
 jobs:
@@ -142,8 +142,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Keep the version Chanel already tested next to the newest one, the Release button offers both
+          gh release download test-build -p Telrei-Mac-1.0.0.dmg || gh release download test-build -p Telrei-Mac-test.dmg -O Telrei-Mac-1.0.0.dmg || true
+          [ -f Telrei-Mac-1.0.0.dmg ] && [ "$(shasum -a 256 Telrei-Mac-1.0.0.dmg | cut -c1-64)" != 9b3fbc19804746f0cabe54bb4ebf46b25160f5e394d3f51d83683a58b75b8afa ] && rm -f Telrei-Mac-1.0.0.dmg
           gh release delete test-build --cleanup-tag --yes || true
           sleep 5
-          gh release create test-build Telrei-Mac-test.dmg $(ls screen.png 2>/dev/null) --target "$GITHUB_SHA" --prerelease \
+          gh release create test-build Telrei-Mac-test.dmg $(ls screen.png Telrei-Mac-1.0.0.dmg 2>/dev/null) --target "$GITHUB_SHA" --prerelease \
             --title "Telrei for Mac test build" \
             --notes "Test build of Telrei for Mac $TELREI_VERSION (commit $GITHUB_SHA), for Apple chip and Intel Macs. It has no Apple developer signature yet, so macOS warns before the first start. Source code is in this repository under the GPLv3 license."

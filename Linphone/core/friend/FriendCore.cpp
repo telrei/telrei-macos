@@ -769,5 +769,9 @@ QColor FriendCore::getPresenceColor() {
 }
 
 QString FriendCore::getPresenceStatus() {
+	if (mIsTelreiDirectory) {
+		if (mPresence == LinphoneEnums::Presence::DoNotDisturb) return tr("On a call");
+		if (mPresence == LinphoneEnums::Presence::Busy) return tr("Ringing");
+	}
 	return Utils::getPresenceStatus(mPresence);
 }
