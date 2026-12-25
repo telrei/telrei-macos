@@ -54,6 +54,7 @@ jobs:
           for t in ccache doxygen nasm yasm pkg-config cmake; do command -v $t; $t --version | head -1; done
 
       - name: Qt
+        timeout-minutes: 40
         run: |
           "$RUNNER_TEMP/py/bin/aqt" install-qt mac desktop "$QT_VERSION" clang_64 -m qtnetworkauth qtshadertools qtmultimedia -O "$HOME/Qt"
           QT="$HOME/Qt/$QT_VERSION/macos"
