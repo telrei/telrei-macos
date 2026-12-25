@@ -105,6 +105,8 @@ jobs:
           [ -n "$APP" ] || APP=$(find build/OUTPUT -maxdepth 3 -name 'Telrei.app' | head -1)
           echo "App: $APP"
           plutil -p "$APP/Contents/Info.plist" | grep -E 'CFBundle(Name|Identifier|ShortVersion|IconFile|Executable)|MinimumSystem'
+          V=$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")
+          [ "$V" = "$TELREI_VERSION" ] || { echo "::error::The app says version $V, but this build is $TELREI_VERSION"; exit 1; }
           lipo -archs "$APP/Contents/MacOS/telrei"
           codesign --force --deep --sign - --entitlements build/cmake/install/macos/entitlements.xml "$APP" 2>/dev/null || codesign --force --deep --sign - "$APP"
           codesign --verify --deep "$APP" && echo "signature ok (not an Apple developer signature)"

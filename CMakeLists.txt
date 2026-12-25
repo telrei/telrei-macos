@@ -71,7 +71,8 @@ endif()
 
 set(CMAKE_INSTALL_PREFIX "${APPLICATION_OUTPUT_DIR}")
 
-set(LINPHONEAPP_VERSION "1.0.0" CACHE STRING "Telrei version" )
+# The builds for each Mac chip read the version from here, so change it together with TELREI_VERSION in build-mac.yml.
+set(LINPHONEAPP_VERSION "1.0.1" CACHE STRING "Telrei version" )
 set(LINPHONEAPP_APPLICATION_NAME "Telrei" CACHE STRING "Application name" )
 set(LINPHONEAPP_EXECUTABLE_NAME "telrei" CACHE STRING "Executable name" )
 
