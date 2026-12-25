@@ -134,6 +134,7 @@ public:
 	void executeCommand(QString command);
 signals:
 	void showMainWindow();
+	void callRequested(QString sipAddress); // Telrei: a link wants to call, ask first
 
 private:
 	static std::shared_ptr<CliModel> gCliModel;

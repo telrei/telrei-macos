@@ -30,6 +30,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QSet>
+#include <QTimer>
 #include <QUrl>
 
 #include "core/App.hpp"
@@ -42,6 +43,9 @@ static constexpr int LoadTimeoutMs = 10000;
 
 // Only used on the model thread
 static QHash<QString, qint64> gLastTries;
+static QHash<QString, int> gFailures;
+static constexpr int FirstRetrySeconds = 30;
+static constexpr int MaxRetries = 6;
 
 static QString lower(const std::string &value) {
 	return Utils::coreStringToAppString(value).toLower();
@@ -117,6 +121,7 @@ void TelreiDirectory::onRegistered(const std::shared_ptr<linphone::Core> &core,
 			const QJsonDocument answer = QJsonDocument::fromJson(reply->readAll());
 			if (reply->error() != QNetworkReply::NoError || code != 200 || !answer.object().value("items").isArray()) {
 				lWarning() << "[TelreiDirectory] No contacts for" << key << "server answered" << code;
+				App::postModelAsync([key]() { retry(key); });
 				return;
 			}
 			QMap<QString, QString> people;
@@ -128,7 +133,10 @@ void TelreiDirectory::onRegistered(const std::shared_ptr<linphone::Core> &core,
 				if (!number.isEmpty()) people.insert(number, name.isEmpty() ? number : name);
 			}
 			lInfo() << "[TelreiDirectory] Loaded" << people.size() << "contacts for" << key;
-			App::postModelAsync([domain, people]() { apply(domain, people); });
+			App::postModelAsync([key, domain, people]() {
+				gFailures.remove(key);
+				apply(domain, people);
+			});
 		});
 	});
 }
@@ -148,6 +156,27 @@ void TelreiDirectory::onAccountRemoved(const std::shared_ptr<linphone::Core> &co
 		list->removeFriend(contact);
 		emit CoreModel::getInstance()->friendRemoved(contact);
 	}
+}
+
+void TelreiDirectory::retry(const QString &key) {
+	const int failures = gFailures.value(key);
+	if (failures >= MaxRetries) {
+		gFailures.remove(key);
+		return;
+	}
+	gFailures.insert(key, failures + 1);
+	QTimer::singleShot((FirstRetrySeconds << failures) * 1000, CoreModel::getInstance().get(), [key]() {
+		auto core = CoreModel::getInstance()->getCore();
+		if (!core) return;
+		for (const auto &account : core->getAccountList()) {
+			auto identity = account->getParams()->getIdentityAddress();
+			if (!identity || account->getState() != linphone::RegistrationState::Ok) continue;
+			if (lower(identity->getUsername()) + "@" + lower(identity->getDomain()) != key) continue;
+			gLastTries.remove(key);
+			onRegistered(core, account);
+			return;
+		}
+	});
 }
 
 void TelreiDirectory::apply(const QString &domain, const QMap<QString, QString> &people) {

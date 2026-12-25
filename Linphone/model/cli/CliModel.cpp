@@ -44,8 +44,7 @@ QStringList validSchemes = {QString("sip"),
                             QString(EXECUTABLE_NAME).toLower() + "-sip",
                             QString(EXECUTABLE_NAME).toLower() + "-sips",
                             QString("tel"),
-                            QString("callto"),
-                            deprecatedConfigURI};
+                            QString("callto")};
 
 QStringList deprecatedSchemes = {"sips-" + QString(EXECUTABLE_NAME).toLower(), deprecatedConfigURI};
 
@@ -157,93 +156,33 @@ void CliModel::cliShow(QHash<QString, QString> args) {
 	emit showMainWindow();
 }
 
+// Telrei: everything below can be started by a link on a web page or in an email.
+// A link may never change the settings, and never answers, declines or ends a call.
 void CliModel::cliFetchConfig(QHash<QString, QString> args) {
-	lInfo() << "Execute fetch-config with arg" << args["fetch-config"];
-	if (args["fetch-config"].isEmpty()) {
-		lWarning() << "Fetch config has no url to process, return";
-		return;
-	}
-	if (args.contains("fetch-config")) {
-		if (CoreModel::getInstance()->getCore()->getGlobalState() != linphone::GlobalState::On)
-			connect(
-			    CoreModel::getInstance().get(), &CoreModel::globalStateChanged, this,
-			    [this, args]() { cliFetchConfig(args); }, Qt::SingleShotConnection);
-		else CoreModel::getInstance()->useFetchConfig(args["fetch-config"], false);
-	}
+	lWarning() << log().arg("Links can't change the settings of Telrei, ignored");
 }
 
+// Telrei: the person at the computer has to say yes before a link calls anybody.
 void CliModel::cliCall(QHash<QString, QString> args) {
-	if (args.contains("sip-address")) {
-		if (!CoreModel::getInstance()->getCore() ||
-		    CoreModel::getInstance()->getCore()->getGlobalState() != linphone::GlobalState::On)
-			connect(
-			    CoreModel::getInstance().get(), &CoreModel::globalStateChanged, this, [this, args]() { cliCall(args); },
-			    Qt::SingleShotConnection);
-		else ToolModel::createCall(args["sip-address"]);
-	}
+	if (!args.contains("sip-address") || args["sip-address"].isEmpty()) return;
+	if (!CoreModel::getInstance()->getCore() ||
+	    CoreModel::getInstance()->getCore()->getGlobalState() != linphone::GlobalState::On)
+		connect(
+		    CoreModel::getInstance().get(), &CoreModel::globalStateChanged, this, [this, args]() { cliCall(args); },
+		    Qt::SingleShotConnection);
+	else emit callRequested(args["sip-address"]);
 }
 
 void CliModel::cliBye(QHash<QString, QString> args) {
-	if (!CoreModel::getInstance()->getCore() ||
-	    CoreModel::getInstance()->getCore()->getGlobalState() != linphone::GlobalState::On) {
-		connect(
-		    CoreModel::getInstance().get(), &CoreModel::globalStateChanged, this, [this, args]() { cliBye(args); },
-		    Qt::SingleShotConnection);
-		return;
-	}
-
-	if (args["sip-address"] == "*") // Call with options
-		CoreModel::getInstance()->getCore()->terminateAllCalls();
-	else if (args.size() == 0 || args["sip-address"] == "") {
-		auto currentCall = CoreModel::getInstance()->getCore()->getCurrentCall();
-		if (currentCall) currentCall->terminate();
-		else lWarning() << log().arg("Cannot find a call to bye.");
-	} else {
-		auto address = ToolModel::interpretUrl(args["sip-address"]);
-		auto currentCall = CoreModel::getInstance()->getCore()->getCallByRemoteAddress2(address);
-		if (currentCall) currentCall->terminate();
-		else lWarning() << log().arg("Cannot find a call to bye.");
-	}
+	lWarning() << log().arg("Links can't end a call, ignored");
 }
 
 void CliModel::cliAccept(QHash<QString, QString> args) {
-	if (!CoreModel::getInstance()->getCore() ||
-	    CoreModel::getInstance()->getCore()->getGlobalState() != linphone::GlobalState::On) {
-		connect(
-		    CoreModel::getInstance().get(), &CoreModel::globalStateChanged, this, [this, args]() { cliBye(args); },
-		    Qt::SingleShotConnection);
-		return;
-	}
-	if (args.size() == 0 || args["sip-address"] == "" || args["sip-address"] == "*") {
-		auto currentCall = CoreModel::getInstance()->getCore()->getCurrentCall();
-		if (currentCall) currentCall->accept();
-		else lWarning() << log().arg("Cannot find a call to accept.");
-	} else {
-		auto address = ToolModel::interpretUrl(args["sip-address"]);
-		auto currentCall = CoreModel::getInstance()->getCore()->getCallByRemoteAddress2(address);
-		if (currentCall) currentCall->accept();
-		else lWarning() << log().arg("Cannot find a call to accept.");
-	}
+	lWarning() << log().arg("Links can't answer a call, ignored");
 }
 
 void CliModel::cliDecline(QHash<QString, QString> args) {
-	if (!CoreModel::getInstance()->getCore() ||
-	    CoreModel::getInstance()->getCore()->getGlobalState() != linphone::GlobalState::On) {
-		connect(
-		    CoreModel::getInstance().get(), &CoreModel::globalStateChanged, this, [this, args]() { cliBye(args); },
-		    Qt::SingleShotConnection);
-		return;
-	}
-	if (args.size() == 0 || args["sip-address"] == "" || args["sip-address"] == "*") {
-		auto currentCall = CoreModel::getInstance()->getCore()->getCurrentCall();
-		if (currentCall) currentCall->decline(linphone::Reason::Declined);
-		else lWarning() << log().arg("Cannot find a call to decline.");
-	} else {
-		auto address = ToolModel::interpretUrl(args["sip-address"]);
-		auto currentCall = CoreModel::getInstance()->getCore()->getCallByRemoteAddress2(address);
-		if (currentCall) currentCall->decline(linphone::Reason::Declined);
-		else lWarning() << log().arg("Cannot find a call to decline.");
-	}
+	lWarning() << log().arg("Links can't decline a call, ignored");
 }
 
 void CliModel::cliUseSips(QHash<QString, QString> args) {

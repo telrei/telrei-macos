@@ -20,6 +20,7 @@
 
 #include "tool/LinphoneEnums.hpp"
 
+#include <QRegularExpression>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDirIterator>
@@ -568,6 +569,25 @@ void App::connectCliModel() {
 	});
 	mCliModelConnection->makeConnectToModel(&CliModel::showMainWindow, [this]() {
 		mCliModelConnection->invokeToCore([this]() { Utils::smartShowWindow(getMainWindow()); });
+	});
+	// Telrei: a link never calls by itself
+	mCliModelConnection->makeConnectToModel(&CliModel::callRequested, [this](QString sipAddress) {
+		mCliModelConnection->invokeToCore([this, sipAddress]() {
+			auto ask = [this, sipAddress]() {
+				QString shown = sipAddress;
+				shown.remove(QRegularExpression("^sips?:"));
+				RequestDialog *obj = new RequestDialog(QStringLiteral("A link wants to start a call. Call now?"), shown);
+				connect(obj, &RequestDialog::result, this, [this, obj, sipAddress](int result) {
+					if (result == 1)
+						mCliModelConnection->invokeToModel([sipAddress]() { ToolModel::createCall(sipAddress); });
+					obj->deleteLater();
+				});
+				Utils::smartShowWindow(getMainWindow());
+				QMetaObject::invokeMethod(getMainWindow(), "showConfirmationPopup", QVariant::fromValue(obj));
+			};
+			if (getMainWindow()) ask();
+			else connect(this, &App::mainWindowChanged, this, ask, Qt::SingleShotConnection);
+		});
 	});
 }
 

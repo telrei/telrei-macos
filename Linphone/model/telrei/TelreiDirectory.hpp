@@ -39,6 +39,8 @@ public:
 	static void onAccountRemoved(const std::shared_ptr<linphone::Core> &core);
 
 private:
+	// Model thread. The list did not load: try again soon, not after the usual ten minutes.
+	static void retry(const QString &key);
 	static void apply(const QString &domain, const QMap<QString, QString> &people);
 };
 
