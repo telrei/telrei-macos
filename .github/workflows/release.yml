@@ -1,0 +1,35 @@
+name: Release (puts the Mac app on telrei.com)
+
+# Started by hand only: Actions, this workflow, Run workflow.
+# telrei.com/download always points to the newest release, so the website never has to change.
+on: { push: { branches: [release-check] } }
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Put the Mac app on the release page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download test-build -p Telrei-Mac-test.dmg
+          mv Telrei-Mac-test.dmg Telrei-Mac.dmg
+          AT=$(gh release view test-build --json targetCommitish --jq .targetCommitish)
+          V=$(gh release view test-build --json body --jq .body | sed -n 's/^Test build of Telrei for Mac \([0-9.]*\) .*/\1/p' | head -n 1)
+          [ -n "$V" ]; ls -l Telrei-Mac.dmg; sha256sum Telrei-Mac.dmg
+          echo "Version $V from $AT"
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then echo "Check only, nothing released"; exit 0; fi
+          if gh release view "v$V" >/dev/null 2>&1; then
+            echo "::error::Version $V is already released. The Mac app needs a new version number first."; exit 1
+          else
+            gh release create "v$V" Telrei-Mac.dmg --target "$AT" --latest \
+              --title "Telrei for Mac $V" \
+              --notes "Telrei phone app for Mac, macOS 12.3 or newer, for Apple chip and Intel Macs. Based on Linphone, free software under the GNU General Public License version 3. The source code of this version is in this repository."
+          fi
+          echo "Done. Clients now get Telrei for Mac $V" >> "$GITHUB_STEP_SUMMARY"
