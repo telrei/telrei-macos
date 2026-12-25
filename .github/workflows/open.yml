@@ -1,0 +1,23 @@
+name: Open the Mac app
+on: { push: { branches: [open-check] } }
+permissions: { contents: write }
+jobs:
+  open:
+    strategy: { fail-fast: false, matrix: { m: [macos-26-intel, macos-26, macos-15] } }
+    runs-on: ${{ matrix.m }}
+    timeout-minutes: 12
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          gh release download test-build -p Telrei-Mac-test.dmg
+          V=$(hdiutil attach -nobrowse Telrei-Mac-test.dmg | grep -o '/Volumes/.*' | tail -1); cp -R "$V/Telrei.app" /Applications/
+          xattr -dr com.apple.quarantine /Applications/Telrei.app
+          /Applications/Telrei.app/Contents/MacOS/telrei --verbose > run.log 2>&1 & P=$!
+          for t in 40 60; do sleep $t; screencapture -x "${{ matrix.m }}-$t.png"; done
+          open -a /Applications/Telrei.app "sip-telrei:202@demo.telrei.com"; sleep 12; screencapture -x "${{ matrix.m }}-link.png"
+          open -a /Applications/Telrei.app "telrei-config:https://example.com/x"; sleep 8; screencapture -x "${{ matrix.m }}-config.png"
+          kill -0 $P && echo "RES still running"
+          sed 's/\x1b\[[0-9;]*m//g' run.log | grep -iE "warning|error|critical|fatal|qml|call|ignored|window" | cut -c1-220 | tail -60
+          ls ~/Library/Logs/DiagnosticReports | grep -i telrei || true
+          gh release view open-check >/dev/null 2>&1 || gh release create open-check --prerelease --title "Pictures from a Mac test" --notes "Automatic check, not a download." || true
+          gh release upload open-check *.png --clobber
